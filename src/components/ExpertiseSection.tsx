@@ -65,7 +65,7 @@ export default function AboutCioChoiceSection() {
               className="expertise-label-icon"
             />
 
-            <span className="about-cio-label-text">ABOUT DCCAI 2026</span>
+            <span className="about-cio-label-text">ABOUT US</span>
           </div>
 
           {/* <h2 className="about-cio-title">

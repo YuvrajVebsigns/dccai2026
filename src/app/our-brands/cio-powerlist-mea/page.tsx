@@ -5,7 +5,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fetchWebsiteEvents, type WebsiteEvent } from '@/services/events.service';
+import {
+  fetchWebsiteEvents,
+  getWebsiteEventSlug,
+  type WebsiteEvent,
+} from '@/services/events.service';
 
 const cards = [
   {
@@ -190,13 +194,7 @@ export default function CIOpowerlistPage() {
                     'Event',
                 );
 
-                const slug =
-                  item.id && typeof item.id === 'string'
-                    ? String(item.id)
-                    : title
-                        .toLowerCase()
-                        .replace(/\s+/g, '-')
-                        .replace(/[^a-z0-9-]/g, '');
+                const slug = getWebsiteEventSlug(item);
 
                 const imageSrc = String(
                   item.image ?? item.heroImage ?? item.banner ?? '/assets/blogs/blog-1.webp',
@@ -205,7 +203,7 @@ export default function CIOpowerlistPage() {
                 const category = String(item.category ?? 'Events');
 
                 return (
-                  <Link key={slug} href={`/events/${slug}`}>
+                  <Link key={item.id || slug} href={`/events/${slug}`}>
                     <div
                       className="project-card"
                       ref={index === 0 ? customLeftRef : customRightRef}

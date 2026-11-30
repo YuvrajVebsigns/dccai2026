@@ -5,6 +5,7 @@ import Link from 'next/link';
 // import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import FounderLinkedInLink from '@/components/FounderLinkedInLink';
 
 export default function FoundersMessage() {
   const sectionRef = useScrollAnimation<HTMLDivElement>({
@@ -93,11 +94,13 @@ export default function FoundersMessage() {
             </Link>
           </div> */}
 
-          {/* AUTHOR */}
-          {/* <div className="founder-author">
-            <h3>Anoop Mathur</h3>
-            <span>Founder, CORE MEDIA</span>
-          </div> */}
+          <div className="founder-author">
+            <div>
+              <h3>Anoop Mathur</h3>
+              <span>Founder, CORE MEDIA</span>
+            </div>
+            <FounderLinkedInLink />
+          </div>
 
           {/* BUTTON */}
           <Link href="/#contact-section" className="founder-btn">

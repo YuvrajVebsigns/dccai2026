@@ -6,6 +6,7 @@ import {
   getApiErrorStatus,
   getWebsiteDomain,
 } from '@/lib/website-auth';
+import { getImageUrl } from '@/lib/image-url';
 
 export interface WebsiteBlogWebsite {
   name: string;
@@ -26,7 +27,7 @@ export interface WebsiteBlogItem {
   title: string;
   excerpt?: string;
   featureImage?: string;
-  featureImageId?: string | null;
+  featureImageId?: unknown;
   websites?: WebsiteBlogWebsite[];
   author?: WebsiteBlogAuthor;
   isActive?: boolean;
@@ -38,7 +39,7 @@ export interface WebsiteBlogItem {
     metaDescription?: string;
     keywords?: string[];
     ogImage?: string;
-    ogImageId?: string | null;
+    ogImageId?: unknown;
   };
   engagement?: {
     likes?: number;
@@ -88,6 +89,60 @@ export interface WebsiteBlogDetailResponse {
   success: boolean;
   message: string;
   data: WebsiteBlogDetailItem;
+}
+
+type RawWebsiteBlogItem = Omit<WebsiteBlogItem, 'featureImage' | 'seo'> & {
+  featureImage?: unknown;
+  seo?:
+    | (Omit<NonNullable<WebsiteBlogItem['seo']>, 'ogImage'> & {
+        ogImage?: unknown;
+      })
+    | null;
+};
+
+type RawWebsiteBlogDetailItem = RawWebsiteBlogItem & Pick<WebsiteBlogDetailItem, 'content'>;
+
+type RawWebsiteBlogsResponse = Omit<WebsiteBlogsResponse, 'data'> & {
+  data: Omit<WebsiteBlogsResponse['data'], 'data'> & {
+    data: RawWebsiteBlogItem[];
+  };
+};
+
+type RawWebsiteBlogDetailResponse = Omit<WebsiteBlogDetailResponse, 'data'> & {
+  data: RawWebsiteBlogDetailItem;
+};
+
+function normalizeWebsiteBlog(blog: RawWebsiteBlogItem): WebsiteBlogItem {
+  const seo = blog.seo
+    ? {
+        ...blog.seo,
+        ogImage: getImageUrl(blog.seo.ogImage) || getImageUrl(blog.seo.ogImageId),
+      }
+    : undefined;
+
+  return {
+    ...blog,
+    featureImage:
+      getImageUrl(blog.featureImage) || getImageUrl(blog.featureImageId) || seo?.ogImage,
+    seo,
+  };
+}
+
+function normalizeWebsiteBlogsResponse(response: RawWebsiteBlogsResponse): WebsiteBlogsResponse {
+  return {
+    ...response,
+    data: {
+      ...response.data,
+      data: response.data.data.map(normalizeWebsiteBlog),
+    },
+  };
+}
+
+function normalizeWebsiteBlogDetail(blog: RawWebsiteBlogDetailItem): WebsiteBlogDetailItem {
+  return {
+    ...normalizeWebsiteBlog(blog),
+    content: blog.content,
+  };
 }
 
 export interface WebsiteBlogComment {
@@ -485,7 +540,11 @@ function buildFallbackResponse(page = 1, limit = 10) {
   } satisfies WebsiteBlogsResponse;
 }
 
-export async function fetchWebsiteBlogs(page = 1, limit = 10, search = '') {
+export async function fetchWebsiteBlogs(
+  page = 1,
+  limit = 10,
+  search = '',
+): Promise<WebsiteBlogsResponse> {
   const searchParams = new URLSearchParams({
     page: String(page),
     limit: String(limit),
@@ -533,13 +592,13 @@ export async function fetchWebsiteBlogs(page = 1, limit = 10, search = '') {
     };
 
     try {
-      const response = await apiFetch<WebsiteBlogsResponse>(url, {
+      const response = await apiFetch<RawWebsiteBlogsResponse>(url, {
         requireAuth: false,
         headers,
       });
 
       if (response && response.success && response.data?.data && response.data.data.length > 0) {
-        return response;
+        return normalizeWebsiteBlogsResponse(response);
       }
     } catch (err: unknown) {
       // If we get a 401 from the blogs endpoint, the website token may be missing/expired.
@@ -561,7 +620,7 @@ export async function fetchWebsiteBlogs(page = 1, limit = 10, search = '') {
               'x-website-id': String(freshAuth.websiteId),
             };
 
-            const retryRes = await apiFetch<WebsiteBlogsResponse>(url, {
+            const retryRes = await apiFetch<RawWebsiteBlogsResponse>(url, {
               requireAuth: false,
               headers: retryHeaders,
             });
@@ -571,7 +630,7 @@ export async function fetchWebsiteBlogs(page = 1, limit = 10, search = '') {
               retryRes.data?.data &&
               retryRes.data.data.length > 0
             ) {
-              return retryRes;
+              return normalizeWebsiteBlogsResponse(retryRes);
             }
           }
         } catch {
@@ -586,7 +645,9 @@ export async function fetchWebsiteBlogs(page = 1, limit = 10, search = '') {
   return fallback;
 }
 
-export async function fetchWebsiteBlogBySlug(idOrSlug: string) {
+export async function fetchWebsiteBlogBySlug(
+  idOrSlug: string,
+): Promise<WebsiteBlogDetailItem | null> {
   const slug = idOrSlug.trim();
 
   if (!slug) return null;
@@ -613,13 +674,13 @@ export async function fetchWebsiteBlogBySlug(idOrSlug: string) {
     const endpoint = `/api/v1/website/blogs/${encodeURIComponent(slug)}`;
 
     try {
-      const response = await apiFetch<WebsiteBlogDetailResponse>(endpoint, {
+      const response = await apiFetch<RawWebsiteBlogDetailResponse>(endpoint, {
         requireAuth: false,
         headers,
       });
 
       if (response?.success && response.data) {
-        return response.data;
+        return normalizeWebsiteBlogDetail(response.data);
       }
     } catch (error: unknown) {
       const statusCode = getApiErrorStatus(error);
@@ -635,13 +696,13 @@ export async function fetchWebsiteBlogBySlug(idOrSlug: string) {
             'x-website-id': freshAuth.websiteId,
           };
 
-          const retryResponse = await apiFetch<WebsiteBlogDetailResponse>(endpoint, {
+          const retryResponse = await apiFetch<RawWebsiteBlogDetailResponse>(endpoint, {
             requireAuth: false,
             headers: retryHeaders,
           });
 
           if (retryResponse?.success && retryResponse.data) {
-            return retryResponse.data;
+            return normalizeWebsiteBlogDetail(retryResponse.data);
           }
         }
       }

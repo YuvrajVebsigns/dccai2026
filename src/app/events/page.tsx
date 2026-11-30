@@ -228,7 +228,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useEffect, useState } from 'react';
-import { fetchWebsiteEvents, WebsiteEvent } from '@/services/events.service';
+import {
+  fetchWebsiteEvents,
+  getWebsiteEventSlug,
+  type WebsiteEvent,
+} from '@/services/events.service';
+
+type EventFilter = 'all' | 'online' | 'offline';
 
 function getSafeImageSrc(item: WebsiteEvent): string {
   const image =
@@ -243,9 +249,38 @@ function getSafeImageSrc(item: WebsiteEvent): string {
   return image || '/assets/blogs/blog-1.webp';
 }
 
+function matchesEventFilter(event: WebsiteEvent, filter: EventFilter): boolean {
+  if (filter === 'all') return true;
+
+  if (typeof event.isOnline === 'boolean') {
+    return filter === (event.isOnline ? 'online' : 'offline');
+  }
+
+  if (typeof event.isOffline === 'boolean') {
+    return filter === (event.isOffline ? 'offline' : 'online');
+  }
+
+  const modeValues = [
+    event.mode,
+    event.eventMode,
+    event.eventType,
+    event.type,
+    event.format,
+    event.deliveryMode,
+    event.category,
+  ];
+
+  return modeValues.some(
+    (value) => typeof value === 'string' && new RegExp(`\\b${filter}\\b`, 'i').test(value),
+  );
+}
+
 export default function EventsPage() {
   const [events, setEvents] = useState<WebsiteEvent[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [eventFilter, setEventFilter] = useState<EventFilter>('all');
+
+  const visibleEvents = (events ?? []).filter((event) => matchesEventFilter(event, eventFilter));
 
   useEffect(() => {
     let isMounted = true;
@@ -336,21 +371,33 @@ export default function EventsPage() {
 
       <section className="project-section">
         <div className="project-container">
+          <div className="events-filter-bar" role="group" aria-label="Filter events">
+            {(['all', 'online', 'offline'] as const).map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setEventFilter(filter)}
+                aria-pressed={eventFilter === filter}
+                className={`events-filter-button${eventFilter === filter ? ' is-active' : ''}`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
           {isLoading ? (
-            <div className="events-loading" style={{ padding: '60px 20px', textAlign: 'center' }}>
-              Loading events…
+            <div className="events-loading flex min-h-[300px] items-center justify-center">
+              <div
+                className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+                role="status"
+                aria-label="Loading events"
+              />
             </div>
-          ) : events && events.length > 0 ? (
+          ) : visibleEvents.length > 0 ? (
             <div className="project-grid">
-              {events.map((item: WebsiteEvent, index: number) => {
+              {visibleEvents.map((item: WebsiteEvent, index: number) => {
                 const title = String(item.title ?? item.name ?? item.eventName ?? 'Event');
-                const slug =
-                  item.id && typeof item.id === 'string'
-                    ? item.id
-                    : title
-                        .toLowerCase()
-                        .replace(/\s+/g, '-')
-                        .replace(/[^a-z0-9-]/g, '');
+                const slug = getWebsiteEventSlug(item);
 
                 const imageSrc = getSafeImageSrc(item);
                 const category =
@@ -361,15 +408,15 @@ export default function EventsPage() {
                 const ref = index % 2 === 0 ? leftRef : rightRef;
 
                 return (
-                  <Link key={slug} href={`/events/${slug}`}>
+                  <Link key={item.id || slug} href={`/events/${slug}`}>
                     <div className="project-card" ref={ref}>
-                      <div className="project-image-wrap">
+                      <div className="project-image-wrap project-image-wrap--contain">
                         <Image
                           src={imageSrc}
                           alt={title}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="project-image"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1344px) 50vw, 608px"
+                          className="project-image project-image--contain"
                           unoptimized
                         />
                       </div>
@@ -387,8 +434,16 @@ export default function EventsPage() {
               })}
             </div>
           ) : (
-            <div className="events-empty" style={{ padding: '60px 20px', textAlign: 'center' }}>
-              No events available at the moment.
+            <div className="events-empty-state">
+              <div className="events-empty-image-wrap">
+                <Image
+                  src="/assets/event/noevents.webp"
+                  alt="No events available"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  className="events-empty-image"
+                />
+              </div>
             </div>
           )}
         </div>

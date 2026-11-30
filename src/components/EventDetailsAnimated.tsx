@@ -16,7 +16,6 @@ type FeaturedEvent = {
   date: string;
   comments?: string;
   heroImage: string;
-  badge?: string;
   summary?: string;
   sections: Section[];
   quote?: string;
@@ -53,6 +52,13 @@ export default function EventDetailsAnimated({
     animationClass: 'animate-fade-in',
     initialTransform: 'translateY(24px)',
   });
+  const summaryParagraphs = (featuredEvent.summary ?? '')
+    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?p[^>]*>/gi, '')
+    .split(/\r?\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
 
   return (
     <>
@@ -68,7 +74,6 @@ export default function EventDetailsAnimated({
         </div>
 
         <div className="event-details-headline">
-          <span className="event-details-badge">{featuredEvent.badge}</span>
           <h1>{featuredEvent.title}</h1>
           <div className="event-details-breadcrumb">
             <Link href="/">Home</Link>
@@ -92,7 +97,11 @@ export default function EventDetailsAnimated({
       </div>
 
       <article className="event-details-article">
-        {featuredEvent.summary && <p className="event-details-intro">{featuredEvent.summary}</p>}
+        {summaryParagraphs.map((paragraph, index) => (
+          <p key={index} className="event-details-intro">
+            {paragraph}
+          </p>
+        ))}
 
         {featuredEvent.quote && (
           <div className="event-details-quote" ref={quoteRef}>

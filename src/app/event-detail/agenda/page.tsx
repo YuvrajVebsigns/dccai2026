@@ -283,11 +283,8 @@
 
 'use client';
 
-import Image from 'next/image';
 import { Download } from 'lucide-react';
-import { useRef, useState } from 'react';
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
+import { useState } from 'react';
 
 const agendaHighlights = [
   'Keynote',
@@ -424,158 +421,111 @@ const agendaData: Record<AgendaCategory, AgendaItem[]> = {
 export default function EventAgendaPage() {
   const [activeHighlight, setActiveHighlight] = useState<AgendaCategory>('Keynote');
 
-  const pdfRef = useRef<HTMLDivElement>(null);
-
   const activeAgendaItems = agendaData[activeHighlight];
-
-  const handleDownload = async () => {
-    if (!pdfRef.current) return;
-
-    const canvas = await html2canvas(pdfRef.current, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: '#ffffff',
-    });
-
-    const imgData = canvas.toDataURL('image/png');
-
-    const pdf = new jsPDF('p', 'mm', 'a4');
-
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-
-    const imgWidth = pageWidth;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-    heightLeft -= pageHeight;
-
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-    }
-
-    pdf.save(`Agenda-${activeHighlight}.pdf`);
-  };
 
   return (
     <main className="agenda-page">
       <section className="agenda-section">
         <div className="agenda-container">
-          <div className="agenda-content-top">
-            <button type="button" className="agenda-download-button" onClick={handleDownload}>
-              <Download size={16} strokeWidth={2.4} />
-              Download PDF
-            </button>
+          <div className="agenda-brand-row">
+            <div className="agenda-event-information">
+              <p className="agenda-event-name">Data Center, Cloud & AI World</p>
+              <p className="agenda-event-date">May 15, 2026 • ITC Maratha, Mumbai</p>
+            </div>
           </div>
 
-          <div ref={pdfRef}>
-            {/* Top brand section */}
-            <div className="agenda-brand-row">
-              <div className="agenda-logo agenda-logo-left">
-                <Image
-                  src="/assets/logo/DCCAI-Logo-Black.webp"
-                  alt="DCCAI World"
-                  width={190}
-                  height={70}
-                  priority
-                />
+          <div className="agenda-heading">
+            <span className="agenda-heading-label">Event Schedule</span>
+
+            <h1>Agenda</h1>
+
+            <div className="agenda-heading-line" />
+          </div>
+
+          <div className="agenda-layout">
+            <aside className="agenda-sidebar">
+              <div className="agenda-sidebar-card">
+                <span className="agenda-sidebar-title">Highlights</span>
+
+                {agendaHighlights.map((highlight, index) => (
+                  <button
+                    key={highlight}
+                    type="button"
+                    className={`agenda-sidebar-item ${
+                      activeHighlight === highlight ? 'active' : ''
+                    }`}
+                    onClick={() => setActiveHighlight(highlight)}
+                  >
+                    <span className="agenda-sidebar-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    <span>{highlight}</span>
+                  </button>
+                ))}
+              </div>
+            </aside>
+
+            <div className="agenda-content">
+              <div className="agenda-content-top">
+                <a
+                  href="/DCCAI_Agenda.pdf"
+                  download="DCCAI_Agenda.pdf"
+                  className="agenda-download-button"
+                >
+                  <Download size={16} strokeWidth={2.4} />
+                  Download PDF
+                </a>
               </div>
 
-              <div className="agenda-event-information">
-                <p className="agenda-event-name">Data Center, Cloud & AI World</p>
+              <div className="agenda-table-wrapper">
+                <div className="agenda-table">
+                  <div className="agenda-table-header">
+                    <div className="agenda-table-time-column">Timing</div>
 
-                <p className="agenda-event-date">May 15, 2026 • ITC Maratha, Mumbai</p>
-              </div>
-            </div>
+                    <div className="agenda-table-details-column">Agenda</div>
+                  </div>
 
-            <div className="agenda-heading">
-              <span className="agenda-heading-label">Event Schedule</span>
+                  <div className="agenda-table-body">
+                    {activeAgendaItems.map((item) => (
+                      <article
+                        key={`${activeHighlight}-${item.time}-${item.title}`}
+                        className="agenda-table-row"
+                      >
+                        <div className="agenda-time">
+                          <span>{item.time}</span>
+                        </div>
 
-              <h1>Agenda</h1>
+                        <div className="agenda-details">
+                          <span className="agenda-item-type">{activeHighlight}</span>
 
-              <div className="agenda-heading-line" />
-            </div>
+                          <h2>{item.title}</h2>
 
-            <div className="agenda-layout">
-              <aside className="agenda-sidebar">
-                <div className="agenda-sidebar-card">
-                  <span className="agenda-sidebar-title">Highlights</span>
-
-                  {agendaHighlights.map((highlight, index) => (
-                    <button
-                      key={highlight}
-                      type="button"
-                      className={`agenda-sidebar-item ${
-                        activeHighlight === highlight ? 'active' : ''
-                      }`}
-                      onClick={() => setActiveHighlight(highlight)}
-                    >
-                      <span className="agenda-sidebar-number">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-
-                      <span>{highlight}</span>
-                    </button>
-                  ))}
-                </div>
-              </aside>
-
-              <div className="agenda-content">
-                <div className="agenda-table-wrapper">
-                  <div className="agenda-table">
-                    <div className="agenda-table-header">
-                      <div className="agenda-table-time-column">Timing</div>
-
-                      <div className="agenda-table-details-column">Agenda</div>
-                    </div>
-
-                    <div className="agenda-table-body">
-                      {activeAgendaItems.map((item) => (
-                        <article
-                          key={`${activeHighlight}-${item.time}-${item.title}`}
-                          className="agenda-table-row"
-                        >
-                          <div className="agenda-time">
-                            <span>{item.time}</span>
-                          </div>
-
-                          <div className="agenda-details">
-                            <span className="agenda-item-type">{activeHighlight}</span>
-
-                            <h2>{item.title}</h2>
-
-                            {item.description && <p>{item.description}</p>}
-                          </div>
-                        </article>
-                      ))}
-                    </div>
+                          {item.description && <p>{item.description}</p>}
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="agenda-mobile-list">
-                  {activeAgendaItems.map((item) => (
-                    <article
-                      key={`mobile-${activeHighlight}-${item.time}-${item.title}`}
-                      className="agenda-mobile-card"
-                    >
-                      <div className="agenda-mobile-time">{item.time}</div>
+              <div className="agenda-mobile-list">
+                {activeAgendaItems.map((item) => (
+                  <article
+                    key={`mobile-${activeHighlight}-${item.time}-${item.title}`}
+                    className="agenda-mobile-card"
+                  >
+                    <div className="agenda-mobile-time">{item.time}</div>
 
-                      <div className="agenda-mobile-content">
-                        <span>{activeHighlight}</span>
+                    <div className="agenda-mobile-content">
+                      <span>{activeHighlight}</span>
 
-                        <h2>{item.title}</h2>
+                      <h2>{item.title}</h2>
 
-                        {item.description && <p>{item.description}</p>}
-                      </div>
-                    </article>
-                  ))}
-                </div>
+                      {item.description && <p>{item.description}</p>}
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </div>

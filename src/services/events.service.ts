@@ -7,10 +7,12 @@ import {
   getWebsiteDomain,
   readStoredWebsiteAuth,
 } from '@/lib/website-auth';
+import { getImageUrl } from '@/lib/image-url';
 import { apiFetch } from '@/services/apiFetch';
 
 export type WebsiteEvent = {
   id: string;
+  slug?: string;
   title?: string;
   name?: string;
   eventName?: string;
@@ -49,7 +51,29 @@ function normalizeEvent(data: RawEvent, fallbackId = ''): WebsiteEvent {
           ? data.startDate
           : undefined,
     ...data,
+    slug: typeof data.slug === 'string' ? data.slug.trim() : undefined,
+    image:
+      getImageUrl(data.image) ||
+      getImageUrl(data.heroImage) ||
+      getImageUrl(data.bannerImage) ||
+      getImageUrl(data.bannerImageId) ||
+      getImageUrl(data.banner) ||
+      getImageUrl(data.coverImage) ||
+      getImageUrl(data.thumbnail),
   };
+}
+
+export function getWebsiteEventSlug(event: WebsiteEvent): string {
+  if (typeof event.slug === 'string' && event.slug.trim()) return event.slug.trim();
+
+  const title = event.title ?? event.name ?? event.eventName ?? '';
+  const generatedSlug = title
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  return generatedSlug || 'event';
 }
 
 function normalizeEventsResponse(res: unknown): WebsiteEvent[] {

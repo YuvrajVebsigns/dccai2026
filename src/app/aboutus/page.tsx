@@ -141,7 +141,7 @@ export default function AboutUsPage() {
                     alt={card.alt}
                     width={500}
                     height={290}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 820px) 230px, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
 

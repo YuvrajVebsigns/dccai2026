@@ -14,7 +14,7 @@ export default function HeroSection() {
   return (
     <section className="hero-section">
       <Image
-        src="/assets/hero/hero3.png"
+        src="/assets/hero/dccai-poster.png"
         alt="CIO Choice"
         width={1400}
         height={800}
@@ -23,7 +23,7 @@ export default function HeroSection() {
       />
 
       <button onClick={handleScroll} className="scroll-btn" aria-label="Scroll Down">
-        <span>Scroll Down</span>
+        {/* <span>Scroll Down</span> */}
         <ArrowDown size={18} />
       </button>
 

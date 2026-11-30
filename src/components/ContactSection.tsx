@@ -416,7 +416,7 @@ export default function ContactSection() {
 
             if (errorCode === '110200') {
               setPopupMessage(
-                'CAPTCHA domain is not authorized in Cloudflare. Please add this website hostname to Turnstile Hostname Management.',
+                'Security verification is unavailable for this domain. Please contact support.',
               );
             } else {
               setPopupMessage('CAPTCHA verification failed. Please try again.');
@@ -1007,7 +1007,7 @@ export default function ContactSection() {
                     {captchaStatus === 'verified'
                       ? 'Verification successful'
                       : captchaStatus === 'verifying'
-                        ? 'Verifying...'
+                        ? 'Verifying your submission'
                         : captchaStatus === 'error'
                           ? 'Verification failed'
                           : 'Verify you are human'}
@@ -1017,7 +1017,7 @@ export default function ContactSection() {
                     {captchaStatus === 'verified'
                       ? 'You can now submit the form.'
                       : captchaStatus === 'verifying'
-                        ? 'Cloudflare is checking your request.'
+                        ? 'Please wait while we complete the security check.'
                         : captchaStatus === 'error'
                           ? 'Please try again.'
                           : !isFormComplete
@@ -1051,7 +1051,7 @@ export default function ContactSection() {
                     {captchaStatus === 'loading'
                       ? 'Loading...'
                       : captchaStatus === 'verifying'
-                        ? 'Checking...'
+                        ? 'Verifying...'
                         : 'I’m human'}
                   </button>
                 )}

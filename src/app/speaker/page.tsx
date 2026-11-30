@@ -14,6 +14,7 @@ type Speaker = {
   designation?: string;
   company?: string;
   image?: string;
+  feedback?: string;
 };
 
 type SpeakerGroup = {
@@ -72,6 +73,7 @@ function normalizeSpeakerRecord(record: Record<string, unknown>): Speaker | null
     image:
       getImageUrl(record.avatar ?? record.image ?? record.photo ?? record.file ?? record.media) ||
       undefined,
+    feedback: getString(record.feedback) || getString(record.quote) || undefined,
   };
 }
 
@@ -285,10 +287,12 @@ export default function SpeakersPage() {
   if (loading) {
     return (
       <main className="speakers-page">
-        <section className="speakers-section">
-          <div className="speakers-container">
-            <p>Loading speaker page...</p>
-          </div>
+        <section className="speakers-section flex min-h-[calc(100vh-100px)] items-center justify-center">
+          <div
+            className="relative z-10 h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+            role="status"
+            aria-label="Loading speakers"
+          />
         </section>
       </main>
     );
@@ -362,6 +366,9 @@ export default function SpeakersPage() {
                           ) : null}
                           {speaker.company ? (
                             <p className="speaker-company">{speaker.company}</p>
+                          ) : null}
+                          {speaker.feedback ? (
+                            <blockquote className="speaker-feedback">{speaker.feedback}</blockquote>
                           ) : null}
                           <span className="speaker-card-line" />
                         </div>

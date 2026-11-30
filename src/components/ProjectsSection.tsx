@@ -5,7 +5,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { fetchWebsiteEvents, WebsiteEvent } from '@/services/events.service';
+import {
+  fetchWebsiteEvents,
+  getWebsiteEventSlug,
+  type WebsiteEvent,
+} from '@/services/events.service';
 
 // function getStoredWebsiteId(): string | undefined {
 //   if (typeof window === 'undefined') return undefined;
@@ -78,7 +82,7 @@ export default function ProjectsSection() {
   // });
 
   return (
-    <section className="project-section">
+    <section className="project-section home-events-section">
       <div className="project-container">
         <div className="project-heading">
           {/* <h2 className="project-title">
@@ -116,7 +120,13 @@ export default function ProjectsSection() {
 
         <div className="project-grid">
           {events === null ? (
-            <div className="events-loading">Loading events…</div>
+            <div className="events-loading col-span-full flex min-h-[300px] items-center justify-center">
+              <div
+                className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+                role="status"
+                aria-label="Loading events"
+              />
+            </div>
           ) : events.length === 0 ? (
             <div className="events-empty">No events available.</div>
           ) : (
@@ -128,29 +138,22 @@ export default function ProjectsSection() {
                   (item['eventName'] as unknown) ??
                   'Event',
               );
-              const slug =
-                item.id && typeof item.id === 'string'
-                  ? String(item.id)
-                  : title
-                      .toLowerCase()
-                      .replace(/\s+/g, '-')
-                      .replace(/[^a-z0-9-]/g, '');
+              const slug = getWebsiteEventSlug(item);
 
-              const imageSrc = String(
-                item.image ?? item.heroImage ?? item.banner ?? '/assets/blogs/blog-1.webp',
-              );
+              const imageSrc = item.image || '/assets/blogs/blog-1.webp';
               const category = String(item.category ?? 'Events');
 
               return (
-                <Link key={slug} href={`/events/${slug}`}>
+                <Link key={item.id || slug} href={`/events/${slug}`}>
                   <div className="project-card" ref={index === 0 ? customLeftRef : customRightRef}>
-                    <div className="project-image-wrap">
+                    <div className="project-image-wrap project-image-wrap--contain">
                       <Image
                         src={imageSrc}
                         alt={title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="project-image"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1344px) 50vw, 608px"
+                        className="project-image project-image--contain"
+                        unoptimized
                       />
                     </div>
 

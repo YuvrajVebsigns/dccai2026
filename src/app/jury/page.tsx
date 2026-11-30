@@ -95,6 +95,7 @@ type JuryMember = {
   designation?: string;
   company?: string;
   image?: string;
+  feedback?: string;
 };
 
 type JuryGroup = {
@@ -155,6 +156,7 @@ function normalizeJuryRecord(record: Record<string, unknown>): JuryMember | null
     image:
       getImageUrl(record.avatar ?? record.image ?? record.photo ?? record.file ?? record.media) ||
       undefined,
+    feedback: getString(record.feedback) || getString(record.quote) || undefined,
   };
 }
 
@@ -377,6 +379,10 @@ export default function JuryPage() {
 
                           {member.designation && (
                             <p className="jury-designation">{member.designation}</p>
+                          )}
+
+                          {member.feedback && (
+                            <blockquote className="jury-feedback">{member.feedback}</blockquote>
                           )}
 
                           {member.company && <p className="jury-company">{member.company}</p>}

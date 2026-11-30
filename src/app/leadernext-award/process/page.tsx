@@ -1,89 +1,58 @@
 import {
-  Award,
-  BriefcaseBusiness,
   CheckCircle2,
   ClipboardList,
   FileSearch,
   Gavel,
   MessageCircleMore,
   Network,
-  ShieldCheck,
   UserRoundCheck,
-  // UsersRound,
 } from 'lucide-react';
 
 const evaluationSteps = [
   {
     number: '01',
-    title: 'Achievement Data Review',
-    description: 'Combining data on professional achievements and career milestones till date.',
+    description: 'Combining Data on achievements till date.',
     icon: FileSearch,
   },
   {
     number: '02',
-    title: 'Industry Participation',
-    description:
-      'Analyzing involvement in professional associations, technology forums, and industry groups.',
+    description: 'Analyzing involvement in Associations and Industry groups.',
     icon: Network,
   },
   {
     number: '03',
-    title: 'Social Media Engagement',
-    description:
-      'Conducting random sampling of professional social media engagement and thought leadership.',
+    description: 'Random sampling of Social Media Engagement.',
     icon: MessageCircleMore,
   },
   {
     number: '04',
-    title: 'Recent Executive Achievements',
     description:
-      'Collecting inputs from executives on their key professional achievements during the last 12 months.',
+      'Inputs from the executives themselves on the key achievements in the last 12 months.',
     icon: ClipboardList,
   },
   {
     number: '05',
-    title: 'Leadership Assessment',
     description:
-      'Evaluating interpersonal skills, emotional intelligence, communication, decision-making, and leadership potential.',
+      'Undertaking leadership assessment to analyze interpersonal skills, emotional intelligence, and more.',
     icon: UserRoundCheck,
   },
   {
     number: '06',
-    title: 'Jury Interview',
     description:
-      'Shortlisted senior IT and digital executives are interviewed by the panel of jurors before the winners are selected.',
+      'Shortlisted senior IT and digital executives will be interviewed by the panel of jurors to prepare a list of winners.',
     icon: Gavel,
   },
 ];
 
 const eligibilityCriteria = [
-  'Applicants must be residents of India at the time of submitting their application for the LeaderNext Awards 2026.',
-  'Applicants should report directly to the CIO, CDO, ICT Leader, or the senior-most technology decision-maker within their organization.',
-  'A minimum of 10 years of full-time professional work experience is required in the information technology or digital domain.',
-  'Only one application per individual is permitted. Multiple entries submitted by the same applicant will not be considered.',
-  'Applicants must currently be employed by a registered company or organization. Self-employed professionals and consultants are not eligible.',
-  'Applicants must provide valid supporting documents verifying their current employment, work experience, and personal information during the application process.',
-  'Written approval or formal permission from the applicant’s current employer is required to participate in the LeaderNext Awards 2026 program.',
+  'A resident of India at the time of application.',
+  'Applicants reporting directly to the CIO/CDO/ICT Leader/Senior Most ICT Decision Maker of the organization can apply.',
+  'A minimum of 10 years of full-time work experience.',
+  'Application only once per applicant permissible.',
+  'Currently employed within a company or organization (self-employment is not eligible).',
+  'Valid documentation of current work experience and personal details.',
+  'Permissions required from current employer organization to be a part of LeaderNext Awards 2026.',
 ];
-
-// const processHighlights = [
-//   {
-//     icon: UsersRound,
-//     title: 'Industry-Led Selection',
-//     description: 'India’s leading CIOs and business leaders guide the complete process.',
-//   },
-//   {
-//     icon: ShieldCheck,
-//     title: 'Credible Evaluation',
-//     description: 'Candidates are assessed through data, leadership review, and jury interviews.',
-//   },
-//   {
-//     icon: Award,
-//     title: 'Future CXO Recognition',
-//     description:
-//       'The platform identifies senior professionals ready to advance into C-Suite roles.',
-//   },
-// ];
 
 export default function LeaderNextProcessPage() {
   return (
@@ -160,36 +129,23 @@ export default function LeaderNextProcessPage() {
         <div className="ln-process-container">
           <div className="ln-jury-layout">
             <div className="ln-jury-title">
-              <span className="ln-process-label">
-                <Gavel size={15} aria-hidden="true" />
-                Selection Leadership
-              </span>
-
-              <h2>India’s Leading CIOs and Business Leaders Lead the Selection</h2>
+              <h2>LeaderNext</h2>
+              <p className="ln-jury-intro">
+                LeaderNext is a transformative and influential platform dedicated to honouring the
+                brightest technology minds of our nation who are poised to take on CXOs role in the
+                future.
+              </p>
             </div>
 
             <div className="ln-jury-copy">
               <p>
-                India&apos;s leading CIOs and business leaders play the lead role in the selection
-                of the LeaderNext award winners. The jury members cumulatively represent rich
-                leadership experience backed by technical and digital expertise.
+                India’s leading CIOs and Business Leaders play the lead role in the selection of the
+                LeaderNext award winners. The jury members cumulatively represent rich leadership
+                experience backed with technical and digital expertise and are entrusted to define
+                the award selection criteria, interview candidates, and approve the list of winners.
+                The jury evaluates and appraises candidates based on their career achievements,
+                professional expertise, and leadership potential to join the C-Suite.
               </p>
-
-              <p>
-                They are entrusted to define the award selection criteria, interview candidates, and
-                approve the list of winners. The jury evaluates and appraises candidates based on
-                their career achievements, professional expertise, and leadership potential to join
-                the C-Suite.
-              </p>
-
-              <div className="ln-jury-message">
-                <ShieldCheck size={24} aria-hidden="true" />
-
-                <span>
-                  The process is structured to identify accomplished technology professionals with
-                  the capability and potential to become the next generation of enterprise leaders.
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -202,21 +158,11 @@ export default function LeaderNextProcessPage() {
       <section className="ln-evaluation-section">
         <div className="ln-process-container">
           <div className="ln-section-heading">
-            <span className="ln-process-label">
-              <ClipboardList size={15} aria-hidden="true" />
-              Complete Evaluation Process
-            </span>
-
-            <h2>Six Stages of Evaluation</h2>
-
-            <p>
-              Every candidate is assessed through a combination of professional data, industry
-              participation, leadership capabilities, and direct jury interaction.
-            </p>
+            <h2>The complete evaluation process includes-</h2>
           </div>
 
           <div className="ln-evaluation-timeline">
-            {evaluationSteps.map((step, index) => {
+            {evaluationSteps.map((step) => {
               const Icon = step.icon;
 
               return (
@@ -231,30 +177,12 @@ export default function LeaderNextProcessPage() {
                     </div>
 
                     <div className="ln-evaluation-copy">
-                      <span className="ln-evaluation-stage">Stage {index + 1}</span>
-                      <h3>{step.title}</h3>
                       <p>{step.description}</p>
                     </div>
                   </div>
                 </article>
               );
             })}
-          </div>
-
-          <div className="ln-final-stage">
-            <div className="ln-final-stage-icon">
-              <Award size={32} aria-hidden="true" />
-            </div>
-
-            <div>
-              <span>Final Outcome</span>
-              <h3>Winner List Prepared and Approved by the Jury</h3>
-
-              <p>
-                Following the leadership assessment and jury interviews, the panel prepares and
-                approves the final list of LeaderNext 2026 winners.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -267,26 +195,9 @@ export default function LeaderNextProcessPage() {
         <div className="ln-process-container">
           <div className="ln-eligibility-layout">
             <div className="ln-eligibility-summary">
-              <span className="ln-process-label ln-process-label-light">
-                <BriefcaseBusiness size={15} aria-hidden="true" />
-                Eligibility Criteria
-              </span>
+              <h2>Eligibility Criteria</h2>
 
-              <h2>Who Is Eligible for LeaderNext 2026?</h2>
-
-              <p>
-                Applicants must meet the required residency, reporting, experience, employment, and
-                documentation conditions.
-              </p>
-
-              <div className="ln-experience-card">
-                <strong>10+</strong>
-
-                <div>
-                  <span>Minimum Experience</span>
-                  <p>Years of full-time professional work experience required.</p>
-                </div>
-              </div>
+              <p>The eligibility criteria for applicants of LeaderNext 2026 are:</p>
             </div>
 
             <div className="ln-eligibility-grid">

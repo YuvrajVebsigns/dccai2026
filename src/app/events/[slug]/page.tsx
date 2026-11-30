@@ -3,17 +3,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
-import { ArrowUpLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { FaFacebookF, FaInstagram, FaLink, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import ClientErrorBoundary from '@/components/ClientErrorBoundary';
 import EventDetailsAnimated from '@/components/EventDetailsAnimated';
 import EventSponsorsSection from '@/components/EventSponsorsSection';
+import { resolveEventSponsors } from '@/lib/event-sponsors';
 import {
   fetchWebsiteEventByIdOrSlug,
   fetchWebsiteEvents,
+  getWebsiteEventSlug,
   type WebsiteEvent,
 } from '@/services/events.service';
+import type { WebsiteSponsor } from '@/services/sponsors.service';
 
 type EventSection = {
   heading: string;
@@ -26,6 +29,28 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function getString(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value : fallback;
+}
+
+function formatEventDate(value: string): string {
+  if (!value) return 'Date to be announced';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  const options: Intl.DateTimeFormatOptions = {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+  };
+
+  if (/[T ]\d{1,2}:\d{2}/.test(value)) {
+    options.hour = 'numeric';
+    options.minute = '2-digit';
+  }
+
+  return new Intl.DateTimeFormat('en-US', options).format(date);
 }
 
 function getEventField(event: WebsiteEvent, key: string): unknown {
@@ -46,9 +71,13 @@ export default function EventDetailsPage() {
   const slug: string = Array.isArray(params?.slug) ? (params.slug[0] ?? '') : (params?.slug ?? '');
 
   const [event, setEvent] = useState<WebsiteEvent | null>(null);
+  const [eventSponsors, setEventSponsors] = useState<WebsiteSponsor[]>([]);
+  const [sponsorError, setSponsorError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showShareOptions, setShowShareOptions] = useState(false);
+  const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const copyNoticeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function extractTextFromContent(content: unknown): string {
     if (!content) return '';
@@ -120,8 +149,7 @@ export default function EventDetailsPage() {
           const list = await fetchWebsiteEvents();
 
           const matched = list.find(
-            (item) =>
-              String(getEventField(item, 'id')) === slug || getEventField(item, 'slug') === slug,
+            (item) => String(item.id) === slug || getWebsiteEventSlug(item) === slug,
           );
 
           if (matched) {
@@ -154,6 +182,43 @@ export default function EventDetailsPage() {
     };
   }, [slug]);
 
+  useEffect(() => {
+    const currentEvent = event;
+
+    if (currentEvent === null) {
+      setEventSponsors([]);
+      setSponsorError(null);
+      return;
+    }
+
+    let isMounted = true;
+    setEventSponsors([]);
+    setSponsorError(null);
+
+    resolveEventSponsors(currentEvent)
+      .then((sponsors) => {
+        if (isMounted) setEventSponsors(sponsors);
+      })
+      .catch(() => {
+        if (isMounted) {
+          setSponsorError('Event sponsor details could not be loaded. Please try again later.');
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [event]);
+
+  useEffect(
+    () => () => {
+      if (copyNoticeTimeout.current !== null) {
+        clearTimeout(copyNoticeTimeout.current);
+      }
+    },
+    [],
+  );
+
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/events/${slug}` : '';
   const displayTitle = event?.title || 'Check this event';
 
@@ -184,18 +249,31 @@ export default function EventDetailsPage() {
   async function copyLinkToClipboard() {
     try {
       await navigator.clipboard.writeText(shareUrl);
-      // Small UX feedback could be added here (toast), kept minimal per request
+      setCopyNotice('Link copied');
     } catch (_) {
-      // ignore
+      setCopyNotice('Unable to copy link');
     }
+
+    if (copyNoticeTimeout.current !== null) {
+      clearTimeout(copyNoticeTimeout.current);
+    }
+
+    copyNoticeTimeout.current = setTimeout(() => {
+      setCopyNotice(null);
+      copyNoticeTimeout.current = null;
+    }, 3000);
   }
 
   // Inline icon components removed (not used) to satisfy linter
 
   if (isLoading) {
     return (
-      <main className="event-details-page">
-        <p style={{ padding: '80px 20px', textAlign: 'center' }}>Loading event...</p>
+      <main className="event-details-page event-details-loading">
+        <div
+          className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+          role="status"
+          aria-label="Loading event"
+        />
       </main>
     );
   }
@@ -263,14 +341,15 @@ export default function EventDetailsPage() {
     author: String(
       getEventField(event, 'organizer') ?? getEventField(event, 'author') ?? 'CORE Media',
     ),
-    date: String(getEventField(event, 'startsAt') ?? getEventField(event, 'date') ?? ''),
+    date: formatEventDate(
+      String(getEventField(event, 'startsAt') || getEventField(event, 'date') || ''),
+    ),
     heroImage: String(
       getEventField(event, 'image') ??
         getEventField(event, 'heroImage') ??
         getEventField(event, 'banner') ??
         '/assets/blogs/blog-1.webp',
     ),
-    badge: String(getEventField(event, 'category') ?? 'Events'),
     summary: extractTextFromContent(
       getEventField(event, 'description') ?? getEventField(event, 'summary') ?? '',
     ),
@@ -389,7 +468,12 @@ export default function EventDetailsPage() {
         <ClientErrorBoundary>
           <EventDetailsAnimated featuredEvent={featuredEvent} readableSlug={readableSlug} />
 
-          <EventSponsorsSection />
+          {sponsorError ? (
+            <p className="event-sponsors-error" role="status">
+              {sponsorError}
+            </p>
+          ) : null}
+          <EventSponsorsSection sponsors={eventSponsors} />
 
           {contentBlocks.length > 0 ? (
             <div>{contentBlocks.map((block, index) => renderBlock(block, index))}</div>
@@ -416,37 +500,31 @@ export default function EventDetailsPage() {
               </div>
             ) : null}
 
-            {/* <div style={{ marginTop: 24 }}>
-             
-              <Link href="/register" className="-btn">
-                <span>Registration</span>
-
-                <div className="talk-btn-icon">
+            <div className="event-registration-wrap">
+              <Link
+                href="/events"
+                className="backbutton event-details-action-button event-details-back-button"
+              >
+                <span>Back</span>
+                <div className="backbutton-icon">
                   <ArrowUpRight size={18} />
                 </div>
               </Link>
-            </div> */}
 
-            <div className="event-registration-wrap">
-              {' '}
-              <Link href="/register" className="event-action-btn">
-                {' '}
-                <span>Registration</span>{' '}
-                <span className="event-action-btn-icon">
-                  {' '}
-                  <ArrowUpRight size={18} />{' '}
-                </span>{' '}
-              </Link>{' '}
-            </div>
+              <Link href="/register" className="backbutton event-details-action-button">
+                <span>Registration</span>
+                <div className="backbutton-icon">
+                  <ArrowUpRight size={18} />
+                </div>
+              </Link>
 
-            <div style={{ marginTop: 24 }}>
               <div className="share-container">
                 <button
                   type="button"
-                  className="backbutton"
+                  className="backbutton event-details-action-button"
                   onClick={() => setShowShareOptions((s) => !s)}
                   aria-expanded={showShareOptions}
-                  aria-haspopup="menu"
+                  aria-controls="share-options"
                   id="share-button"
                 >
                   <span>Share Event</span>
@@ -455,49 +533,69 @@ export default function EventDetailsPage() {
                   </div>
                 </button>
 
-                <br />
-
                 {showShareOptions ? (
-                  <div className="share-popup" role="menu" aria-labelledby="share-button">
+                  <div
+                    className="share-popup"
+                    id="share-options"
+                    role="group"
+                    aria-label="Share event using"
+                  >
                     <button
                       type="button"
                       onClick={handleShareWhatsApp}
                       className="share-option whatsapp"
+                      aria-label="Share on WhatsApp"
+                      title="WhatsApp"
                     >
-                      <span>WhatsApp</span>
+                      <FaWhatsapp aria-hidden="true" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleShareFacebook}
                       className="share-option facebook"
+                      aria-label="Share on Facebook"
+                      title="Facebook"
                     >
-                      <span>Facebook</span>
+                      <FaFacebookF aria-hidden="true" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleShareTwitter}
                       className="share-option twitter"
+                      aria-label="Share on X"
+                      title="X"
                     >
-                      <span>Twitter</span>
+                      <FaXTwitter aria-hidden="true" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleShareInstagram}
                       className="share-option instagram"
+                      aria-label="Share on Instagram"
+                      title="Instagram"
                     >
-                      <span>Instagram</span>
+                      <FaInstagram aria-hidden="true" />
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={copyLinkToClipboard}
-                      className="share-option copy"
-                    >
-                      <span>Copy Link</span>
-                    </button>
+                    <div className="share-copy-wrap">
+                      {copyNotice ? (
+                        <span className="share-copy-toast" role="status" aria-live="polite">
+                          {copyNotice}
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={copyLinkToClipboard}
+                        className="share-option copy"
+                        aria-label="Copy event link"
+                        title="Copy link"
+                      >
+                        <FaLink aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
                 ) : null}
               </div>

@@ -84,6 +84,7 @@ import Link from 'next/link';
 // import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import FounderLinkedInLink from '@/components/FounderLinkedInLink';
 
 export default function FoundersMessage() {
   const sectionRef = useScrollAnimation<HTMLDivElement>({
@@ -129,8 +130,13 @@ export default function FoundersMessage() {
             ideas, build trusted relationships, and unlock new business opportunities. As the B2B
             technology landscape continues to evolve, we remain committed to creating experiences
             that inspire collaboration, encourage innovation, and deliver measurable value for every
-            stakeholder.
+            stakeholder.{' '}
+            <Link href="/foundermessage" className="founder-readmore-btn">
+              Read more
+            </Link>
           </p>
+
+          <br />
 
           {/* QUOTE */}
           {/* <blockquote className="founder-quote">
@@ -140,16 +146,13 @@ export default function FoundersMessage() {
             </p>
           </blockquote> */}
 
-          <div className="founder-readmore-wrap">
-            <Link href="/foundermessage" className="founder-readmore-btn">
-              Read more
-            </Link>
-          </div>
-
           {/* AUTHOR */}
           <div className="founder-author">
-            <h3>Anoop Mathur</h3>
-            <span>Founder, CORE MEDIA</span>
+            <div>
+              <h3>Anoop Mathur</h3>
+              <span>Founder, CORE MEDIA</span>
+            </div>
+            <FounderLinkedInLink />
           </div>
 
           {/* BUTTON */}

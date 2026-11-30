@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Partner2026Page() {
   const partnerGroups = [
     {
@@ -62,7 +64,12 @@ export default function Partner2026Page() {
               <div className="partner-grid-static">
                 {group.logos.map((logo, index) => (
                   <div key={index} className="partner-card">
-                    <img src={logo} alt={`${group.title} ${index + 1}`} />
+                    <Image
+                      src={logo}
+                      alt={`${group.title} ${index + 1}`}
+                      width={250}
+                      height={145}
+                    />
                   </div>
                 ))}
               </div>

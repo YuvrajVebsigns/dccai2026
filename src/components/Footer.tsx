@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, Send } from 'lucide-react';
@@ -11,6 +11,13 @@ export default function Footer() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  useEffect(() => {
+    if (message?.type !== 'success') return;
+
+    const timeoutId = window.setTimeout(() => setMessage(null), 3000);
+    return () => window.clearTimeout(timeoutId);
+  }, [message]);
 
   const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,7 +34,7 @@ export default function Footer() {
       const response = await subscribeToNewsletter(email);
 
       if (response.success) {
-        setMessage({ type: 'success', text: 'Successfully subscribed to newsletter!' });
+        setMessage({ type: 'success', text: 'Successfully subscribed!' });
         setEmail('');
       } else {
         setMessage({
@@ -240,7 +247,13 @@ export default function Footer() {
           </div>
 
           {/* COPYRIGHT */}
-          <div className="footer-copy">Copyright © 2026 CORE Media. All Rights Reserved.</div>
+          <div className="footer-copy">
+            © Copyright 2026 <strong>Data Center, Cloud and AI World 2026</strong> All Rights
+            Reserved. Design by{' '}
+            <a href="https://growthwell.com/" target="_blank" rel="noopener noreferrer">
+              Growthwell
+            </a>
+          </div>
         </div>
       </div>
     </footer>

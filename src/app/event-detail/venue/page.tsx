@@ -1,26 +1,22 @@
-import { MapPin, Navigation, Phone } from 'lucide-react';
+import { MapPin, Navigation } from 'lucide-react';
 
 const venueDetails = {
-  name: 'DCCAI',
+  name: 'ITC Maratha',
   address:
-    'Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio, Andheri (East), Mumbai – 400072, INDIA',
-  phone: '+91 22 4608 0974',
-  mapQuery:
-    'Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio, Andheri (East), Mumbai – 400072, INDIA',
+    'Chhatrapati Shivaji Maharaj Int’l Airport Rd, near International Airport, Ashok Nagar, Andheri East, Mumbai, Maharashtra 400099',
 };
 
 export default function VenuePage() {
-  const googleMapUrl =
-    'https://www.google.com/maps?q=A1+Wing,+3rd+Floor,+Oberoi+Garden+Estate,+Near+Chandivali+Studio,+Andheri+East,+Mumbai+400072,+India&output=embed';
+  const mapLocation = encodeURIComponent(`${venueDetails.name}, ${venueDetails.address}`);
+  const googleMapUrl = 'https://maps.google.com/maps?ll=19.1031,72.8697&z=16&output=embed';
 
-  const directionsUrl =
-    'https://www.google.com/maps/dir/?api=1&destination=A1+Wing,+3rd+Floor,+Oberoi+Garden+Estate,+Near+Chandivali+Studio,+Andheri+East,+Mumbai+400072,+India';
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapLocation}`;
 
   return (
     <main className="venue-page">
       <section className="venue-section">
         <div className="venue-header">
-          <span className="venue-header-label">Event Location</span>
+          {/* <span className="venue-header-label">Event Location</span> */}
 
           <h1>Venue</h1>
 
@@ -42,7 +38,7 @@ export default function VenuePage() {
           </div>
 
           <div className="venue-information">
-            <span className="venue-information-label">Address</span>
+            <span className="venue-information-label">Address:</span>
 
             <div className="venue-name-row">
               <div className="venue-icon-box">
@@ -52,14 +48,6 @@ export default function VenuePage() {
               <div>
                 <h2>{venueDetails.name}</h2>
                 <p>{venueDetails.address}</p>
-              </div>
-            </div>
-
-            <div className="venue-contact-row">
-              <div className="venue-contact-item">
-                <Phone size={17} strokeWidth={2.2} />
-
-                <a href={`tel:${venueDetails.phone.replace(/\s/g, '')}`}>{venueDetails.phone}</a>
               </div>
             </div>
 

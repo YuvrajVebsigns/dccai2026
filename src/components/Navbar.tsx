@@ -63,7 +63,6 @@ export default function Navbar() {
 
   const [activeHash, setActiveHash] = useState('');
 
-  const winnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // const speakersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const eventDetailCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -178,7 +177,6 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
 
-      if (winnersCloseTimer.current) clearTimeout(winnersCloseTimer.current);
       // if (speakersCloseTimer.current) clearTimeout(speakersCloseTimer.current);
       if (partnersCloseTimer.current) clearTimeout(partnersCloseTimer.current);
     };
@@ -217,13 +215,13 @@ export default function Navbar() {
             About DCCAI
           </Link>
 
-          <Link
+          {/* <Link
             href="/register"
             className={`nav-link ${pathname === '/register' ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Registration
-          </Link>
+          </Link> */}
 
           <Link
             href="/nominate"
