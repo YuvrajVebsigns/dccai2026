@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 // import { useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import FounderLinkedInLink from '@/components/FounderLinkedInLink';
 
@@ -15,6 +15,13 @@ export default function FoundersMessage() {
 
   return (
     <section ref={sectionRef} className="founder-message-section">
+      <div className="founder-back-container">
+        <Link href="/" className="founder-back-link">
+          <ArrowLeft size={17} aria-hidden="true" />
+          <span>Back</span>
+        </Link>
+      </div>
+
       <div className="founder-message-container">
         {/* LEFT SIDE IMAGE */}
         <div className="founder-image-wrapper">

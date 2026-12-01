@@ -442,6 +442,17 @@ export default function EventAgendaPage() {
             <div className="agenda-heading-line" />
           </div>
 
+          <div className="agenda-mobile-download">
+            <a
+              href="/DCCAI_Agenda.pdf"
+              download="DCCAI_Agenda.pdf"
+              className="agenda-download-button"
+            >
+              <Download size={16} strokeWidth={2.4} />
+              Download PDF
+            </a>
+          </div>
+
           <div className="agenda-layout">
             <aside className="agenda-sidebar">
               <div className="agenda-sidebar-card">

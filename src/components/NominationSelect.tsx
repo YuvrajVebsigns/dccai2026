@@ -14,6 +14,7 @@ type NominationSelectProps = {
   options: NominationSelectOption[];
   placeholder: string;
   disabled?: boolean;
+  required?: boolean;
   onChange: (value: string) => void;
 };
 
@@ -24,6 +25,7 @@ export default function NominationSelect({
   options,
   placeholder,
   disabled = false,
+  required = false,
   onChange,
 }: NominationSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -138,6 +140,7 @@ export default function NominationSelect({
         role="combobox"
         className={`nomination-select-trigger${isOpen ? ' nomination-select-trigger--open' : ''}`}
         aria-label={ariaLabel}
+        aria-required={required}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? `${id}-options` : undefined}

@@ -333,7 +333,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="blog-hero">
+      <section className="blog-hero events-listing-hero">
         <div className="blog-hero-media" ref={heroMediaRef}>
           <Image
             src="/assets/blogs/blog-1.webp"

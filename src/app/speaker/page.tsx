@@ -21,6 +21,7 @@ type SpeakerGroup = {
   title: string;
   description?: string;
   speakers: Speaker[];
+  centerHeading?: boolean;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -255,12 +256,17 @@ export default function SpeakersPage() {
           if (!pageData) return;
 
           const groups = buildSpeakerGroups(pageData);
+          const centerHeading =
+            pageData.slug === 'keynote-speakers' ||
+            pageData.slug === 'speaker' ||
+            pageData.slug === 'partner-speakers';
 
           groups.forEach((group) => {
             orderedGroups.push({
               title: pageData.title || group.title,
               description: pageData.shortDescription || group.description,
               speakers: group.speakers,
+              centerHeading,
             });
           });
         });
@@ -328,7 +334,9 @@ export default function SpeakersPage() {
           {speakerGroups.length > 0 ? (
             speakerGroups.map((group, groupIndex) => (
               <section
-                className={`speaker-group${group.speakers.length < 5 ? ' speaker-group--few' : ''}`}
+                className={`speaker-group${group.speakers.length < 5 ? ' speaker-group--few' : ''}${
+                  group.centerHeading ? ' speaker-group--center-heading' : ''
+                }`}
                 key={`${group.title}-${groupIndex}`}
               >
                 <div className="speaker-group-heading">

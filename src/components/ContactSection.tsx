@@ -209,6 +209,7 @@ import Image from 'next/image';
 import { ArrowUpRight, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { submitWebsiteContact } from '@/services/contacts.service';
+import NominationSelect from '@/components/NominationSelect';
 
 const SERVICE_OPTIONS = [
   'Business Strategy',
@@ -217,6 +218,11 @@ const SERVICE_OPTIONS = [
   'Brand Recognition',
   'Video Content',
 ];
+
+const SERVICE_SELECT_OPTIONS = SERVICE_OPTIONS.map((option) => ({
+  label: option,
+  value: option,
+}));
 
 const TURNSTILE_SCRIPT_SRC =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -948,22 +954,15 @@ export default function ContactSection() {
 
               {/* SERVICE */}
 
-              <select
-                name="service"
-                required
+              <NominationSelect
+                id="contact-service"
+                ariaLabel="Select a service"
                 value={service}
-                onChange={(event) => setService(event.target.value)}
-              >
-                <option value="" disabled>
-                  Select a Service *
-                </option>
-
-                {SERVICE_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+                options={SERVICE_SELECT_OPTIONS}
+                placeholder="Select a Service *"
+                required
+                onChange={setService}
+              />
             </div>
 
             {/* =================================================

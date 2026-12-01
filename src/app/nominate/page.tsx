@@ -399,7 +399,7 @@ export default function NominatePage() {
 
   if (!isNominationOpen) {
     return (
-      <main className="nominate-page-container">
+      <main className="nominate-page-container nominate-page-container--closed">
         <section className="nomination-status-card">
           <h1>Nominations are currently closed</h1>
           <p>Please check back later for updates on the nomination period.</p>
