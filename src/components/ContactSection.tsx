@@ -274,6 +274,8 @@ export default function ContactSection() {
 
   const turnstileWidgetIdRef = useRef<string | null>(null);
 
+  const domainErrorNotifiedRef = useRef(false);
+
   /* =========================================================
      UI STATE
   ========================================================= */
@@ -415,6 +417,11 @@ export default function ContactSection() {
             setIsRefreshingCaptcha(false);
 
             if (errorCode === '110200') {
+              if (domainErrorNotifiedRef.current) {
+                return;
+              }
+
+              domainErrorNotifiedRef.current = true;
               setPopupMessage(
                 'We’re unable to verify your submission right now. Please try again later.',
               );
@@ -543,7 +550,7 @@ export default function ContactSection() {
 
     const timer = window.setTimeout(() => {
       setPopupMessage(null);
-    }, 5000);
+    }, 3000);
 
     return () => {
       window.clearTimeout(timer);
