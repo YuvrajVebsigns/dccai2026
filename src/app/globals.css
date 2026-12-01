@@ -5914,46 +5914,71 @@ main.advisory-page .pagination-pages {
 
 .contact-popup {
   position: fixed;
-  margin-top: -20px;
   top: 24px;
   right: 24px;
   z-index: 9999;
   display: flex;
   align-items: center;
-  gap: 12px;
-  max-width: 360px;
-  width: auto;
-  padding: 14px 16px;
-  border-radius: 13px;
+  gap: 14px;
+  max-width: min(420px, calc(100vw - 32px));
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #f0dada;
+  border-left: 4px solid #8e0101;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.98);
-  color: #7a0d0d;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  color: #332929;
+  box-shadow: 0 16px 40px rgba(34, 18, 18, 0.18);
 }
 
 .contact-popup p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.45;
-  font-weight: 600;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .contact-popup-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #a6191b;
-  flex-shrink: 0;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #8e0101;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.contact-popup-dot::before {
+  content: '!';
 }
 
 .contact-popup button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
   margin-left: auto;
-  border: none;
-  background: transparent;
-  color: inherit;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f7eeee;
+  color: #6b5555;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
   padding: 0;
+}
+
+.contact-popup button:hover {
+  background: #f0dfdf;
+}
+
+.contact-popup button:focus-visible {
+  outline: 2px solid #8e0101;
+  outline-offset: 2px;
 }
 
 /* =========================================================

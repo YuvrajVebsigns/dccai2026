@@ -416,7 +416,7 @@ export default function ContactSection() {
 
             if (errorCode === '110200') {
               setPopupMessage(
-                'Security verification is unavailable for this domain. Please contact support.',
+                'We’re unable to verify your submission right now. Please try again later.',
               );
             } else {
               setPopupMessage('CAPTCHA verification failed. Please try again.');
@@ -864,7 +864,7 @@ export default function ContactSection() {
             <div className="contact-badge">⬢ GET IN TOUCH</div>
 
             {popupMessage && (
-              <div className="contact-popup" role="status" aria-live="polite">
+              <div className="contact-popup" role="alert" aria-live="assertive">
                 <span className="contact-popup-dot" aria-hidden="true" />
 
                 <p>{popupMessage}</p>
