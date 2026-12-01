@@ -263,7 +263,7 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
       {loadingComments ? <p className="blog-comments-panel-status">Loading comments...</p> : null}
 
       {!loadingComments && comments.length === 0 ? (
-        <p className="blog-comments-panel-status">No approved comments yet.</p>
+        <p className="blog-comments-panel-status">No comments yet. Be the first!</p>
       ) : null}
 
       <div className="blog-comments-panel-list">
@@ -288,7 +288,7 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
           marginBottom: '14px',
         }}
       >
-        <p className="blog-comments-panel-form-title" style={{ margin: 0 }}>
+        <p className="blog-comments-panel-form-title" style={{ margin: 0, whiteSpace: 'nowrap' }}>
           Post a comment
         </p>
 
@@ -296,13 +296,13 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
           style={{
-            background: '#a40000',
+            background: '#8e0101',
             color: '#ffffff',
             border: 'none',
             borderRadius: '999px',
-            padding: '9px 16px',
+            padding: '6px 12px',
             cursor: 'pointer',
-            fontSize: '13px',
+            fontSize: '12px',
             fontWeight: 600,
             whiteSpace: 'nowrap',
           }}
@@ -332,13 +332,19 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
             onChange={(e) => setAuthorEmail(e.target.value)}
           />
 
-          <textarea
-            rows={3}
-            placeholder="Your comment *"
-            value={content}
-            disabled={isSubmitting}
-            onChange={(e) => setContent(e.target.value)}
-          />
+          <div className="blog-comments-input-wrap">
+            <textarea
+              rows={3}
+              maxLength={500}
+              placeholder="Share your thoughts..."
+              value={content}
+              disabled={isSubmitting}
+              onChange={(e) => setContent(e.target.value)}
+            />
+            <span className="blog-comments-character-count" aria-live="polite">
+              {content.length}/500
+            </span>
+          </div>
 
           <button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Submitting...' : 'Submit Comment'}

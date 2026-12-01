@@ -16,9 +16,14 @@ export interface WebsiteBlogWebsite {
 }
 
 export interface WebsiteBlogAuthor {
-  email: string;
-  fullName: string;
-  id: string;
+  email?: string;
+  fullName?: string;
+  id?: string;
+  name?: string;
+  profileImage?: string;
+  company?: string | { name?: string; designation?: string };
+  designation?: string;
+  socialLinks?: unknown;
 }
 
 export interface WebsiteBlogItem {
@@ -122,6 +127,13 @@ function normalizeWebsiteBlog(blog: RawWebsiteBlogItem): WebsiteBlogItem {
 
   return {
     ...blog,
+    author: blog.author
+      ? {
+          ...blog.author,
+          profileImage:
+            getImageUrl(blog.author.profileImage) || getImageUrl(blog.author.profileImage),
+        }
+      : undefined,
     featureImage:
       getImageUrl(blog.featureImage) || getImageUrl(blog.featureImageId) || seo?.ogImage,
     seo,

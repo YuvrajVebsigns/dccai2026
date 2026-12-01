@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ChevronRight, ChevronLeft, Heart, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import BlogsLoadingSpinner from '@/components/BlogsLoadingSpinner';
 import {
   fetchWebsiteBlogs,
   submitWebsiteBlogLike,
@@ -16,7 +17,7 @@ function getBlogCategory(blog: WebsiteBlogItem) {
 }
 
 function getBlogAuthor(blog: WebsiteBlogItem) {
-  return blog.author?.fullName || 'CORE Media Team';
+  return blog.author?.name?.trim() || blog.author?.fullName?.trim() || '';
 }
 
 function getBlogImage(blog: WebsiteBlogItem) {
@@ -129,6 +130,8 @@ function AnimatedBlogCard({ blog, index, variant = 'animate-fade-in' }: Animated
     threshold: 0.12,
     once: false,
   });
+  const authorName = getBlogAuthor(blog);
+  const description = getBlogDescription(blog);
 
   return (
     <article ref={ref} className="blogpage-card" style={{ transitionDelay: `${index * 60}ms` }}>
@@ -149,6 +152,14 @@ function AnimatedBlogCard({ blog, index, variant = 'animate-fade-in' }: Animated
         </div> */}
 
         <h4 className="blogpage-heading blogpage-heading-fixed">{blog.title}</h4>
+
+        {authorName ? (
+          <p className="blogpage-author">
+            <span>By</span> <strong>{authorName}</strong>
+          </p>
+        ) : null}
+
+        {description ? <p className="blogpage-description">{description}</p> : null}
 
         <div className="blogpage-footer">
           <Link href={`/blog/${blog.slug}`} className="blogpage-readmore">
@@ -277,22 +288,20 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="blog-hero">
+      <section className="blog-hero blog-listing-hero">
         <div className="blog-hero-media" ref={heroMediaRef}>
           <Image
-            src="/assets/blogs/blog-1.webp"
+            src="/assets/blogs/new-banner2.webp"
             alt="Read Blog"
             fill
-            sizes="100vw"
+            sizes="calc(100vw - 32px)"
             priority
             className="blog-hero-image"
           />
         </div>
 
-        <div className="blog-hero-overlay"></div>
-
         <div className="blog-hero-content" ref={heroContentRef}>
-          <h1>Explore Insights</h1>
+          {/* <h1>Explore Insights</h1> */}
 
           <div className="blog-breadcrumb">
             <Link href="/" className="blog-breadcrumb-home">
@@ -320,7 +329,7 @@ export default function BlogPage() {
           <form className="blogpage-searchbar" onSubmit={(event) => event.preventDefault()}>
             <input
               type="text"
-              placeholder="Search blog here"
+              placeholder="Search blogs, topics or authors"
               value={searchTerm}
               onChange={(event) => {
                 setSearchTerm(event.target.value);
@@ -333,11 +342,6 @@ export default function BlogPage() {
             </button>
           </form>
 
-          <br />
-          <br />
-
-          {isLoading ? <p>Loading blogs...</p> : null}
-
           {!isLoading && error ? <p>{error}</p> : null}
 
           {!isLoading && !error && statusMessage ? (
@@ -345,22 +349,28 @@ export default function BlogPage() {
           ) : null}
 
           <div className="blogpage-grid">
+            {isLoading ? <BlogsLoadingSpinner /> : null}
+
             {!isLoading && !error && filteredCards.length === 0 ? (
               <div className="blogpage-card" style={{ gridColumn: '1 / -1', textAlign: 'center' }}>
                 <p>No blogs found.</p>
               </div>
             ) : null}
 
-            {filteredCards.map((blog, index) => {
-              const variant =
-                index % 3 === 0
-                  ? 'animate-fade-in-left'
-                  : index % 3 === 1
-                    ? 'animate-fade-in'
-                    : 'animate-fade-in-right';
+            {!isLoading
+              ? filteredCards.map((blog, index) => {
+                  const variant =
+                    index % 3 === 0
+                      ? 'animate-fade-in-left'
+                      : index % 3 === 1
+                        ? 'animate-fade-in'
+                        : 'animate-fade-in-right';
 
-              return <AnimatedBlogCard key={blog.id} blog={blog} index={index} variant={variant} />;
-            })}
+                  return (
+                    <AnimatedBlogCard key={blog.id} blog={blog} index={index} variant={variant} />
+                  );
+                })
+              : null}
           </div>
 
           <div className="blogpage-pagination" aria-label="Blog pagination">

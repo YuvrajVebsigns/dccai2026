@@ -14,7 +14,7 @@ export default function HeroSection() {
   return (
     <section className="hero-section">
       <Image
-        src="/assets/hero/dccai-poster.png"
+        src="/assets/hero/banner1.png"
         alt="CIO Choice"
         width={1400}
         height={800}

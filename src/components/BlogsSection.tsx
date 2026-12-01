@@ -311,6 +311,7 @@ import { ArrowUpRight, Heart, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import BlogCommentsPanel from '@/components/BlogCommentsPanel';
+import BlogsLoadingSpinner from '@/components/BlogsLoadingSpinner';
 import {
   fetchWebsiteBlogs,
   submitWebsiteBlogLike,
@@ -319,6 +320,14 @@ import {
 
 function getBlogImage(blog: WebsiteBlogItem) {
   return blog.featureImage || blog.seo?.ogImage || '/assets/blogs/blog-1.png';
+}
+
+function getBlogAuthor(blog: WebsiteBlogItem) {
+  return blog.author?.name?.trim() || blog.author?.fullName?.trim() || '';
+}
+
+function getBlogDescription(blog: WebsiteBlogItem) {
+  return blog.excerpt || blog.seo?.metaDescription || '';
 }
 
 export default function BlogsSection() {
@@ -516,75 +525,89 @@ export default function BlogsSection() {
         </div>
 
         <div className="blogs-grid">
+          {isLoading ? <BlogsLoadingSpinner /> : null}
+
           {!isLoading && blogs.length === 0 ? (
             <div className="blog-card" style={{ gridColumn: '1 / -1', textAlign: 'center' }}>
               <p>No blogs found right now.</p>
             </div>
           ) : null}
 
-          {blogs.map((blog, index) => {
-            const liked = likedBlogs.has(String(blog.id));
+          {!isLoading
+            ? blogs.map((blog, index) => {
+                const liked = likedBlogs.has(String(blog.id));
+                const authorName = getBlogAuthor(blog);
+                const description = getBlogDescription(blog);
 
-            return (
-              <Link
-                href={`/blog/${blog.slug}`}
-                className="blog-card"
-                key={String(blog.id)}
-                ref={blogRefs[index]}
-              >
-                <div className="blog-image-wrapper">
-                  <Image
-                    src={getBlogImage(blog)}
-                    alt={blog.title}
-                    width={420}
-                    height={320}
-                    className="blog-image"
-                    unoptimized
-                  />
-                </div>
+                return (
+                  <Link
+                    href={`/blog/${blog.slug}`}
+                    className="blogpage-card"
+                    key={String(blog.id)}
+                    ref={blogRefs[index]}
+                  >
+                    <div className="blogpage-image-wrap">
+                      <Image
+                        src={getBlogImage(blog)}
+                        alt={blog.title}
+                        width={420}
+                        height={260}
+                        className="blogpage-image"
+                        unoptimized
+                      />
+                    </div>
 
-                <div className="blog-content">
-                  <h4 className="blog-heading blog-heading-fixed">{blog.title}</h4>
+                    <div className="blogpage-content">
+                      <h4 className="blogpage-heading blogpage-heading-fixed">{blog.title}</h4>
 
-                  <div className="blogpage-footer">
-                    <span className="blog-readmore">
-                      <span className="blog-readmore-text">Read More</span>
-                      <span className="blog-arrow" aria-hidden="true">
-                        <ArrowUpRight size={16} />
-                      </span>
-                    </span>
+                      {authorName ? (
+                        <p className="blogpage-author">
+                          <span>By</span> <strong>{authorName}</strong>
+                        </p>
+                      ) : null}
 
-                    <span className="blog-engagement" aria-label="Blog engagement">
-                      <button
-                        type="button"
-                        className={`blog-engagement-item ${liked ? 'liked' : ''}`}
-                        aria-label={`${getLikesCount(blog)} likes`}
-                        onClick={(e) => handleLikeClick(e, blog.id)}
-                        style={liked ? { color: '#e53935' } : undefined}
-                      >
-                        <Heart size={14} fill={liked ? '#e53935' : 'none'} />
-                        <span>{getLikesCount(blog)}</span>
-                      </button>
+                      {description ? <p className="blogpage-description">{description}</p> : null}
 
-                      <button
-                        type="button"
-                        className="blog-engagement-item"
-                        aria-label={`${getCommentsCount(blog)} comments`}
-                        onClick={(e) => handleCommentToggle(e, blog.id)}
-                      >
-                        <MessageCircle size={14} />
-                        <span>{getCommentsCount(blog)}</span>
-                      </button>
-                    </span>
-                  </div>
+                      <div className="blogpage-footer">
+                        <span className="blogpage-readmore">
+                          Read More
+                          <span className="blogpage-arrow" aria-hidden="true">
+                            <ArrowUpRight size={12} />
+                          </span>
+                        </span>
 
-                  {openCommentsBlogId === blog.id && blog.id ? (
-                    <BlogCommentsPanel blogId={String(blog.id)} />
-                  ) : null}
-                </div>
-              </Link>
-            );
-          })}
+                        <span className="blogpage-engagement" aria-label="Blog engagement">
+                          <button
+                            type="button"
+                            className={`blogpage-engagement-item ${liked ? 'liked' : ''}`}
+                            aria-label={`${getLikesCount(blog)} likes`}
+                            onClick={(e) => handleLikeClick(e, blog.id)}
+                            style={liked ? { color: '#e53935' } : undefined}
+                          >
+                            <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
+                            <span>{getLikesCount(blog)}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            className="blogpage-engagement-item"
+                            aria-label={`${getCommentsCount(blog)} comments`}
+                            onClick={(e) => handleCommentToggle(e, blog.id)}
+                          >
+                            <MessageCircle size={14} />
+                            <span>{getCommentsCount(blog)}</span>
+                          </button>
+                        </span>
+                      </div>
+
+                      {openCommentsBlogId === blog.id && blog.id ? (
+                        <BlogCommentsPanel blogId={String(blog.id)} />
+                      ) : null}
+                    </div>
+                  </Link>
+                );
+              })
+            : null}
         </div>
 
         <div className="blogs-more">

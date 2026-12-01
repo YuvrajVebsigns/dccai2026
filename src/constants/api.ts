@@ -81,6 +81,13 @@ export const API_ENDPOINTS = {
       REGISTER: '/api/v1/website/attendees/register',
     },
 
+    NOMINATIONS: {
+      SUBMIT: '/api/v1/website/nominations',
+      STATUS: '/api/v1/website/nominations/status',
+      CATEGORIES: '/api/v1/website/nominations/categories',
+      SUB_CATEGORIES: '/api/v1/website/nominations/sub-categories',
+    },
+
     EVENTS: {
       BASE: '/api/v1/website/events',
       BY_ID: (id: string) => `/api/v1/website/events/${encodeURIComponent(id)}`,

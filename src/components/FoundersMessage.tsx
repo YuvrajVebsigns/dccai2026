@@ -125,12 +125,9 @@ export default function FoundersMessage() {
 
           {/* DESCRIPTION */}
           <p className="founder-description">
-            At CORE Media, our purpose has always been to create meaningful platforms that bring
-            together technology leaders, enterprises, innovators, and solution providers to exchange
-            ideas, build trusted relationships, and unlock new business opportunities. As the B2B
-            technology landscape continues to evolve, we remain committed to creating experiences
-            that inspire collaboration, encourage innovation, and deliver measurable value for every
-            stakeholder.{' '}
+            Over the last 14 years, CORE Media has successfully connected diverse stakeholders
+            across the ICT ecosystem — enterprises, technology providers, innovators, and business
+            leaders, creating platforms that enable dialogue, discovery, and decisive action.{' '}
             <Link href="/foundermessage" className="founder-readmore-btn">
               Read more
             </Link>

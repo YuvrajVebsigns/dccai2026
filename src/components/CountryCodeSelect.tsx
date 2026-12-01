@@ -9,6 +9,8 @@ type CountryCodeSelectProps = {
   onChange: (country: Country | undefined) => void;
   disabled?: boolean;
   id?: string;
+  className?: string;
+  sortAlphabetically?: boolean;
 };
 
 export function getDialCodeFromCountry(country: Country | undefined): string {
@@ -25,25 +27,33 @@ export default function CountryCodeSelect({
   onChange,
   disabled,
   id,
+  className,
+  sortAlphabetically = false,
 }: CountryCodeSelectProps) {
-  const options = useMemo(
-    () =>
-      getCountries().map((country: Country) => {
-        const dialCode = getDialCodeFromCountry(country);
-        const label = (en as Record<string, string>)[country] ?? country;
-        return {
-          country,
-          dialCode,
-          label: `${label} (${dialCode})`,
-        };
-      }),
-    [],
-  );
+  const options = useMemo(() => {
+    const countries = getCountries().map((country: Country) => {
+      const dialCode = getDialCodeFromCountry(country);
+      const countryName = (en as Record<string, string>)[country] ?? country;
+      return {
+        country,
+        countryName,
+        label: `${countryName} (${dialCode})`,
+      };
+    });
+
+    if (sortAlphabetically) {
+      countries.sort((first, second) =>
+        first.countryName.localeCompare(second.countryName, 'en', { sensitivity: 'base' }),
+      );
+    }
+
+    return countries;
+  }, [sortAlphabetically]);
 
   return (
     <select
       id={id}
-      className="registration-country-select"
+      className={['registration-country-select', className].filter(Boolean).join(' ')}
       value={value ?? ''}
       disabled={disabled}
       onChange={(e) => {

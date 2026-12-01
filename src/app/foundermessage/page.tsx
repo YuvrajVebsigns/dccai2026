@@ -46,38 +46,38 @@ export default function FoundersMessage() {
 
           {/* DESCRIPTION */}
           <p className="founder-description">
-            At CORE Media, our purpose has always been to create meaningful platforms that bring
-            together technology leaders, enterprises, innovators, and solution providers to exchange
-            ideas, build trusted relationships, and unlock new business opportunities. As the B2B
-            technology landscape continues to evolve, we remain committed to creating experiences
-            that inspire collaboration, encourage innovation, and deliver measurable value for every
-            stakeholder.
+            Over the last 14 years, CORE Media has successfully connected diverse stakeholders
+            across the ICT ecosystem — enterprises, technology providers, innovators, and business
+            leaders, creating platforms that enable dialogue, discovery, and decisive action.
           </p>
           <p className="founder-description">
             {' '}
-            Our flagship platform, CIO CHOICE, reflects this commitment. As one of India&apos;s most
-            respected technology recognition platforms, it empowers the country&apos;s CIO community
-            to recognize the ICT brands they trust the most. Alongside our portfolio of executive
-            forums, leadership summits, awards, and digital engagement platforms, we continue to
-            build communities that foster knowledge sharing, celebrate excellence, and strengthen
-            the technology ecosystem.
+            It is this strong foundation that led to the formulation of Data Center Cloud and AI
+            World and its integration with LeaderNext — two powerful initiatives now combined to
+            create a unified and future-focused platform. As organizations transition toward
+            AI-ready infrastructure and intelligent enterprises, we recognized the need for a
+            focused ecosystem that not only addresses the evolution of data centers, cloud, and AI,
+            but also celebrates and empowers the next generation of technology leadership driving
+            this transformation.
           </p>
           <p className="founder-description">
-            Everything we do is driven by a customer-first mindset. From bespoke events and
-            Account-Based Marketing (ABM) programs to executive roundtables and digital content
-            solutions, our focus is on helping brands reach the right decision-makers with
-            relevance, authenticity, and impact. We believe that every engagement should create
-            lasting relationships, meaningful conversations, and measurable business outcomes.
+            By bringing LeaderNext & Data Center Cloud and AI World together, we have created a
+            comprehensive platform that bridges vision with execution, where infrastructure
+            transformation meets leadership recognition.
           </p>
           <p className="founder-description">
-            As we look ahead, our vision remains clear—to continue building trusted platforms that
-            connect people, ideas, and opportunities. We don&apos;t simply organize events or create
-            campaigns; we create environments where partnerships flourish, innovation is recognized,
-            and businesses are empowered to grow.
+            At CORE Media, we are deeply customer-centric. All our brands and platforms are designed
+            to be distinctive, purposeful, and outcome-driven. LeaderNext & Data Center Cloud and AI
+            World platform embodies this philosophy, enabling knowledge exchange, peer learning,
+            strategic collaborations, and recognition of excellence within a single ecosystem.
           </p>
           <p className="founder-description">
-            Thank you for being part of our journey. We look forward to shaping the future of
-            technology engagement together.
+            Our mission is to continuously innovate and create ideas that strengthen communities in
+            the modern enterprise landscape — promoting a philosophy of success rooted in long-term
+            relationships that extend well beyond business transactions. We are a passionate and
+            committed team dedicated to delivering excellence, every single time. Partner with us —
+            and together, let us connect the dots between infrastructure, innovation, leadership,
+            and impact.
           </p>
 
           {/* QUOTE */}

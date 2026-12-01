@@ -58,7 +58,10 @@ export default function Partner2026Page() {
           </div>
 
           {partnerGroups.map((group) => (
-            <div key={group.title} className="partner-group">
+            <div
+              key={group.title}
+              className={`partner-group${group.logos.length < 5 ? ' partner-group--few' : ''}${group.title === 'Premium Partners' ? ' partner-group--premium' : ''}`}
+            >
               <h2 className="partner-group-title">{group.title}</h2>
 
               <div className="partner-grid-static">

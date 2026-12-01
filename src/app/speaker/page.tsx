@@ -313,21 +313,24 @@ export default function SpeakersPage() {
   return (
     <main className="speakers-page">
       <section className="speakers-section">
+        <header className="speakers-heading">
+          {/* <span className="speakers-label">Speaker Profiles</span> */}
+          <h1 className="speakers-title">
+            <span>Speakers Profiles</span>
+          </h1>
+          <p className="speakers-description">
+            {getString(page?.shortDescription) ||
+              'Meet the industry leaders, experts, and innovators sharing their insights and experience.'}
+          </p>
+        </header>
+
         <div className="speakers-container">
-          <header className="speakers-heading">
-            {/* <h1 className="speakers-title">
-              <span>{page?.title || 'Speakers'}</span>
-            </h1> */}
-
-            <h1 className="speakers-title">
-              <span>Speakers</span>
-            </h1>
-            {getString(page?.shortDescription) ? <p>{page?.shortDescription}</p> : null}
-          </header>
-
           {speakerGroups.length > 0 ? (
             speakerGroups.map((group, groupIndex) => (
-              <section className="speaker-group" key={`${group.title}-${groupIndex}`}>
+              <section
+                className={`speaker-group${group.speakers.length < 5 ? ' speaker-group--few' : ''}`}
+                key={`${group.title}-${groupIndex}`}
+              >
                 <div className="speaker-group-heading">
                   <div>
                     <span className="speaker-group-number">

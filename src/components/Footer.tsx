@@ -249,10 +249,7 @@ export default function Footer() {
           {/* COPYRIGHT */}
           <div className="footer-copy">
             © Copyright 2026 <strong>Data Center, Cloud and AI World 2026</strong> All Rights
-            Reserved. Design by{' '}
-            <a href="https://growthwell.com/" target="_blank" rel="noopener noreferrer">
-              Growthwell
-            </a>
+            Reserved.
           </div>
         </div>
       </div>
