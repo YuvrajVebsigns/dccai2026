@@ -1,16 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Phone, Mail, Send } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import { subscribeToNewsletter } from '@/services/subscribe.service';
 
 export default function Footer() {
+  const pathname = usePathname();
+  const previousPathname = useRef(pathname);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+
+    previousPathname.current = pathname;
+
+    if (pathname === '/blog' || pathname === '/events') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (message?.type !== 'success') return;
@@ -82,11 +95,15 @@ export default function Footer() {
 
               <ul className="footer-links">
                 <li>
-                  <Link href="/blog">Blogs</Link>
+                  <Link href="/blog" scroll>
+                    Blogs
+                  </Link>
                 </li>
 
                 <li>
-                  <Link href="/events">Events</Link>
+                  <Link href="/events" scroll>
+                    Events
+                  </Link>
                 </li>
                 <li>
                   <Link href="/#contact-section">Contact Us</Link>

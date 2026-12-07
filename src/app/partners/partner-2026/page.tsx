@@ -44,17 +44,15 @@ export default function Partner2026Page() {
     <main>
       <section className="partner2026-section">
         <div className="partner2026-container">
-          <div className="partner2026-heading">
-            <span className="partner2026-label11">PARTNERS 2026</span>
-
-            <h1 className="partner2026-title">
+          <div className="partner2026-heading speakers-heading">
+            <h1 className="speakers-title">
               Celebrating Our <span>Valued Partners</span>
             </h1>
 
-            {/* <p className="partner2026-description">
+            <p className="speakers-description">
               We proudly collaborate with leading brands and technology partners who support CIO
               Power List 2026 and strengthen India&apos;s enterprise technology ecosystem.
-            </p> */}
+            </p>
           </div>
 
           {partnerGroups.map((group) => (

@@ -69,6 +69,8 @@ export default function ProjectsSection() {
     threshold: 0.12,
   });
 
+  if (events?.length === 0) return null;
+
   // const videoLeftRef = useScrollAnimation<HTMLDivElement>({
   //   animationClass: 'animate-fade-in-left',
   //   initialTransform: 'translateX(-40px)',
@@ -127,8 +129,6 @@ export default function ProjectsSection() {
                 aria-label="Loading events"
               />
             </div>
-          ) : events.length === 0 ? (
-            <div className="events-empty">No events available.</div>
           ) : (
             // show only the first two events
             events.slice(0, 2).map((item: WebsiteEvent, index: number) => {

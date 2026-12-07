@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowRight, ArrowUpLeft, ArrowUpRight, CalendarDays, Link2, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Link2, X } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { useEffect, useRef, useState } from 'react';
 import useScrollAnimation from '../../../hooks/useScrollAnimation';
@@ -308,11 +308,10 @@ export default function BlogDetailsPage() {
         </p>
 
         <Link href="/blog" className="backbutton">
-          <div className="backbutton-icon">
-            <ArrowUpLeft size={18} />
-          </div>
-
           <span>Back to Blog</span>
+          <div className="backbutton-icon">
+            <ArrowUpRight size={18} />
+          </div>
         </Link>
       </main>
     );
@@ -659,10 +658,10 @@ export default function BlogDetailsPage() {
               initialTransform="translateY(18px)"
             >
               <Link href="/blog" className="backbutton">
-                <div className="backbutton-icon">
-                  <ArrowUpLeft size={18} />
-                </div>
                 <span>Back to Blog</span>
+                <div className="backbutton-icon">
+                  <ArrowUpRight size={18} />
+                </div>
               </Link>
 
               <div className="share-container">
@@ -681,10 +680,10 @@ export default function BlogDetailsPage() {
                   aria-controls="blog-share-options"
                   id="share-button"
                 >
+                  <span>Share Blog</span>
                   <div className="backbutton-icon">
                     <ArrowUpRight size={18} />
                   </div>
-                  <span>Share Blog</span>
                 </button>
 
                 {showShareOptions ? (

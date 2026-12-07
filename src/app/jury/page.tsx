@@ -353,14 +353,13 @@ export default function JuryPage() {
     <main className="jury-page">
       <section className="jury-section">
         <div className="jury-container">
-          <header className="jury-heading">
-            <span className="jury-label">{page?.title || 'LeaderNext 2026'}</span>
-
-            {/* <h1 className="jury-title">
-              <span>{page?.title || 'Meet Our Distinguished Jury Members'}</span>
-            </h1> */}
-
-            {page?.shortDescription ? <p>{page.shortDescription}</p> : null}
+          <header className="jury-heading speakers-heading">
+            <h1 className="speakers-title">
+              <span>Meet Our Distinguished Jury Members</span>
+            </h1>
+            {page?.shortDescription ? (
+              <p className="speakers-description">{page.shortDescription}</p>
+            ) : null}
           </header>
 
           {juryGroups.length > 0 ? (
