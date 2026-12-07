@@ -83,7 +83,7 @@ export default function AboutUsPage() {
           EVENT THEME
       ====================================================== */}
 
-      <section className="intelligent-theme-section">
+      <section id="theme" className="intelligent-theme-section">
         <div className="intelligent-theme-container">
           <div className="intelligent-theme-header">
             <span className="intelligent-theme-label">Theme</span>
@@ -159,7 +159,7 @@ export default function AboutUsPage() {
           WHO SHOULD ATTEND
       ====================================================== */}
 
-      <section className="who-should-attend-section">
+      <section id="who-should-attend" className="who-should-attend-section">
         <div className="who-should-attend-container">
           <div className="who-should-attend-header">
             <span className="who-should-attend-label">Target Audience</span>
@@ -202,7 +202,7 @@ export default function AboutUsPage() {
     WHAT YOU’LL TAKE AWAY
 ====================================================== */}
 
-      <section className="takeaway-section">
+      <section id="key-takeaways" className="takeaway-section">
         <div className="takeaway-container">
           <div className="takeaway-layout">
             <div className="takeaway-heading">

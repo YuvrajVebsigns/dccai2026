@@ -99,7 +99,7 @@ export default function ProjectsSection() {
               height={20}
               className="expertise-label-icon"
             />
-            <span>OUR EVENTS</span>
+            <span>EVENTS</span>
           </h6>
 
           {/* <Link href="/events" className="talk-btn1">

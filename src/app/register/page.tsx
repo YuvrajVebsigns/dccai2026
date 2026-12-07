@@ -3,8 +3,14 @@
 import { useEffect, useState } from 'react';
 import type { Country } from 'react-phone-number-input';
 import CountryCodeSelect, { getDialCodeFromCountry } from '@/components/CountryCodeSelect';
+import RegistrationClosedPage from '@/components/RegistrationClosedPage';
 import { submitAttendeeRegistration } from '@/services/attendees.service';
-import { fetchWebsiteEvents, WebsiteEvent } from '@/services/events.service';
+import {
+  fetchWebsiteEvents,
+  getWebsiteEventTitle,
+  isDccaiEvent,
+  WebsiteEvent,
+} from '@/services/events.service';
 
 type EventItem = WebsiteEvent;
 
@@ -16,6 +22,7 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [organization, setOrganization] = useState('');
   const [selectedEvent, setSelectedEvent] = useState<string | ''>('');
+  const [isEventsLoading, setIsEventsLoading] = useState(true);
   const [popupMessage, setPopupMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -29,9 +36,27 @@ export default function RegisterPage() {
   }>({});
 
   useEffect(() => {
+    let isMounted = true;
+
     fetchWebsiteEvents()
-      .then((data: WebsiteEvent[]) => setEvents(data))
-      .catch(() => setEvents([]));
+      .then((data: WebsiteEvent[]) => {
+        if (!isMounted) return;
+
+        setEvents(data);
+
+        const defaultEvent = data.find(isDccaiEvent);
+        if (defaultEvent) setSelectedEvent(defaultEvent.id);
+      })
+      .catch(() => {
+        if (isMounted) setEvents([]);
+      })
+      .finally(() => {
+        if (isMounted) setIsEventsLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -121,6 +146,22 @@ export default function RegisterPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (isEventsLoading) {
+    return (
+      <section className="registration-section" aria-label="Loading registration events">
+        <div
+          className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+          role="status"
+          aria-label="Loading events"
+        />
+      </section>
+    );
+  }
+
+  if (events.length === 0) {
+    return <RegistrationClosedPage />;
   }
 
   return (
@@ -281,7 +322,7 @@ export default function RegisterPage() {
 
                 {events.map((ev) => (
                   <option key={ev.id} value={ev.id}>
-                    {ev.title}
+                    {getWebsiteEventTitle(ev)}
                   </option>
                 ))}
               </select>

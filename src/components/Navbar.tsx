@@ -42,6 +42,11 @@ const eventDetailLinks = [
   { label: 'Agenda', href: '/event-detail/agenda' },
   { label: 'Venue', href: '/event-detail/venue' },
 ];
+const aboutDccaiLinks = [
+  { label: '2026 Theme', href: '/aboutus#theme' },
+  { label: 'Who Should Attend', href: '/aboutus#who-should-attend' },
+  { label: 'Key Takeaways', href: '/aboutus#key-takeaways' },
+];
 const leaderNextAwardLinks = [
   {
     label: 'Process',
@@ -57,6 +62,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   // const [winnersOpen, setWinnersOpen] = useState(false);
   // const [speakersOpen, setSpeakersOpen] = useState(false);
+  const [aboutDccaiOpen, setAboutDccaiOpen] = useState(false);
   const [leaderNextAwardOpen, setLeaderNextAwardOpen] = useState(false);
   const [partnersOpen, setPartnersOpen] = useState(false);
   const [eventDetailOpen, setEventDetailOpen] = useState(false);
@@ -64,6 +70,7 @@ export default function Navbar() {
   const [activeHash, setActiveHash] = useState('');
 
   // const speakersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const aboutDccaiCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const eventDetailCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const leaderNextAwardCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -73,6 +80,20 @@ export default function Navbar() {
   const isPartnerPage = pathname.startsWith('/partners');
   const isEventDetailPage = pathname.startsWith('/event-detail');
   const isLeaderNextAwardPage = pathname.startsWith('/leader-next-award');
+  const openAboutDccai = () => {
+    if (aboutDccaiCloseTimer.current) clearTimeout(aboutDccaiCloseTimer.current);
+    aboutDccaiCloseTimer.current = null;
+    setAboutDccaiOpen(true);
+  };
+
+  const closeAboutDccai = () => {
+    if (aboutDccaiCloseTimer.current) clearTimeout(aboutDccaiCloseTimer.current);
+    aboutDccaiCloseTimer.current = setTimeout(() => {
+      setAboutDccaiOpen(false);
+      aboutDccaiCloseTimer.current = null;
+    }, 140);
+  };
+
   // const openWinners = () => {
   //   if (winnersCloseTimer.current) clearTimeout(winnersCloseTimer.current);
   //   winnersCloseTimer.current = null;
@@ -149,9 +170,11 @@ export default function Navbar() {
     setMobileOpen(false);
     // setWinnersOpen(false);
     // setSpeakersOpen(false);
+    setAboutDccaiOpen(false);
     setPartnersOpen(false);
     setEventDetailOpen(false);
     setIsHidden(false);
+    if (aboutDccaiCloseTimer.current) clearTimeout(aboutDccaiCloseTimer.current);
   };
 
   useEffect(() => {
@@ -178,6 +201,7 @@ export default function Navbar() {
       window.removeEventListener('scroll', handleScroll);
 
       // if (speakersCloseTimer.current) clearTimeout(speakersCloseTimer.current);
+      if (aboutDccaiCloseTimer.current) clearTimeout(aboutDccaiCloseTimer.current);
       if (partnersCloseTimer.current) clearTimeout(partnersCloseTimer.current);
     };
   }, [lastScrollY]);
@@ -199,29 +223,64 @@ export default function Navbar() {
         </Link>
 
         <nav className={`navbar-menu ${mobileOpen ? 'open' : ''}`}>
-          <Link
+          {/* <Link
             href="/"
             className={`nav-link ${pathname === '/' && activeHash === '' ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Home
-          </Link>
+          </Link> */}
+
+          <div
+            className={`nav-dropdown ${aboutDccaiOpen ? 'open' : ''}`}
+            onMouseEnter={openAboutDccai}
+            onMouseLeave={closeAboutDccai}
+          >
+            <button
+              type="button"
+              className={`nav-link ${pathname?.startsWith('/aboutus') ? 'active' : ''}`}
+              aria-expanded={aboutDccaiOpen}
+              onClick={() => setAboutDccaiOpen((open) => !open)}
+            >
+              About DCCAI
+              <ChevronDown size={16} />
+            </button>
+
+            {aboutDccaiOpen && (
+              <div
+                className="mega-panel"
+                onMouseEnter={openAboutDccai}
+                onMouseLeave={closeAboutDccai}
+              >
+                <div className="mega-inner">
+                  <div className="mega-column">
+                    <ul>
+                      {aboutDccaiLinks.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className={`mega-item ${pathname + activeHash === item.href ? 'active' : ''}`}
+                            onClick={closeAllMenus}
+                          >
+                            <span className="mega-icon" aria-hidden />
+                            <span>{item.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           <Link
-            href="/aboutus"
-            className={`nav-link ${pathname?.startsWith('/aboutus') ? 'active' : ''}`}
-            onClick={closeAllMenus}
-          >
-            About DCCAI
-          </Link>
-
-          {/* <Link
             href="/register"
             className={`nav-link ${pathname === '/register' ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Registration
-          </Link> */}
+          </Link>
 
           <Link
             href="/nominate"

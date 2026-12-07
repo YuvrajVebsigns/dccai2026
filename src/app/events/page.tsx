@@ -230,9 +230,12 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useEffect, useState } from 'react';
 import {
   fetchWebsiteEvents,
+  getWebsiteEventTitle,
   getWebsiteEventSlug,
+  isDccaiEvent,
   type WebsiteEvent,
 } from '@/services/events.service';
+import RegistrationClosedPage from '@/components/RegistrationClosedPage';
 
 type EventFilter = 'all' | 'online' | 'offline';
 
@@ -280,7 +283,9 @@ export default function EventsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [eventFilter, setEventFilter] = useState<EventFilter>('all');
 
-  const visibleEvents = (events ?? []).filter((event) => matchesEventFilter(event, eventFilter));
+  const visibleEvents = (events ?? []).filter(
+    (event) => !isDccaiEvent(event) && matchesEventFilter(event, eventFilter),
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -330,6 +335,10 @@ export default function EventsPage() {
     threshold: 0.12,
     once: false,
   });
+
+  if (!isLoading && events?.length === 0) {
+    return <RegistrationClosedPage />;
+  }
 
   return (
     <>
@@ -396,7 +405,7 @@ export default function EventsPage() {
           ) : visibleEvents.length > 0 ? (
             <div className="project-grid">
               {visibleEvents.map((item: WebsiteEvent, index: number) => {
-                const title = String(item.title ?? item.name ?? item.eventName ?? 'Event');
+                const title = getWebsiteEventTitle(item);
                 const slug = getWebsiteEventSlug(item);
 
                 const imageSrc = getSafeImageSrc(item);

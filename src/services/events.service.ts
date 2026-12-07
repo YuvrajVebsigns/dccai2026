@@ -32,6 +32,26 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+function isDraftStatus(value: unknown): boolean {
+  return typeof value === 'string' && value.trim().toLowerCase().includes('draft');
+}
+
+function hasDraftResponseStatus(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  if (isDraftStatus(value.status)) return true;
+
+  return isRecord(value.data) && isDraftStatus(value.data.status);
+}
+
+function isDraftWebsiteEvent(event: WebsiteEvent): boolean {
+  return (
+    event.isDraft === true ||
+    event.isPublished === false ||
+    event.published === false ||
+    [event.status, event.eventStatus, event.publicationStatus].some(isDraftStatus)
+  );
+}
+
 function normalizeEvent(data: RawEvent, fallbackId = ''): WebsiteEvent {
   return {
     id: String(data.id ?? data._id ?? data.eventId ?? data.uid ?? data.slug ?? fallbackId),
@@ -76,7 +96,21 @@ export function getWebsiteEventSlug(event: WebsiteEvent): string {
   return generatedSlug || 'event';
 }
 
+export function getWebsiteEventTitle(event: WebsiteEvent): string {
+  const title = [event.title, event.name, event.eventName].find(
+    (value) => typeof value === 'string' && value.trim(),
+  );
+
+  return typeof title === 'string' ? title.trim() : 'Event';
+}
+
+export function isDccaiEvent(event: WebsiteEvent): boolean {
+  return typeof event.slug === 'string' && event.slug.toLowerCase().includes('dccai');
+}
+
 function normalizeEventsResponse(res: unknown): WebsiteEvent[] {
+  if (hasDraftResponseStatus(res)) return [];
+
   let items: unknown = [];
 
   if (isRecord(res)) {
@@ -95,7 +129,10 @@ function normalizeEventsResponse(res: unknown): WebsiteEvent[] {
 
   if (!Array.isArray(items)) return [];
 
-  return items.map((item) => normalizeEvent(item as RawEvent));
+  return items
+    .filter((item): item is RawEvent => isRecord(item))
+    .map((item) => normalizeEvent(item))
+    .filter((event) => !isDraftWebsiteEvent(event));
 }
 
 export async function fetchWebsiteEvents(): Promise<WebsiteEvent[]> {
