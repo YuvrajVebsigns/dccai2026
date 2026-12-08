@@ -355,7 +355,7 @@ export default function JuryPage() {
         <div className="jury-container">
           <header className="jury-heading speakers-heading">
             <h1 className="speakers-title">
-              <span>Meet Our Distinguished Jury Members</span>
+              <span>Jury Members</span>
             </h1>
             {page?.shortDescription ? (
               <p className="speakers-description">{page.shortDescription}</p>

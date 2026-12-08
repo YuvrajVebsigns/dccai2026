@@ -1219,9 +1219,7 @@ main {
     height: 64px;
     min-height: 64px;
     left: 8px;
-
     padding: 7px 12px;
-
     border-radius: 0 0 16px 16px;
   }
 
@@ -1232,7 +1230,6 @@ main {
   .navbar-container {
     height: 100%;
     min-height: 0;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1250,7 +1247,14 @@ main {
 
   .navbar .menu-btn {
     display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
+
+  /* Main mobile menu */
 
   .navbar-menu {
     position: fixed;
@@ -1278,6 +1282,7 @@ main {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 
     opacity: 0;
     visibility: hidden;
@@ -1304,6 +1309,8 @@ main {
     width: 100%;
   }
 
+  /* Main navigation links */
+
   .navbar-menu > .nav-link,
   .nav-dropdown > .nav-link {
     width: 100%;
@@ -1311,6 +1318,8 @@ main {
     padding: 11px 12px;
     box-sizing: border-box;
 
+    display: flex;
+    align-items: center;
     justify-content: space-between;
 
     color: #222222;
@@ -1319,17 +1328,38 @@ main {
     font-size: 14px;
     font-weight: 600;
     text-align: left;
+
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .navbar-menu > .nav-link:hover,
   .navbar-menu > .nav-link.active,
   .nav-dropdown > .nav-link:hover,
-  .nav-dropdown > .nav-link.active {
+  .nav-dropdown > .nav-link.active,
+  .nav-dropdown.open > .nav-link {
     color: #8e0101;
     background: #f8eeee;
   }
 
-  /* Mobile dropdown — resets desktop absolute positioning */
+  /* Dropdown arrow animation */
+
+  .nav-dropdown > .nav-link svg,
+  .nav-dropdown > .nav-link .dropdown-arrow {
+    transition: transform 0.28s ease;
+  }
+
+  .nav-dropdown.open > .nav-link svg,
+  .nav-dropdown.open > .nav-link .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Mobile dropdown panels */
 
   .navbar-menu .mega-panel,
   .navbar-menu .media-mega-panel,
@@ -1357,16 +1387,17 @@ main {
     pointer-events: none;
 
     overflow: hidden !important;
-
     transform: none !important;
 
     transition:
-      max-height 0.3s ease,
+      max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       padding 0.3s ease,
       margin 0.3s ease;
   }
 
-  .navbar-menu .nav-dropdown.open > .mega-panel {
+  .navbar-menu .nav-dropdown.open > .mega-panel,
+  .navbar-menu .nav-dropdown.open > .media-mega-panel,
+  .navbar-menu .nav-dropdown.open > .nav-year-dropdown {
     max-height: 320px;
 
     margin: 3px 0 8px;
@@ -1376,6 +1407,8 @@ main {
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
+
+  /* Dropdown links */
 
   .navbar-menu .mega-item {
     min-height: 42px;
@@ -1390,15 +1423,25 @@ main {
 
     font-size: 13px;
     line-height: 1.35;
+
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      padding-left 0.2s ease;
   }
 
-  .navbar-menu .mega-item:hover {
+  .navbar-menu .mega-item:hover,
+  .navbar-menu .mega-item:focus-visible {
     padding-left: 14px;
     color: #8e0101;
     background: rgba(142, 1, 1, 0.08);
   }
 
-  /* Mobile nested flyouts */
+  /* Nested media flyouts */
 
   .navbar-menu .media-flyout,
   .navbar-menu .media-flyout-left,
@@ -1421,18 +1464,25 @@ main {
     pointer-events: none;
 
     overflow: hidden;
-
     transform: none;
 
     transition:
-      max-height 0.3s ease,
-      padding 0.3s ease;
+      max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.28s ease;
   }
 
   .navbar-menu .media-flyout.visible {
     max-height: 280px;
     padding: 6px 0;
     pointer-events: auto;
+  }
+
+  /* Keep all dropdown controls easy to tap */
+
+  .navbar-menu button,
+  .navbar-menu a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -1446,7 +1496,6 @@ main {
     height: 60px;
     min-height: 60px;
     left: 6px;
-
     padding: 6px 9px;
   }
 
@@ -1479,9 +1528,15 @@ main {
   }
 
   .navbar-menu .mega-item {
-    min-height: 3px;
+    min-height: 40px;
     padding: 9px 10px;
     font-size: 12.5px;
+  }
+
+  .navbar-menu .nav-dropdown.open > .mega-panel,
+  .navbar-menu .nav-dropdown.open > .media-mega-panel,
+  .navbar-menu .nav-dropdown.open > .nav-year-dropdown {
+    max-height: 280px;
   }
 }
 
@@ -1493,10 +1548,16 @@ main {
   .navbar,
   .navbar-menu,
   .mega-panel,
+  .media-mega-panel,
+  .nav-year-dropdown,
   .media-flyout,
+  .media-flyout-left,
+  .media-flyout-right,
   .nav-link,
-  .mega-item {
+  .mega-item,
+  .nav-dropdown > .nav-link svg {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -2321,7 +2382,7 @@ main.advisory-page .pagination-pages {
 
 @media (max-width: 480px) {
   .hero-section {
-    padding: 12px 10px 22px;
+    padding: 34px 10px 22px;
   }
 
   .hero-container {
@@ -2403,6 +2464,7 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   width: 100%;
+  margin-top: 22px;
   max-width: 1260px;
   margin: 0 auto;
   display: grid;
@@ -2424,6 +2486,8 @@ main.advisory-page .pagination-pages {
   min-height: 42px;
   align-items: center;
   gap: 8px;
+  margin-bottom: 20px;
+  margin-top: 10px;
   padding: 0 16px;
   border: 1px solid rgba(142, 1, 1, 0.18);
   border-radius: 999px;
@@ -2880,7 +2944,7 @@ main.advisory-page .pagination-pages {
   }
 
   .founder-btn {
-    width: 100%;
+    width: 70%;
     justify-content: center;
   }
 }
@@ -3242,6 +3306,7 @@ main.advisory-page .pagination-pages {
 
   .about-cio-label {
     padding: 7px 14px;
+    margin-top: 30px;
   }
 
   .about-cio-label-text {
@@ -4746,6 +4811,64 @@ main.advisory-page .pagination-pages {
   margin-right: 10px;
 }
 
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .share-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+  }
+
+  .share-popup {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+    bottom: auto;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+    padding: 10px 12px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    z-index: 100;
+  }
+
+  .blog-detail-actions .share-popup {
+    position: static;
+    width: auto;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    flex-wrap: wrap;
+  }
+
+  .share-option {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .share-popup {
+    gap: 6px;
+    padding: 9px 10px;
+  }
+
+  .share-option {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
 /* =========================================================
    PROJECT DETAIL / OVERVIEW
 ========================================================= */
@@ -5283,7 +5406,7 @@ main.advisory-page .pagination-pages {
   }
 
   .blogpage-media {
-    margin-top: 0;
+    margin-top: 50px;
   }
 
   .blogpage-content {
@@ -6022,15 +6145,15 @@ main.advisory-page .pagination-pages {
     padding: 6px 9px;
   }
   .label-1 {
-    top: 55% !important;
+    top: 45% !important;
     left: 70% !important;
   }
   .label-2 {
-    top: 52% !important;
-    left: 55% !important;
+    top: 43% !important;
+    left: 53% !important;
   }
   .label-3 {
-    top: 60% !important;
+    top: 53% !important;
     left: 90% !important;
   }
 }
@@ -7088,10 +7211,16 @@ main.advisory-page .pagination-pages {
   border-radius: 20px;
 }
 
-.blog-hero-overlay {
+/* .blog-hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(120, 0, 0, 0.326) 0%, rgba(83, 33, 33, 0.22) 70%);
+} */
+
+.blog-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
 }
 
 .blog-hero-content {
@@ -7612,7 +7741,7 @@ main.advisory-page .pagination-pages {
   position: relative;
   width: 100%;
   aspect-ratio: 1.91;
-  margin: 1cm auto 0;
+  margin: 2cm auto 0;
   overflow: hidden;
   border-radius: 10px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
@@ -8853,7 +8982,7 @@ main.advisory-page .pagination-pages {
 ========================================= */
 
 .nominate-wrapper {
-  margin-top: 50px;
+  /* margin-top: 50px; */
   width: 1100;
   display: flex;
   justify-content: center;
@@ -15149,7 +15278,7 @@ s .dialogues-badge-mark {
   z-index: 2;
   width: 100%;
   max-width: 1240px;
-  margin: 0 auto;
+  margin: 15px auto;
 }
 
 /* =========================================================
@@ -15391,7 +15520,7 @@ s .dialogues-badge-mark {
 
 .ln-jury-section {
   position: relative;
-  padding: 110px 24px;
+  padding: 110px 24px 20px;
   background: rgb(230 215 215);
 }
 
@@ -15490,7 +15619,7 @@ s .dialogues-badge-mark {
 
 .ln-evaluation-section {
   position: relative;
-  padding: 110px 24px;
+  padding: 40px 24px;
   overflow: hidden;
   background:
     radial-gradient(circle at 8% 15%, rgba(142, 1, 1, 0.07), transparent 24%),
@@ -15602,7 +15731,7 @@ s .dialogues-badge-mark {
 .ln-evaluation-copy p {
   margin: 0;
   color: #675c5c;
-  font-size: 14px;
+  font-size: 25px;
   line-height: 1.72;
 }
 
@@ -15721,7 +15850,7 @@ s .dialogues-badge-mark {
 
 .ln-eligibility-summary {
   position: sticky;
-  top: 105px;
+  top: 200px;
 }
 
 .ln-process-label-light {
@@ -15788,7 +15917,7 @@ s .dialogues-badge-mark {
 
 .ln-eligibility-card {
   position: relative;
-  min-height: 190px;
+  min-height: 0px;
   padding: 14px 14px 14px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.97);
@@ -16335,13 +16464,29 @@ s .dialogues-badge-mark {
 }
 
 .jury-feedback {
+  position: relative;
   margin: 12px 0 0;
-  padding-left: 12px;
-  border-left: 2px solid rgba(142, 1, 1, 0.35);
-  color: #625858;
+  padding: 13px 14px 13px 36px;
+  border: 1px solid rgba(142, 1, 1, 0.1);
+  border-left: 3px solid #8e0101;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+  color: #544848;
   font-size: 13px;
-  /* font-style: italic; */
-  line-height: 1.6;
+  font-style: normal;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.jury-feedback::before {
+  content: '“';
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: #8e0101;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .jury-card-line {
@@ -17446,6 +17591,10 @@ s .dialogues-badge-mark {
   }
 }
 
+/* =========================================================
+   TABLET
+========================================================= */
+
 @media (max-width: 1200px) {
   .partner-grid-static {
     grid-template-columns: repeat(4, 1fr);
@@ -17455,6 +17604,10 @@ s .dialogues-badge-mark {
     width: 220px;
   }
 }
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
 
 @media (max-width: 992px) {
   .partner2026-title {
@@ -17470,6 +17623,10 @@ s .dialogues-badge-mark {
     height: 125px;
   }
 }
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 768px) {
   .partner2026-section {
@@ -17504,13 +17661,26 @@ s .dialogues-badge-mark {
     height: 105px;
     padding: 5px;
     border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
 
   .partner-card img {
-    max-width: 96%;
-    max-height: 96%;
+    width: 110%;
+    height: 110%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform: scale(1.08);
   }
 }
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
 @media (max-width: 480px) {
   .partner-grid-static {
@@ -17525,8 +17695,12 @@ s .dialogues-badge-mark {
   }
 
   .partner-card img {
-    max-width: 96%;
-    max-height: 96%;
+    width: 115%;
+    height: 115%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform: scale(1.12);
   }
 }
 
@@ -18346,6 +18520,32 @@ s .dialogues-badge-mark {
   .agenda-mobile-content p {
     font-size: 12px;
   }
+}
+
+.agenda-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.agenda-all-button {
+  padding: 6px 16px;
+  border: 1px solid #a40000;
+  border-radius: 20px;
+  background: transparent;
+  color: #a40000;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.agenda-all-button:hover,
+.agenda-all-button.active {
+  background: #a40000;
+  color: #fff;
 }
 /* =========================================================
    VENUE PAGE

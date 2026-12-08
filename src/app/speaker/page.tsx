@@ -163,7 +163,7 @@ function buildSpeakerGroups(page: WebsitePage): SpeakerGroup[] {
 }
 
 export default function SpeakersPage() {
-  const [page, setPage] = useState<WebsitePage | null>(null);
+  // const [setPage] = useState<WebsitePage | null>(null);
   const [speakerGroups, setSpeakerGroups] = useState<SpeakerGroup[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -226,7 +226,7 @@ export default function SpeakersPage() {
           throw new Error('Unable to load speaker pages');
         }
 
-        setPage(validPages[0]!);
+        // setPage(validPages[0]!);
 
         // const mergedGroups: SpeakerGroup[] = [];
 
@@ -324,10 +324,10 @@ export default function SpeakersPage() {
           <h1 className="speakers-title">
             <span>Speakers Profiles</span>
           </h1>
-          <p className="speakers-description">
+          {/* <p className="speakers-description">
             {getString(page?.shortDescription) ||
               'Meet the industry leaders, experts, and innovators sharing their insights and experience.'}
-          </p>
+          </p> */}
         </header>
 
         <div className="speakers-container">

@@ -115,10 +115,10 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="blog-hero events-listing-hero">
+      {/* <section className="blog-hero events-listing-hero">
         <div className="blog-hero-media" ref={heroMediaRef}>
           <Image
-            src="/assets/blogs/blog-1.webp"
+            src="/assets/blogs/Heading.png"
             alt="Events"
             fill
             priority
@@ -130,7 +130,41 @@ export default function EventsPage() {
         <div className="blog-hero-overlay" />
 
         <div className="blog-hero-content" ref={heroContentRef}>
-          <h1>Event Calendar</h1>
+      
+
+          <div className="blog-breadcrumb">
+            <Link href="/" className="blog-breadcrumb-home">
+              <Image
+                src="/assets/home/home.png" // Replace with your image path
+                alt="Home"
+                width={28}
+                height={38}
+                className="blog-home-icon"
+              />
+              <span>Home</span>
+            </Link>
+
+            <span>&gt;</span>
+
+            <p>Event</p>
+          </div>
+        </div>
+      </section> */}
+
+      <section className="blog-hero blog-listing-hero">
+        <div className="blog-hero-media" ref={heroMediaRef}>
+          <Image
+            src="/assets/blogs/Event page banner.png"
+            alt="Read Blog"
+            fill
+            sizes="calc(100vw - 32px)"
+            priority
+            className="blog-hero-image"
+          />
+        </div>
+
+        <div className="blog-hero-content" ref={heroContentRef}>
+          {/* <h1>Explore Insights</h1> */}
 
           <div className="blog-breadcrumb">
             <Link href="/" className="blog-breadcrumb-home">
