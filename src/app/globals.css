@@ -746,7 +746,7 @@ body {
   border-radius: var(--radius-md);
   outline: none;
   transition: all var(--transition-fast);
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .input-field::placeholder {
@@ -893,7 +893,7 @@ main {
   background: transparent;
   border: 0;
 
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(13px, 1.05vw, 16px);
   font-weight: 500;
   line-height: 1.2;
@@ -2294,7 +2294,7 @@ main.advisory-page .pagination-pages {
   background: #8e0101;
   color: #ffffff;
 
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 700;
 
@@ -2615,7 +2615,7 @@ main.advisory-page .pagination-pages {
   font-size: 170px;
   line-height: 1;
   color: rgba(142, 1, 1, 0.055);
-  font-family: Georgia, serif;
+  font-family: Arial, Helvetica, sans-serif;
   pointer-events: none;
 }
 
@@ -7527,7 +7527,7 @@ main.advisory-page .pagination-pages {
   line-height: 1.45;
   min-height: calc(1.45em * 2);
   margin-bottom: 7px;
-
+  font-family: Arial, Helvetica, sans-serif;
   display: -webkit-box;
   line-clamp: 2;
   -webkit-line-clamp: 2;
@@ -7603,7 +7603,7 @@ main.advisory-page .pagination-pages {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #b90000;
+  background: #8e0101;
   color: #fff;
 
   display: inline-flex;
@@ -8722,7 +8722,7 @@ main.advisory-page .pagination-pages {
 
 .registration-popup {
   position: fixed;
-  top: 24px;
+  top: 84px;
   right: 24px;
   z-index: 9999;
   display: flex;
@@ -8983,7 +8983,7 @@ main.advisory-page .pagination-pages {
 
 .nominate-wrapper {
   /* margin-top: 50px; */
-  width: 1100;
+  width: 1050;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -10294,7 +10294,7 @@ s .dialogues-badge-mark {
   border: 2px solid #ddd;
   border-radius: 8px;
   font-size: 14px;
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -12494,7 +12494,7 @@ s .dialogues-badge-mark {
 
 .who-should-attend-section {
   position: relative;
-  padding: 100px 24px;
+  padding: 60px 24px;
   overflow: hidden;
   background:
     radial-gradient(circle at 5% 15%, rgba(142, 1, 1, 0.07), transparent 25%),
@@ -12659,7 +12659,7 @@ s .dialogues-badge-mark {
   padding-bottom: 18px;
   color: #8e0101;
   font-size: 20px;
-  font-weight: 820;
+  font-weight: 540;
   line-height: 1.35;
 }
 
@@ -13095,7 +13095,7 @@ s .dialogues-badge-mark {
   left: 42px;
   z-index: 2;
   color: rgba(255, 255, 255, 0.22);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 110px;
   font-weight: 800;
   line-height: 1;
@@ -17920,7 +17920,7 @@ s .dialogues-badge-mark {
   border-bottom: 1px solid rgba(142, 1, 1, 0.08);
   background: #ffffff;
   color: #322626;
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
   text-align: left;
   cursor: pointer;
   transition:
@@ -18081,7 +18081,7 @@ s .dialogues-badge-mark {
   background: #8e0101;
   box-shadow: 0 12px 28px rgba(142, 1, 1, 0.2);
   color: #ffffff;
-  font-family: inherit;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;

@@ -661,6 +661,7 @@ export default function NominatePage() {
                               }
                               disabled={isSubcategoryDisabled}
                             />
+
                             {errors.cios?.[idx]?.subcategory && (
                               <div className="registration-error">
                                 {errors.cios[idx].subcategory}
@@ -769,9 +770,25 @@ export default function NominatePage() {
           </div>
         </div>
 
+        {/* INLINE STATUS WARNING BOX */}
+        {status && (
+          <p
+            className="registration-status"
+            style={{
+              marginTop: '15px',
+              marginBottom: '15px',
+              color: 'red',
+              textAlign: 'center',
+            }}
+            role="alert"
+          >
+            {status}
+          </p>
+        )}
+
         <div className="nominate-submit-row">
           {/* INLINE STATUS WARNING BOX */}
-          {status && (
+          {/* {status && (
             <p
               className="registration-status"
               style={{ marginBottom: '15px', color: 'red' }}
@@ -779,7 +796,7 @@ export default function NominatePage() {
             >
               {status}
             </p>
-          )}
+          )} */}
 
           <button
             type="submit"
