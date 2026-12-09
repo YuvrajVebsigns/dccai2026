@@ -2477,7 +2477,7 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1260px;
+  max-width: 12px;
   margin: 0 auto 20px;
 }
 
@@ -2503,8 +2503,8 @@ main.advisory-page .pagination-pages {
 }
 
 .founder-back-link:hover {
-  background: #8e0101;
-  color: #ffffff;
+  background: #ffff;
+  color: #8e0101;
   transform: translateX(-2px);
 }
 

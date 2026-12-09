@@ -530,11 +530,37 @@ export default function EventsPage() {
               })}
             </div>
           ) : (
+            // ) : (
+            //   <div className="events-empty-state">
+            //     <div className="events-empty-image-wrap">
+            //       <Image
+            //         src="/assets/event/noevents.webp"
+            //         alt="No events available"
+            //         fill
+            //         sizes="(max-width: 640px) 100vw, 480px"
+            //         className="events-empty-image"
+            //       />
+            //     </div>
+            //   </div>
+            // )}
+
             <div className="events-empty-state">
               <div className="events-empty-image-wrap">
                 <Image
-                  src="/assets/event/noevents.webp"
-                  alt="No events available"
+                  src={
+                    eventFilter === 'online'
+                      ? '/assets/event/Online Events.png'
+                      : eventFilter === 'offline'
+                        ? '/assets/event/Offline Events.png'
+                        : '/assets/event/noevents.webp'
+                  }
+                  alt={
+                    eventFilter === 'online'
+                      ? 'No online events available'
+                      : eventFilter === 'offline'
+                        ? 'No offline events available'
+                        : 'No events available'
+                  }
                   fill
                   sizes="(max-width: 640px) 100vw, 480px"
                   className="events-empty-image"
