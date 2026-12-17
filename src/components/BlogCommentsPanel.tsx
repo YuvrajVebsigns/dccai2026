@@ -263,7 +263,7 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
       {loadingComments ? <p className="blog-comments-panel-status">Loading comments...</p> : null}
 
       {!loadingComments && comments.length === 0 ? (
-        <p className="blog-comments-panel-status">No comments yet. Be the first!</p>
+        <p className="blog-comments-panel-status">No comments yet.</p>
       ) : null}
 
       <div className="blog-comments-panel-list">

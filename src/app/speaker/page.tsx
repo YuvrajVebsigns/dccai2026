@@ -32,6 +32,10 @@ function getString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function removeYearSuffix(title: string): string {
+  return title.replace(/\s*[-–—]?\s*\b(?:19|20)\d{2}\s*$/, '').trim();
+}
+
 function getImageUrl(value: unknown): string {
   if (typeof value === 'string' && value.trim()) return value.trim();
   if (!isRecord(value)) return '';
@@ -163,40 +167,9 @@ function buildSpeakerGroups(page: WebsitePage): SpeakerGroup[] {
 }
 
 export default function SpeakersPage() {
-  // const [setPage] = useState<WebsitePage | null>(null);
   const [speakerGroups, setSpeakerGroups] = useState<SpeakerGroup[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // useEffect(() => {
-  //   let active = true;
-
-  //   async function loadPage() {
-  //     try {
-  //       const response = await fetchWebsitePageBySlug('speaker');
-
-  //       if (!response.success) {
-  //         throw new Error(response.message || 'Unable to load speaker page');
-  //       }
-
-  //       if (!active) return;
-
-  //       setPage(response.data);
-  //       setSpeakerGroups(buildSpeakerGroups(response.data));
-  //     } catch (err) {
-  //       if (!active) return;
-  //       setError(err instanceof Error ? err.message : 'Unable to load speaker page');
-  //     } finally {
-  //       if (active) setLoading(false);
-  //     }
-  //   }
-
-  //   loadPage();
-
-  //   return () => {
-  //     active = false;
-  //   };
-  // }, []);
 
   useEffect(() => {
     let active = true;
@@ -204,9 +177,9 @@ export default function SpeakersPage() {
     async function loadPages() {
       try {
         const responses = await Promise.all([
-          fetchWebsitePageBySlug('keynote-speakers'),
-          fetchWebsitePageBySlug('speaker'),
-          fetchWebsitePageBySlug('partner-speakers'),
+          fetchWebsitePageBySlug('keynote-speakers-2026'),
+          fetchWebsitePageBySlug('speaker-2026'),
+          fetchWebsitePageBySlug('partner-speakers-2026'),
         ]);
 
         if (!active) return;
@@ -244,11 +217,11 @@ export default function SpeakersPage() {
 
         // setSpeakerGroups(mergedGroups);
 
-        const keynotePage = validPages.find((page) => page.slug === 'keynote-speakers');
+        const keynotePage = validPages.find((page) => page.slug === 'keynote-speakers-2026');
 
-        const speakerPage = validPages.find((page) => page.slug === 'speaker');
+        const speakerPage = validPages.find((page) => page.slug === 'speaker-2026');
 
-        const partnerPage = validPages.find((page) => page.slug === 'partner-speakers');
+        const partnerPage = validPages.find((page) => page.slug === 'partner-speakers-2026');
 
         const orderedGroups: SpeakerGroup[] = [];
 
@@ -257,13 +230,13 @@ export default function SpeakersPage() {
 
           const groups = buildSpeakerGroups(pageData);
           const centerHeading =
-            pageData.slug === 'keynote-speakers' ||
-            pageData.slug === 'speaker' ||
-            pageData.slug === 'partner-speakers';
+            pageData.slug === 'keynote-speakers-2026' ||
+            pageData.slug === 'speaker-2026' ||
+            pageData.slug === 'partner-speakers-2026';
 
           groups.forEach((group) => {
             orderedGroups.push({
-              title: pageData.title || group.title,
+              title: removeYearSuffix(pageData.title || group.title),
               description: pageData.shortDescription || group.description,
               speakers: group.speakers,
               centerHeading,

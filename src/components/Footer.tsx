@@ -76,10 +76,10 @@ export default function Footer() {
                 <Image
                   src="/assets/logo/DCCAI-Logo-Black.webp"
                   alt="Core Media"
-                  width={180}
-                  height={70}
+                  width={240}
+                  height={90}
                   priority
-                  style={{ width: 'auto', height: 'auto' }}
+                  className="footer-brand-logo"
                 />
               </Link>
 
@@ -123,9 +123,14 @@ export default function Footer() {
                 <li>
                   <Link href="/nominate">Nomination</Link>
                 </li>
-
                 <li>
-                  <Link href="/speaker">Speaker</Link>
+                  <Link href="/jury">Jury</Link>
+                </li>
+                <li>
+                  <Link href="/speaker">Speakers</Link>
+                </li>
+                <li>
+                  <Link href="/partners/partner-2026">Partners</Link>
                 </li>
               </ul>
             </div>
@@ -192,8 +197,8 @@ export default function Footer() {
               <br />
               <h2 className="footer-description1">Office Address</h2>
               <p className="footer-description">
-                Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio,
-                Andheri (East), Mumbai – 400072, INDIA
+                Centre of Recognition & Excellence Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi
+                Garden Estate, Near Chandivali Studio, Andheri (East), Mumbai – 400072, INDIA
               </p>
 
               {/* <label className="footer-checkbox">

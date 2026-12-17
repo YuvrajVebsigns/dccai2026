@@ -701,7 +701,7 @@ export default function RegisterPage() {
               )}
             </label>
 
-            <label className="registration-label">
+            {/* <label className="registration-label">
               Select Event*
               <select
                 value={selectedEvent}
@@ -735,7 +735,7 @@ export default function RegisterPage() {
               {errors.selectedEvent && (
                 <div className="registration-error">{errors.selectedEvent}</div>
               )}
-            </label>
+            </label> */}
 
             <div className="registration-button-wrap">
               <button
@@ -758,7 +758,7 @@ export default function RegisterPage() {
                   !selectedEvent
                 }
               >
-                {loading ? 'Submitting...' : 'Submit Registration'}
+                {loading ? 'Submitting...' : 'Submit'}
               </button>
             </div>
           </form>

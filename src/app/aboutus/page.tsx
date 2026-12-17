@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 
 const themeCards = [
   {
@@ -39,6 +40,63 @@ const themeCards = [
     alt: 'Data governance and cybersecurity',
   },
 ];
+
+function ThemeCard({ card }: { card: (typeof themeCards)[number] }) {
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+
+  useEffect(() => {
+    const description = descriptionRef.current;
+    if (!description) return;
+
+    const updateOverflow = () => {
+      if (!expanded) {
+        setCanExpand(description.scrollHeight > description.clientHeight + 1);
+      }
+    };
+
+    updateOverflow();
+    const resizeObserver = new ResizeObserver(updateOverflow);
+    resizeObserver.observe(description);
+
+    return () => resizeObserver.disconnect();
+  }, [card.description, expanded]);
+
+  return (
+    <article className="intelligent-theme-card">
+      <div className="intelligent-theme-image">
+        <Image
+          src={card.image}
+          alt={card.alt}
+          width={500}
+          height={290}
+          sizes="(max-width: 768px) 100vw, (max-width: 820px) 230px, (max-width: 1024px) 50vw, 33vw"
+        />
+      </div>
+
+      <div className="intelligent-theme-card-content">
+        <h3>{card.title}</h3>
+        <p
+          ref={descriptionRef}
+          className={`intelligent-theme-description${expanded ? ' is-expanded' : ''}`}
+        >
+          {card.description}
+        </p>
+        {canExpand ? (
+          <button
+            type="button"
+            className="intelligent-theme-read-more"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((current) => !current)}
+          >
+            {expanded ? 'Read less' : 'Read more'}
+          </button>
+        ) : null}
+      </div>
+    </article>
+  );
+}
 
 const attendeeGroups = [
   {
@@ -134,22 +192,7 @@ export default function AboutUsPage() {
             </article>
 
             {themeCards.map((card) => (
-              <article className="intelligent-theme-card" key={card.title}>
-                <div className="intelligent-theme-image">
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    width={500}
-                    height={290}
-                    sizes="(max-width: 768px) 100vw, (max-width: 820px) 230px, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-
-                <div className="intelligent-theme-card-content">
-                  <h3>{card.title}</h3>
-                  <p>{card.description}</p>
-                </div>
-              </article>
+              <ThemeCard card={card} key={card.title} />
             ))}
           </div>
         </div>

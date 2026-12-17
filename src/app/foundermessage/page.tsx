@@ -72,6 +72,9 @@ export default function FoundersMessage() {
             comprehensive platform that bridges vision with execution, where infrastructure
             transformation meets leadership recognition.
           </p>
+        </div>
+
+        <div className="founder-extra-content">
           <p className="founder-description">
             At CORE Media, we are deeply customer-centric. All our brands and platforms are designed
             to be distinctive, purposeful, and outcome-driven. LeaderNext & Data Center Cloud and AI
