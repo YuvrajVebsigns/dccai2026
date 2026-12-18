@@ -18785,6 +18785,7 @@ s .dialogues-badge-mark {
 
 .agenda-all-button:hover,
 .agenda-all-button.active {
+  margin-right: 20px;
   background: #ffff;
   color: #8e0101;
 }
