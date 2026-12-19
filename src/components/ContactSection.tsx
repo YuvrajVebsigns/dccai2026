@@ -605,13 +605,10 @@
 //   );
 // }
 
-
-
-
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, Check, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { submitWebsiteContact } from '@/services/contacts.service';
 import NominationSelect from '@/components/NominationSelect';
@@ -787,9 +784,7 @@ export default function ContactSection() {
       }
     };
 
-    const existingScript = document.querySelector(
-      'script[data-cloudflare-turnstile="true"]',
-    );
+    const existingScript = document.querySelector('script[data-cloudflare-turnstile="true"]');
 
     if (existingScript) {
       if (window.turnstile) {
@@ -993,9 +988,7 @@ export default function ContactSection() {
 
       resetTurnstile();
     } catch (error) {
-      setPopupMessage(
-        error instanceof Error ? error.message : 'Failed to send your message.',
-      );
+      setPopupMessage(error instanceof Error ? error.message : 'Failed to send your message.');
 
       resetTurnstile();
     } finally {
@@ -1108,10 +1101,7 @@ export default function ContactSection() {
                 title="Enter a valid 10-digit phone number"
                 autoComplete="tel"
                 onInput={(event) => {
-                  event.currentTarget.value = event.currentTarget.value.replace(
-                    /[^0-9]/g,
-                    '',
-                  );
+                  event.currentTarget.value = event.currentTarget.value.replace(/[^0-9]/g, '');
                 }}
                 onChange={(event) => setPhone(event.target.value)}
               />
@@ -1206,58 +1196,57 @@ export default function ContactSection() {
               />
             </div> */}
 
-            
-{/* CUSTOM CAPTCHA DESIGN */}
+            {/* CUSTOM CAPTCHA DESIGN */}
 
-<div className="custom-captcha-wrapper">
-  <button
-    type="button"
-    className={`custom-captcha ${
-      captchaStatus === 'verified' ? 'captcha-verified' : ''
-    }`}
-    disabled={captchaDisabled || captchaStatus === 'verified'}
-    onClick={startCaptchaVerification}
-    aria-label="Verify that you are human"
-    aria-pressed={captchaStatus === 'verified'}
-  >
-    {/* LEFT CHECKBOX */}
-    <span className="captcha-checkbox">
-      {captchaStatus === 'verified' ? (
-        <Check size={15} strokeWidth={3} />
-      ) : captchaStatus === 'verifying' ||
-        captchaStatus === 'loading' ||
-        isRefreshingCaptcha ? (
-        <span className="captcha-spinner" />
-      ) : null}
-    </span>
+            <div className="custom-captcha-wrapper">
+              <button
+                type="button"
+                className={`custom-captcha ${
+                  captchaStatus === 'verified' ? 'captcha-verified' : ''
+                }`}
+                disabled={captchaDisabled || captchaStatus === 'verified'}
+                onClick={startCaptchaVerification}
+                aria-label="Verify that you are human"
+                aria-pressed={captchaStatus === 'verified'}
+              >
+                {/* LEFT CHECKBOX */}
+                <span className="captcha-checkbox">
+                  {captchaStatus === 'verified' ? (
+                    <Check size={15} strokeWidth={3} />
+                  ) : captchaStatus === 'verifying' ||
+                    captchaStatus === 'loading' ||
+                    isRefreshingCaptcha ? (
+                    <span className="captcha-spinner" />
+                  ) : null}
+                </span>
 
-    {/* CENTER TEXT */}
-    <span className="captcha-content">
-      <strong>I'm not a robot</strong>
+                {/* CENTER TEXT */}
+                <span className="captcha-content">
+                  <strong>I am not a robot</strong>
 
-      <small>
-        {captchaStatus === 'verified'
-          ? 'Verification complete'
-          : captchaStatus === 'verifying'
-            ? 'Verifying...'
-            : captchaStatus === 'loading' || isRefreshingCaptcha
-              ? 'Loading verification...'
-              : captchaStatus === 'error'
-                ? 'Verification unavailable'
-                : 'Complete all fields first'}
-      </small>
-    </span>
+                  <small>
+                    {captchaStatus === 'verified'
+                      ? 'Verification complete'
+                      : captchaStatus === 'verifying'
+                        ? 'Verifying...'
+                        : captchaStatus === 'loading' || isRefreshingCaptcha
+                          ? 'Loading verification...'
+                          : captchaStatus === 'error'
+                            ? 'Verification unavailable'
+                            : 'Complete all fields first'}
+                  </small>
+                </span>
 
-    {/* RIGHT TURNSTILE BRANDING */}
-    <span className="captcha-brand">
-      <ShieldCheck size={27} strokeWidth={2} />
-      <strong>Turnstile</strong>
-      <small>Privacy - Terms</small>
-    </span>
-  </button>
+                {/* RIGHT TURNSTILE BRANDING */}
+                <span className="captcha-brand">
+                  <ShieldCheck size={27} strokeWidth={2} />
+                  <strong>Turnstile</strong>
+                  <small>Privacy - Terms</small>
+                </span>
+              </button>
 
-  {/* REFRESH BUTTON */}
-  {/* {captchaStatus === 'verified' && (
+              {/* REFRESH BUTTON */}
+              {/* {captchaStatus === 'verified' && (
     <button
       type="button"
       className="captcha-refresh"
@@ -1269,20 +1258,12 @@ export default function ContactSection() {
     </button>
   )} */}
 
+              {!isFormComplete && (
+                <p className="captcha-hint">Complete all fields to enable verification.</p>
+              )}
 
-  {!isFormComplete && (
-    <p className="captcha-hint">
-      Complete all fields to enable verification.
-    </p>
-  )}
-
-  <div
-    ref={turnstileContainerRef}
-    className="turnstile-invisible"
-    aria-hidden="true"
-  />
-</div>
-
+              <div ref={turnstileContainerRef} className="turnstile-invisible" aria-hidden="true" />
+            </div>
 
             {/* SUBMIT BUTTON */}
 

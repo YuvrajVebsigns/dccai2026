@@ -273,46 +273,44 @@ export default function Footer() {
             </a>
           </div> */}
 
+          {/* SOCIAL */}
+          <div className="footer-socials">
+            <a
+              href="https://www.facebook.com/coremediaindia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
 
-{/* SOCIAL */}
-<div className="footer-socials">
-  <a
-    href="https://www.facebook.com/coremediaindia/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Facebook"
-  >
-    <FaFacebookF />
-  </a>
+            <a
+              href="https://www.instagram.com/core_media_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
 
-  <a
-    href="https://www.instagram.com/core_media_/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-  >
-    <FaInstagram />
-  </a>
+            <a
+              href="https://x.com/CIOChoice"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter"
+            >
+              <FaXTwitter />
+            </a>
 
-  <a
-    href="https://x.com/CIOChoice"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Twitter"
-  >
-    <FaXTwitter />
-  </a>
-
-  <a
-    href="https://www.linkedin.com/company/core-mediagroup/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="LinkedIn"
-  >
-    <FaLinkedinIn />
-  </a>
-</div>
-
+            <a
+              href="https://www.linkedin.com/company/core-mediagroup/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
+          </div>
 
           {/* COPYRIGHT */}
           <div className="footer-copy">

@@ -2516,7 +2516,7 @@ main.advisory-page .pagination-pages {
 
 .founder-image-wrapper {
   position: relative;
-  margin-top: 50px;
+  /* margin-top: 50px; */
   margin-bottom: 0;
   display: flex;
   justify-content: center;
@@ -2574,6 +2574,76 @@ main.advisory-page .pagination-pages {
   object-position: center top;
   border-radius: 23px;
   transform: translateY(-8px);
+}
+
+.founder-profile-card {
+  position: relative;
+  z-index: 4;
+  width: 250px;
+  min-height: 118px;
+  margin: 22px 0 28px;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.founder-profile-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.founder-profile-card-name h3 {
+  margin: 0 0 2px;
+  color: #111111;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.founder-profile-card-name span {
+  display: block;
+  color: #8e0101;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.founder-profile-card-btn {
+  display: flex;
+  width: 220px;
+  max-width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px 7px 16px;
+  border-radius: 11px;
+  background: #8e0101;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.founder-profile-card-btn-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #111111;
 }
 
 /* =========================================================
@@ -2670,7 +2740,7 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   max-width: 720px;
-  margin: 0 0 28px;
+  margin: 0 0 48px;
   font-size: 16px;
   line-height: 1.85;
   color: #555555;
@@ -2704,8 +2774,8 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 16px;
   margin-bottom: 26px;
 }
@@ -2762,7 +2832,7 @@ main.advisory-page .pagination-pages {
   display: flex;
   width: fit-content;
   min-height: 52px;
-  margin: 0 auto;
+  margin: 0 auto 0 0;
   padding: 0 18px 0 24px;
   border: 1px solid #8e0101;
   border-radius: 12px;
@@ -2859,6 +2929,15 @@ main.advisory-page .pagination-pages {
     margin-top: 25px;
     margin-bottom: 0;
     min-height: 430px;
+  }
+
+  .founder-profile-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 300px;
+    margin: 22px auto 28px;
+    transform: none;
   }
 
   .founder-content {
@@ -6045,7 +6124,6 @@ main.advisory-page .pagination-pages {
     min-width: 42px;
   }
 }
-
 
 /* =========================================================
    CONTACT SECTION - COMPACT GLASS DESIGN

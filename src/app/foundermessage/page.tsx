@@ -3,9 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 // import { useRef } from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import FounderLinkedInLink from '@/components/FounderLinkedInLink';
+import FounderProfileCard from '@/components/FounderProfileCard';
 
 export default function FoundersMessage() {
   const sectionRef = useScrollAnimation<HTMLDivElement>({
@@ -89,6 +89,7 @@ export default function FoundersMessage() {
             and together, let us connect the dots between infrastructure, innovation, leadership,
             and impact.
           </p>
+          <FounderProfileCard />
 
           {/* QUOTE */}
           {/* <blockquote className="founder-quote">
@@ -103,22 +104,6 @@ export default function FoundersMessage() {
               Read more
             </Link>
           </div> */}
-
-          <div className="founder-author">
-            <div>
-              <h3>Anoop Mathur</h3>
-              <span>Founder, CORE MEDIA</span>
-            </div>
-            <FounderLinkedInLink />
-          </div>
-
-          {/* BUTTON */}
-          <Link href="/#contact-section" className="founder-btn">
-            <span>Partner With Us</span>
-            <div className="founder-btn-icon">
-              <ArrowUpRight size={22} />
-            </div>
-          </Link>
         </div>
       </div>
     </section>
