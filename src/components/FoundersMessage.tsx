@@ -1,20 +1,11 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-// import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import FounderLinkedInLink from '@/components/FounderLinkedInLink';
 
 export default function FoundersMessage() {
-  const sectionRef = useScrollAnimation<HTMLDivElement>({
-    animationClass: 'animate-fade-in-up',
-    initialTransform: 'translateY(40px)',
-  });
-
   return (
-    <section ref={sectionRef} className="founder-message-section">
+    <section className="founder-message-section" data-no-scroll-reveal>
       <div className="founder-message-container">
         {/* LEFT SIDE IMAGE */}
         <div className="founder-image-wrapper">

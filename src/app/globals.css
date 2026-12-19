@@ -1565,7 +1565,7 @@ main {
 
 .blog-engagement-item.liked,
 .blogpage-engagement-item.liked {
-  color: #d11f26;
+  color: #8e0101;
 }
 
 .blog-engagement-item,
@@ -2150,8 +2150,8 @@ main.advisory-page .pagination-pages {
 .hero-section {
   position: relative;
   width: 100%;
-  margin: 60px auto 0;
-  padding: 24px clamp(16px, 2.2vw, 36px) 40px;
+  margin: 40px auto 0;
+  padding: 24px 12px 40px;
   overflow: hidden;
   background: #f6f6f6;
   box-sizing: border-box;
@@ -2160,7 +2160,6 @@ main.advisory-page .pagination-pages {
 .hero-container {
   position: relative;
   width: 100%;
-  max-width: 1500px;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 18px;
@@ -2320,12 +2319,8 @@ main.advisory-page .pagination-pages {
 
 @media (min-width: 1600px) {
   .hero-section {
-    padding-right: 40px;
-    padding-left: 40px;
-  }
-
-  .hero-container {
-    max-width: 1500px;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 }
 
@@ -2336,7 +2331,7 @@ main.advisory-page .pagination-pages {
 @media (max-width: 992px) {
   .hero-section {
     margin-top: 18px;
-    padding: 20px 22px 34px;
+    padding: 20px 12px 34px;
   }
 
   .hero-container,
@@ -2358,7 +2353,7 @@ main.advisory-page .pagination-pages {
 @media (max-width: 768px) {
   .hero-section {
     margin-top: 12px;
-    padding: 16px 14px 28px;
+    padding: 16px 12px 28px;
   }
 
   .hero-container,
@@ -2477,8 +2472,10 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 12px;
+  max-width: 1260px;
   margin: 0 auto 20px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .founder-back-link {
@@ -2489,10 +2486,10 @@ main.advisory-page .pagination-pages {
   margin-bottom: 5px;
   margin-top: 30px;
   padding: 0 16px;
-  border: 1px solid rgba(142, 1, 1, 0.18);
+  border: 1px solid #8e0101;
   border-radius: 999px;
-  background: #ffffff;
-  color: #8e0101;
+  background: #8e0101;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -2503,22 +2500,14 @@ main.advisory-page .pagination-pages {
 }
 
 .founder-back-link:hover {
-  background: #ffff;
-  color: #8e0101;
+  background: #a00000;
+  color: #ffffff;
   transform: translateX(-2px);
 }
 
 .founder-back-link:focus-visible {
   outline: 3px solid rgba(142, 1, 1, 0.22);
   outline-offset: 3px;
-}
-
-@media (min-width: 993px) {
-  .founder-back-container {
-    width: calc(100% + 29px);
-    max-width: none;
-    margin-left: -5px;
-  }
 }
 
 /* =========================================================
@@ -2601,11 +2590,15 @@ main.advisory-page .pagination-pages {
   width: 100%;
   min-width: 0;
   max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-self: stretch;
   margin: 0;
 }
 
 .founder-extra-content .founder-description {
+  width: 100%;
   max-width: none;
 }
 
@@ -2712,6 +2705,7 @@ main.advisory-page .pagination-pages {
   z-index: 2;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   margin-bottom: 26px;
 }
@@ -2765,13 +2759,15 @@ main.advisory-page .pagination-pages {
 .founder-btn {
   position: relative;
   z-index: 2;
+  display: flex;
+  width: fit-content;
   min-height: 52px;
+  margin: 0 auto;
   padding: 0 18px 0 24px;
   border: 1px solid #8e0101;
   border-radius: 12px;
   background: #8e0101;
   color: #ffffff;
-  display: inline-flex;
   align-items: center;
   gap: 14px;
   font-size: 15px;

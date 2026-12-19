@@ -1,32 +1,6 @@
-'use client';
-
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import Image from 'next/image';
 
 export default function AboutCioChoiceSection() {
-  const sectionRef = useScrollAnimation<HTMLDivElement>({
-    animationClass: 'animate-fade-in-up',
-    initialTransform: 'translateY(40px)',
-  });
-
-  const cardRef1 = useScrollAnimation<HTMLDivElement>({
-    animationClass: 'animate-fade-in-left',
-    initialTransform: 'translateX(-40px)',
-    threshold: 0.2,
-  });
-
-  const cardRef2 = useScrollAnimation<HTMLDivElement>({
-    animationClass: 'animate-fade-in-up',
-    initialTransform: 'translateY(40px)',
-    threshold: 0.2,
-  });
-
-  const cardRef3 = useScrollAnimation<HTMLDivElement>({
-    animationClass: 'animate-fade-in-right',
-    initialTransform: 'translateX(40px)',
-    threshold: 0.2,
-  });
-
   const cards = [
     {
       title: 'Data Center Cloud and AI World 2026',
@@ -50,10 +24,8 @@ export default function AboutCioChoiceSection() {
     },
   ];
 
-  const cardRefs = [cardRef1, cardRef2, cardRef3];
-
   return (
-    <section ref={sectionRef} className="about-cio-section">
+    <section className="about-cio-section" data-no-scroll-reveal>
       <div className="about-cio-container">
         <div className="about-cio-heading">
           <div className="about-cio-label">
@@ -80,8 +52,8 @@ export default function AboutCioChoiceSection() {
         </div>
 
         <div className="about-cio-grid">
-          {cards.map((card, index) => (
-            <div key={card.title} ref={cardRefs[index]} className="about-cio-card">
+          {cards.map((card) => (
+            <div key={card.title} className="about-cio-card">
               {/* <div className="about-cio-image-wrap">
                 <Image
                   src={card.image}

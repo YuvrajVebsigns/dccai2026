@@ -239,11 +239,6 @@ export default function EventsPage() {
                 const slug = getWebsiteEventSlug(item);
                 const imageSrc = getSafeImageSrc(item);
 
-                const category =
-                  typeof item.category === 'string' && item.category.trim()
-                    ? item.category
-                    : 'Events';
-
                 const ref = index % 2 === 0 ? leftRef : rightRef;
 
                 return (
@@ -261,8 +256,6 @@ export default function EventsPage() {
                       </div>
 
                       <div className="project-overlay">
-                        <span className="project-category">{category}</span>
-
                         <div className="project-content">
                           <h3>{title}</h3>
                         </div>

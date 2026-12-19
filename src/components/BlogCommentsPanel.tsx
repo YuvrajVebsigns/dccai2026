@@ -197,7 +197,7 @@ export default function BlogCommentsPanel({ blogId }: BlogCommentsPanelProps) {
 
     try {
       const response = await fetchWebsiteBlogComments(blogId);
-      const approved = (response.data ?? []).filter((comment) => comment.isApproved !== false);
+      const approved = (response.data ?? []).filter((comment) => comment.isApproved === true);
       setComments(approved);
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Failed to load comments.');

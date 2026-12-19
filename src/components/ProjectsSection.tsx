@@ -386,11 +386,6 @@ export default function ProjectsSection() {
               const slug = getWebsiteEventSlug(item);
               const imageSrc = getSafeImageSrc(item);
 
-              const category =
-                typeof item.category === 'string' && item.category.trim()
-                  ? item.category
-                  : 'Events';
-
               return (
                 <Link key={item.id || slug} href={`/events/${slug}`}>
                   <div className="project-card" ref={index === 0 ? customLeftRef : customRightRef}>
@@ -406,8 +401,6 @@ export default function ProjectsSection() {
                     </div>
 
                     <div className="project-overlay">
-                      <span className="project-category">{category}</span>
-
                       <div className="project-content">
                         <h3>{title}</h3>
                       </div>
