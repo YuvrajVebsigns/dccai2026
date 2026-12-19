@@ -2,10 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronRight, ChevronLeft, Heart, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, ChevronLeft, Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import BlogsLoadingSpinner from '@/components/BlogsLoadingSpinner';
+import BlogCommentCount from '@/components/BlogCommentCount';
 import {
   fetchWebsiteBlogs,
   submitWebsiteBlogLike,
@@ -80,9 +81,6 @@ function AnimatedBlogCard({ blog, index, variant = 'animate-fade-in' }: Animated
     typeof blog.engagement?.likes === 'number' && blog.engagement.likes > 0
       ? blog.engagement.likes
       : 0;
-
-  const commentsCount =
-    typeof blog.engagement?.commentsCount === 'number' ? blog.engagement.commentsCount : 0;
 
   const [localLikes, setLocalLikes] = useState<number>(likesCount);
   const [liked, setLiked] = useState<boolean>(false);
@@ -180,10 +178,7 @@ function AnimatedBlogCard({ blog, index, variant = 'animate-fade-in' }: Animated
               <span>{localLikes}</span>
             </button>
 
-            <span className="blogpage-engagement-item" aria-label={`${commentsCount} comments`}>
-              <MessageCircle size={15} />
-              <span>{commentsCount}</span>
-            </span>
+            <BlogCommentCount blogId={String(blog.id)} />
           </span>
         </div>
       </div>

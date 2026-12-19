@@ -5,7 +5,11 @@ import { useEffect } from 'react';
 export default function ScrollAnimator() {
   useEffect(() => {
     const selector = '[data-animate], .animate-on-scroll';
-    const els = Array.from(document.querySelectorAll<HTMLElement>(selector));
+    const shouldSkipScrollReveal = (el: HTMLElement) =>
+      el.closest('[data-no-scroll-reveal]') !== null;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(
+      (el) => !shouldSkipScrollReveal(el),
+    );
 
     if (!els.length) return;
 
@@ -54,7 +58,7 @@ export default function ScrollAnimator() {
     );
 
     function observeElement(el: HTMLElement) {
-      if (observed.has(el)) return;
+      if (observed.has(el) || shouldSkipScrollReveal(el)) return;
       observed.add(el);
 
       el.style.opacity = '0';

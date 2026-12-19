@@ -22,7 +22,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(optio
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || el.closest('[data-no-scroll-reveal]')) return;
 
     // set initial state
     el.style.opacity = '0';

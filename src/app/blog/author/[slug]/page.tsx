@@ -3,9 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, Heart, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Heart } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import BlogsLoadingSpinner from '@/components/BlogsLoadingSpinner';
+import BlogCommentCount from '@/components/BlogCommentCount';
 import {
   fetchWebsiteBlogs,
   submitWebsiteBlogLike,
@@ -199,8 +200,6 @@ export default function AuthorBlogsPage() {
             {filteredBlogs.map((blog, index) => {
               const liked = likedBlogIds.has(String(blog.id));
               const likes = likeCounts[String(blog.id)] ?? blog.engagement?.likes ?? 0;
-              const comments = blog.engagement?.commentsCount ?? 0;
-
               return (
                 <article className="blogpage-card" key={blog.id}>
                   <Link
@@ -247,13 +246,7 @@ export default function AuthorBlogsPage() {
                           <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
                           <span>{likes}</span>
                         </button>
-                        <span
-                          className="blogpage-engagement-item"
-                          aria-label={`${comments} comments`}
-                        >
-                          <MessageCircle size={14} />
-                          <span>{comments}</span>
-                        </span>
+                        <BlogCommentCount blogId={String(blog.id)} />
                       </div>
                     </div>
                   </div>

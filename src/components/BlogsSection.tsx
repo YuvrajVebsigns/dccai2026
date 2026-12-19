@@ -307,10 +307,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Heart, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import BlogCommentsPanel from '@/components/BlogCommentsPanel';
+import BlogCommentCount from '@/components/BlogCommentCount';
 import BlogsLoadingSpinner from '@/components/BlogsLoadingSpinner';
 import {
   fetchWebsiteBlogs,
@@ -334,7 +334,6 @@ export default function BlogsSection() {
   const [blogs, setBlogs] = useState<WebsiteBlogItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [likedBlogs, setLikedBlogs] = useState<Set<string>>(new Set());
-  const [openCommentsBlogId, setOpenCommentsBlogId] = useState<string | null>(null);
 
   const LIKED_KEY = 'likedBlogs';
 
@@ -405,10 +404,6 @@ export default function BlogsSection() {
       : 0;
   }
 
-  function getCommentsCount(blog: WebsiteBlogItem) {
-    return typeof blog.engagement?.commentsCount === 'number' ? blog.engagement.commentsCount : 0;
-  }
-
   async function handleLikeClick(e: React.MouseEvent<HTMLButtonElement>, blogId?: string) {
     e.stopPropagation();
     e.preventDefault();
@@ -471,15 +466,6 @@ export default function BlogsSection() {
 
       removeLikedBlog(blogId);
     }
-  }
-
-  function handleCommentToggle(e: React.MouseEvent<HTMLButtonElement>, blogId?: string) {
-    e.stopPropagation();
-    e.preventDefault();
-
-    if (!blogId) return;
-
-    setOpenCommentsBlogId((current) => (current === blogId ? null : blogId));
   }
 
   useEffect(() => {
@@ -582,27 +568,14 @@ export default function BlogsSection() {
                             className={`blogpage-engagement-item ${liked ? 'liked' : ''}`}
                             aria-label={`${getLikesCount(blog)} likes`}
                             onClick={(e) => handleLikeClick(e, blog.id)}
-                            style={liked ? { color: '#e53935' } : undefined}
                           >
                             <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
                             <span>{getLikesCount(blog)}</span>
                           </button>
 
-                          <button
-                            type="button"
-                            className="blogpage-engagement-item"
-                            aria-label={`${getCommentsCount(blog)} comments`}
-                            onClick={(e) => handleCommentToggle(e, blog.id)}
-                          >
-                            <MessageCircle size={14} />
-                            <span>{getCommentsCount(blog)}</span>
-                          </button>
+                          <BlogCommentCount blogId={String(blog.id)} />
                         </span>
                       </div>
-
-                      {openCommentsBlogId === blog.id && blog.id ? (
-                        <BlogCommentsPanel blogId={String(blog.id)} />
-                      ) : null}
                     </div>
                   </Link>
                 );

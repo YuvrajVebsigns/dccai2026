@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const eventDetailLinks = [
@@ -47,7 +47,7 @@ export default function Navbar() {
   const isEventDetailPage = pathname.startsWith('/event-detail');
   const isLeaderNextAwardPage = pathname.startsWith('/leadernext-award');
 
-  const clearAllTimers = () => {
+  const clearAllTimers = useCallback(() => {
     if (aboutDccaiCloseTimer.current) {
       clearTimeout(aboutDccaiCloseTimer.current);
       aboutDccaiCloseTimer.current = null;
@@ -62,7 +62,7 @@ export default function Navbar() {
       clearTimeout(leaderNextAwardCloseTimer.current);
       leaderNextAwardCloseTimer.current = null;
     }
-  };
+  }, []);
 
   const openAboutDccai = () => {
     if (aboutDccaiCloseTimer.current) {
@@ -124,7 +124,7 @@ export default function Navbar() {
     }, 140);
   };
 
-  const closeAllMenus = () => {
+  const closeAllMenus = useCallback(() => {
     setMobileOpen(false);
     setAboutDccaiOpen(false);
     setLeaderNextAwardOpen(false);
@@ -132,7 +132,7 @@ export default function Navbar() {
     setIsHidden(false);
 
     clearAllTimers();
-  };
+  }, [clearAllTimers]);
 
   // Update active hash
   useEffect(() => {
@@ -186,14 +186,14 @@ export default function Navbar() {
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('touchstart', handleOutsideClick);
     };
-  }, [mobileOpen]);
+  }, [closeAllMenus, mobileOpen]);
 
   // Close dropdowns and clear timers on component unmount
   useEffect(() => {
     return () => {
       clearAllTimers();
     };
-  }, []);
+  }, [clearAllTimers]);
 
   return (
     <header
