@@ -6050,6 +6050,7 @@ main.advisory-page .pagination-pages {
   }
 }
 
+
 /* =========================================================
    CONTACT SECTION - COMPACT GLASS DESIGN
 ========================================================= */
@@ -6071,6 +6072,10 @@ main.advisory-page .pagination-pages {
   gap: 20px;
   align-items: stretch;
 }
+
+/* =========================================================
+   MAP AREA
+========================================================= */
 
 .contact-map-area {
   position: relative;
@@ -6105,6 +6110,7 @@ main.advisory-page .pagination-pages {
   margin-top: 100px;
   object-fit: contain;
 }
+
 /* MAP DOTS */
 
 .map-dot {
@@ -6117,12 +6123,12 @@ main.advisory-page .pagination-pages {
   box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.15);
   animation: pulseDot 2s infinite;
 }
-/* india */
+
 .dot-1 {
   top: 49%;
   left: 77%;
 }
-/* dubai */
+
 .dot-2 {
   top: 40%;
   left: 60%;
@@ -6133,7 +6139,7 @@ main.advisory-page .pagination-pages {
   left: 69%;
 }
 
-/* Map labels shown above each dot */
+/* MAP LABELS */
 
 .map-label {
   position: absolute;
@@ -6168,41 +6174,19 @@ main.advisory-page .pagination-pages {
   transform: translateX(-50%);
 }
 
-/* Position labels matching dots */
 .label-1 {
-  top: 47% !important;
+  top: 45% !important;
   left: 70% !important;
 }
+
 .label-2 {
-  top: 43% !important;
+  top: 41% !important;
   left: 58% !important;
 }
-.label-3 {
-  top: 52% !important;
-  left: 84% !important;
-}
 
-@media (max-width: 768px) {
-  .map-dot {
-    width: 8px;
-    height: 8px;
-  }
-  .map-label {
-    font-size: 11px;
-    padding: 6px 9px;
-  }
-  .label-1 {
-    top: 45% !important;
-    left: 70% !important;
-  }
-  .label-2 {
-    top: 43% !important;
-    left: 53% !important;
-  }
-  .label-3 {
-    top: 53% !important;
-    left: 90% !important;
-  }
+.label-3 {
+  top: 50% !important;
+  left: 84% !important;
 }
 
 @keyframes pulseDot {
@@ -6211,6 +6195,10 @@ main.advisory-page .pagination-pages {
     opacity: 0.6;
   }
 }
+
+/* =========================================================
+   CONTACT FORM AREA
+========================================================= */
 
 .contact-form-area {
   position: relative;
@@ -6242,6 +6230,10 @@ main.advisory-page .pagination-pages {
   color: #181818;
   margin-bottom: 20px;
 }
+
+/* =========================================================
+   INPUT GRID
+========================================================= */
 
 .contact-grid {
   display: grid;
@@ -6287,11 +6279,7 @@ main.advisory-page .pagination-pages {
   box-shadow: 0 0 0 4px rgba(142, 1, 1, 0.08);
 }
 
-/* .contact-form textarea {
-  margin-top: 12px;
-  min-height: 78px;
-  resize: none;
-} */
+/* TEXTAREA */
 
 .contact-form textarea {
   margin-top: 10px;
@@ -6307,6 +6295,10 @@ main.advisory-page .pagination-pages {
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(142, 1, 1, 0.08);
 }
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
 
 .contact-btn {
   margin-top: 14px;
@@ -6349,6 +6341,15 @@ main.advisory-page .pagination-pages {
 .contact-btn:hover .contact-btn-icon {
   transform: rotate(45deg);
 }
+
+.contact-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   POPUP MESSAGE
+========================================================= */
 
 .contact-popup {
   position: fixed;
@@ -6420,102 +6421,9 @@ main.advisory-page .pagination-pages {
 }
 
 /* =========================================================
-   CLOUDFLARE CAPTCHA
+   CAPTCHA WRAPPER
 ========================================================= */
 
-.contact-captcha {
-  width: 100%;
-  margin-top: 14px;
-  margin-bottom: 4px;
-}
-
-.turnstile-widget {
-  width: 300px;
-  max-width: 100%;
-  min-height: 65px;
-}
-
-.captcha-status-message {
-  margin: 4px 0 0;
-  color: #635959;
-  font-size: 13px;
-}
-
-.captcha-status-error {
-  color: #b42318;
-}
-
-/* CAPTCHA TITLE */
-
-.captcha-title {
-  display: block;
-  margin-bottom: 7px;
-
-  color: #5f5555;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* CAPTCHA BOX */
-
-.custom-captcha {
-  width: 60%;
-  min-height: 64px;
-  padding: 10px 12px;
-
-  display: flex;
-  align-items: center;
-  gap: 11px;
-
-  background: #fff8f8;
-
-  border: 1px solid #eadada;
-  border-radius: 12px;
-
-  box-sizing: border-box;
-
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-/* Hover */
-
-.custom-captcha:hover {
-  border-color: rgba(142, 1, 1, 0.3);
-
-  background: #ffffff;
-
-  box-shadow: 0 6px 18px rgba(142, 1, 1, 0.07);
-}
-
-/* VERIFIED */
-
-.custom-captcha-verified {
-  border-color: rgba(34, 139, 80, 0.35);
-
-  background: #f7fff9;
-
-  box-shadow: 0 0 0 3px rgba(34, 139, 80, 0.06);
-}
-
-/* ERROR */
-
-.custom-captcha-error {
-  border-color: rgba(142, 1, 1, 0.45);
-
-  background: #fff5f5;
-
-  box-shadow: 0 0 0 3px rgba(142, 1, 1, 0.05);
-}
-
-/* CAPTCHA */
 .custom-captcha-wrapper {
   display: flex;
   align-items: center;
@@ -6524,26 +6432,36 @@ main.advisory-page .pagination-pages {
   margin-top: 18px;
 }
 
+/* =========================================================
+   CAPTCHA MAIN BOX
+========================================================= */
+
 .custom-captcha {
-  width: 310px;
-  min-height: 74px;
-  padding: 12px 14px;
+  width: 274px;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 9px 11px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: #fff;
+  gap: 10px;
+  box-sizing: border-box;
+  background: #ffffff;
   border: 1px solid #d5d5d5;
-  border-radius: 5px;
-  color: #222;
-  font-family: Arial, sans-serif;
+  border-radius: 3px;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
   text-align: left;
   transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .custom-captcha:not(:disabled) {
   cursor: pointer;
+}
+
+.custom-captcha:not(:disabled):hover {
+  border-color: #999999;
 }
 
 .custom-captcha:disabled {
@@ -6551,81 +6469,142 @@ main.advisory-page .pagination-pages {
   cursor: not-allowed;
 }
 
+/* =========================================================
+   CAPTCHA CHECKBOX / ICON
+========================================================= */
+
 .captcha-checkbox {
-  width: 27px;
-  height: 27px;
+  width: 21px;
+  height: 21px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #888;
-  border-radius: 3px;
-  color: #fff;
+  background: #ffffff;
+  border: 1px solid #bcbcbc;
+  border-radius: 1px;
+  color: #ffffff;
 }
 
-.custom-captcha:not(:disabled):hover {
-  border-color: #888;
-}
+/* =========================================================
+   CAPTCHA TEXT
+========================================================= */
 
-.captcha-verified .captcha-checkbox {
-  background: #16864b;
-  border-color: #16864b;
-}
-
-.captcha-verified {
-  border-color: #16864b;
-}
-
-.captcha-text {
+.captcha-content {
+  min-width: 0;
   flex: 1;
-  font-size: 14px;
-  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
 }
+
+.captcha-content strong {
+  display: block;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.captcha-content small {
+  display: block;
+  color: #666666;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   TURNSTILE BRANDING
+========================================================= */
 
 .captcha-brand {
+  width: 43px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  color: #555;
+  gap: 2px;
+  color: #5278aa;
+}
+
+.captcha-brand strong {
+  font-size: 9px;
+  font-weight: 500;
+  color: #333333;
 }
 
 .captcha-brand small {
-  font-size: 8px;
+  font-size: 7px;
+  color: #777777;
   white-space: nowrap;
 }
 
-.captcha-refresh {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  color: #555;
-  cursor: pointer;
-  font-size: 12px;
+/* =========================================================
+   VERIFIED STATE - SCREENSHOT MATCH
+========================================================= */
+
+.custom-captcha.captcha-verified {
+  background: #f4faf5;
+  border: 1px solid #d6e6d9;
+  border-radius: 3px;
+  box-shadow: none;
 }
 
-.captcha-refresh:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.custom-captcha.captcha-verified .captcha-checkbox {
+  width: 21px;
+  height: 21px;
+  background: transparent;
+  border: 1.5px solid #16864b;
+  border-radius: 2px;
+  color: #16864b;
 }
 
-.captcha-hint {
-  width: 100%;
-  margin: 0;
-  color: #777;
-  font-size: 12px;
+/* Green verified shield/check */
+
+.custom-captcha.captcha-verified .captcha-checkbox svg {
+  width: 17px;
+  height: 17px;
+  stroke: #16864b;
+  stroke-width: 2;
 }
+
+.custom-captcha.captcha-verified .captcha-content strong {
+  color: #222222;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.custom-captcha.captcha-verified .captcha-content small {
+  color: #66816d;
+  font-size: 9px;
+}
+
+/* Blue Turnstile shield */
+
+.custom-captcha.captcha-verified .captcha-brand {
+  color: #5278aa;
+}
+
+.custom-captcha.captcha-verified .captcha-brand svg {
+  width: 25px;
+  height: 25px;
+  stroke: #5278aa;
+}
+
+/* =========================================================
+   CAPTCHA LOADING SPINNER
+========================================================= */
 
 .captcha-spinner {
-  width: 19px;
-  height: 19px;
-  border: 2px solid #ddd;
-  border-top-color: #8e0101;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #dddddd;
+  border-top-color: #5278aa;
   border-radius: 50%;
   animation: captchaSpin 0.7s linear infinite;
 }
@@ -6636,266 +6615,42 @@ main.advisory-page .pagination-pages {
   }
 }
 
-.turnstile-invisible {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-}
-
-@media (max-width: 480px) {
-  .custom-captcha {
-    width: 100%;
-    max-width: 310px;
-  }
-}
-
-/* =========================================================
-   CAPTCHA CHECK / ICON
-========================================================= */
-
-.captcha-check {
-  width: 38px;
-  height: 38px;
-
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #ffffff;
-
-  border: 1px solid #eadada;
-  border-radius: 9px;
-
-  color: #8e0101;
-
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-/* Empty checkbox-style indicator */
-
-.captcha-check > span {
-  width: 17px;
-  height: 17px;
-
-  display: block;
-
-  background: transparent;
-
-  border: 2px solid #b9aaaa;
-  border-radius: 4px;
-
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease;
-}
-
-/* Verified icon */
-
-.captcha-check-success {
-  background: #eefaf2;
-
-  border-color: rgba(34, 139, 80, 0.3);
-
-  color: #218a50;
-}
-
-/* Verifying */
-
-.captcha-check-loading {
-  background: #fff3f3;
-
-  border-color: rgba(142, 1, 1, 0.25);
-
-  color: #8e0101;
-}
-
-/* =========================================================
-   CAPTCHA TEXT
-========================================================= */
-
-.captcha-content {
-  min-width: 0;
-
-  flex: 1;
-
-  display: flex;
-  flex-direction: column;
-
-  justify-content: center;
-
-  gap: 3px;
-}
-
-.captcha-content strong {
-  display: block;
-
-  color: #242020;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.captcha-content small {
-  display: block;
-
-  color: #796f6f;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-/* =========================================================
-   I'M HUMAN BUTTON
-========================================================= */
-
-.captcha-verify-button {
-  min-width: 88px;
-  height: 38px;
-
-  flex-shrink: 0;
-
-  padding: 0 13px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #8e0101;
-  color: #ffffff;
-
-  border: 1px solid #8e0101;
-  border-radius: 8px;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-
-  white-space: nowrap;
-
-  cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.captcha-verify-button:hover:not(:disabled) {
-  background: #111111;
-
-  border-color: #111111;
-
-  transform: translateY(-1px);
-
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
-}
-
-/* Disabled */
-
-.captcha-verify-button:disabled {
-  background: #d9cece;
-  color: #8b8080;
-
-  border-color: #d9cece;
-
-  cursor: not-allowed;
-
-  opacity: 0.75;
-
-  transform: none;
-
-  box-shadow: none;
-}
-
-/*
- * CAPTCHA button before completing form.
- */
-
-.captcha-verify-button:disabled:not(:hover) {
-  cursor: not-allowed;
-}
-
 /* =========================================================
    CAPTCHA REFRESH BUTTON
 ========================================================= */
 
-.captcha-refresh-icon-button {
-  width: 38px;
-  height: 38px;
-
-  flex-shrink: 0;
-
+.captcha-refresh {
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #ffffff;
-
-  color: #8e0101;
-
-  border: 1px solid rgba(142, 1, 1, 0.2);
-  border-radius: 8px;
-
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  color: #5278aa;
   cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: all 0.2s ease;
 }
 
-.captcha-refresh-icon-button:hover:not(:disabled) {
-  background: #8e0101;
-
-  color: #ffffff;
-
-  border-color: #8e0101;
-
-  transform: rotate(15deg);
-
-  box-shadow: 0 6px 16px rgba(142, 1, 1, 0.16);
+.captcha-refresh:hover {
+  background: #f3f7fb;
 }
 
-.captcha-refresh-icon-button:disabled {
-  cursor: progress;
-
-  opacity: 0.6;
+.captcha-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* =========================================================
-   CAPTCHA SPINNER
+   CAPTCHA HINT
 ========================================================= */
 
-.captcha-spin {
-  animation: captchaSpin 0.9s linear infinite;
-}
-
-@keyframes captchaSpin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+.captcha-hint {
+  width: 100%;
+  margin: 0;
+  color: #777777;
+  font-size: 11px;
 }
 
 /* =========================================================
@@ -6904,18 +6659,17 @@ main.advisory-page .pagination-pages {
 
 .turnstile-invisible {
   position: absolute !important;
-
   width: 1px !important;
   height: 1px !important;
-
   overflow: hidden !important;
-
   opacity: 0 !important;
-
   pointer-events: none !important;
-
   visibility: hidden !important;
 }
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
 
 @media (max-width: 992px) {
   .contact-container {
@@ -6943,6 +6697,10 @@ main.advisory-page .pagination-pages {
   }
 }
 
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
 @media (max-width: 768px) {
   .contact-section {
     padding: 42px 18px;
@@ -6961,37 +6719,71 @@ main.advisory-page .pagination-pages {
   }
 
   .contact-btn {
-    /* width: 100%; */
     justify-content: center;
   }
+
+  .map-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .map-label {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .label-1 {
+    top: 45% !important;
+    left: 70% !important;
+  }
+
+  .label-2 {
+    top: 43% !important;
+    left: 53% !important;
+  }
+
+  .label-3 {
+    top: 53% !important;
+    left: 90% !important;
+  }
 }
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
 @media (max-width: 480px) {
   .custom-captcha {
-    width: 100%;
-    gap: 10px;
-    padding: 10px 12px;
+    width: 274px;
+    max-width: 100%;
+    min-height: 72px;
+    padding: 9px 10px;
+    gap: 9px;
   }
 
-  .captcha-check {
-    width: 34px;
-    height: 34px;
+  .captcha-content strong {
+    font-size: 13px;
   }
 
-  .captcha-verify-button {
-    min-width: 88px;
-    height: 40px;
-    padding: 0 10px;
-    letter-spacing: 0.02em;
+  .captcha-content small {
+    font-size: 8px;
   }
 
-  .captcha-verify-button:disabled {
-    background: #f6e5e5;
-    color: #6b3636;
-    border-color: #e5caca;
-    opacity: 1;
+  .captcha-brand {
+    width: 42px;
+  }
+
+  .contact-form-area {
+    padding: 22px 16px;
+  }
+
+  .contact-popup {
+    top: 12px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
   }
 }
+
 /* =========================
    BLOG SECTION
 ========================= */
@@ -18777,6 +18569,7 @@ s .dialogues-badge-mark {
   border-radius: 20px;
   background: #ffff;
   color: #8e0101;
+  margin-right: 20px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
