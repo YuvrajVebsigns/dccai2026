@@ -1119,6 +1119,19 @@ type AgendaResponse = {
   data?: AgendaPageData;
 };
 
+function getAgendaTestimonials(page: AgendaPageData): AgendaTestimonial[] {
+  const sections = [
+    ...(Array.isArray(page.sections) ? page.sections : []),
+    ...(Array.isArray(page.content?.blocks) ? page.content.blocks : []),
+  ];
+
+  const testimonialSection = sections.find((section) =>
+    section.type?.toLowerCase().includes('testimonial'),
+  );
+
+  return testimonialSection?.data?.testimonials ?? [];
+}
+
 type PdfTextItem = {
   str?: string;
   transform?: number[];
@@ -1296,7 +1309,41 @@ function parseAgendaText(pdfText: string): Record<AgendaCategory, AgendaItem[]> 
 
       if (!title) continue;
 
-      const description = normalizeAgendaText(lines.slice(1).join(' '));
+      let description = normalizeAgendaText(lines.slice(1).join(' '));
+
+      if (title && /Building the$/i.test(title)) {
+        const fabricTitleMatch = description.match(
+          /^Intelligent Fabric for Enterprise AI\b\s*(.*)$/i,
+        );
+        const fabricSpeaker = fabricTitleMatch?.[1] ?? '';
+
+        if (fabricTitleMatch && /^Kunal\b/i.test(fabricSpeaker)) {
+          title = `${title} Intelligent Fabric for Enterprise AI`;
+          description = fabricSpeaker;
+        }
+      }
+
+      if (title && /Experience the future of enterprise connectivity:\s*$/i.test(title)) {
+        const aiEraMatch = description.match(/^Built for AI era\b\s*(.*)$/i);
+        const aiEraSpeaker = aiEraMatch?.[1] ?? '';
+
+        if (aiEraMatch) {
+          title = `${title} Built for AI era`;
+          description = aiEraSpeaker;
+        }
+      }
+
+      if (title && /Scaling Hybrid AI:\s*Building the Intelligent\s*$/i.test(title)) {
+        const enterpriseMatch = description.match(
+          /^Enterprise Across Cloud & Data Center\b\s*(.*)$/i,
+        );
+        const enterpriseSpeaker = enterpriseMatch?.[1] ?? '';
+
+        if (enterpriseMatch) {
+          title = `${title} Enterprise Across Cloud & Data Center`;
+          description = enterpriseSpeaker;
+        }
+      }
 
       const category = segment.category ?? getAgendaCategory(`${title} ${description}`);
 
@@ -1483,10 +1530,54 @@ export default function EventAgendaPage() {
         setErrorMessage('');
         setAgendaData(emptyAgenda());
 
+        const loadCmsCategories = async (): Promise<Record<AgendaCategory, AgendaItem[]>> => {
+          const cmsAgenda = emptyAgenda();
+          const categorySlugs: Record<AgendaCategory, string> = {
+            Keynote: 'agenda-keynote',
+            'Partner Session': 'agenda-partner-session',
+            'Power Panel': 'agenda-power-panel',
+            Workshop: 'agenda-workshop',
+            Recognition: 'agenda-recognition',
+            Break: 'agenda-break',
+          };
+
+          await Promise.all(
+            agendaHighlights.map(async (category) => {
+              try {
+                const response = (await fetchWebsitePageBySlug(
+                  categorySlugs[category],
+                )) as AgendaResponse;
+
+                if (!response?.success || !response.data) return;
+
+                const items = getAgendaTestimonials(response.data)
+                  .filter(
+                    (testimonial) =>
+                      typeof testimonial.author === 'string' &&
+                      typeof testimonial.role === 'string',
+                  )
+                  .map((testimonial) => ({
+                    time: testimonial.author?.trim() ?? '',
+                    title: testimonial.role?.trim() ?? '',
+                    description: testimonial.quote?.trim() || undefined,
+                  }));
+
+                if (items.length > 0) cmsAgenda[category] = items;
+              } catch {
+                // Keep other category data when one CMS page is unavailable.
+              }
+            }),
+          );
+
+          return cmsAgenda;
+        };
+
         const response = (await fetchWebsitePageBySlug('event-agenda')) as AgendaResponse;
 
         if (!response?.success || !response?.data) {
-          throw new Error('Unable to fetch agenda API data');
+          const cmsAgenda = await loadCmsCategories();
+          if (isMounted) setAgendaData(cmsAgenda);
+          return;
         }
 
         const page = response.data;
@@ -1509,7 +1600,9 @@ export default function EventAgendaPage() {
         );
 
         if (!agendaPdf?.author) {
-          throw new Error('Agenda PDF not found in API response');
+          const cmsAgenda = await loadCmsCategories();
+          if (isMounted) setAgendaData(cmsAgenda);
+          return;
         }
 
         const originalPdfUrl = normalizePdfUrl(agendaPdf.author);
@@ -1545,15 +1638,161 @@ export default function EventAgendaPage() {
           );
         }
 
+        try {
+          const keynoteResponse = (await fetchWebsitePageBySlug(
+            'agenda-keynote',
+          )) as AgendaResponse;
+
+          if (keynoteResponse?.success && keynoteResponse.data) {
+            const keynoteItems = getAgendaTestimonials(keynoteResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            parsedAgenda.Keynote = keynoteItems;
+          }
+        } catch {
+          // Keep PDF keynote data when the keynote CMS page is unavailable.
+        }
+
+        try {
+          const partnerSessionResponse = (await fetchWebsitePageBySlug(
+            'agenda-partner-session',
+          )) as AgendaResponse;
+
+          if (partnerSessionResponse?.success && partnerSessionResponse.data) {
+            const partnerSessionItems = getAgendaTestimonials(partnerSessionResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            parsedAgenda['Partner Session'] = partnerSessionItems;
+          }
+        } catch {
+          // Keep PDF partner-session data when the partner-session CMS page is unavailable.
+        }
+
+        try {
+          const powerPanelResponse = (await fetchWebsitePageBySlug(
+            'agenda-power-panel',
+          )) as AgendaResponse;
+
+          if (powerPanelResponse?.success && powerPanelResponse.data) {
+            const powerPanelItems = getAgendaTestimonials(powerPanelResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            parsedAgenda['Power Panel'] = powerPanelItems;
+          }
+        } catch {
+          // Keep PDF power-panel data when the power-panel CMS page is unavailable.
+        }
+
+        try {
+          const workshopResponse = (await fetchWebsitePageBySlug(
+            'agenda-workshop',
+          )) as AgendaResponse;
+
+          if (workshopResponse?.success && workshopResponse.data) {
+            const workshopItems = getAgendaTestimonials(workshopResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            if (workshopItems.length > 0) {
+              parsedAgenda.Workshop = workshopItems;
+            }
+          }
+        } catch {
+          // Keep PDF workshop data when the workshop CMS page is unavailable.
+        }
+
+        try {
+          const recognitionResponse = (await fetchWebsitePageBySlug(
+            'agenda-recognition',
+          )) as AgendaResponse;
+
+          if (recognitionResponse?.success && recognitionResponse.data) {
+            const recognitionItems = getAgendaTestimonials(recognitionResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            if (recognitionItems.length > 0) {
+              parsedAgenda.Recognition = recognitionItems;
+            }
+          }
+        } catch {
+          // Keep PDF recognition data when the recognition CMS page is unavailable.
+        }
+
+        try {
+          const breakResponse = (await fetchWebsitePageBySlug('agenda-break')) as AgendaResponse;
+
+          if (breakResponse?.success && breakResponse.data) {
+            const breakItems = getAgendaTestimonials(breakResponse.data)
+              .filter(
+                (testimonial) =>
+                  typeof testimonial.author === 'string' && typeof testimonial.role === 'string',
+              )
+              .map((testimonial) => ({
+                time: testimonial.author?.trim() ?? '',
+                title: testimonial.role?.trim() ?? '',
+                description: testimonial.quote?.trim() || undefined,
+              }));
+
+            if (breakItems.length > 0) {
+              parsedAgenda.Break = breakItems;
+            }
+          }
+        } catch {
+          // Keep PDF break data when the break CMS page is unavailable.
+        }
+
+        const cmsAgenda = await loadCmsCategories();
+
+        agendaHighlights.forEach((category) => {
+          if (cmsAgenda[category].length > 0) {
+            parsedAgenda[category] = cmsAgenda[category];
+          }
+        });
+
         if (isMounted) {
           setAgendaData(parsedAgenda);
         }
-      } catch (error) {
-        // console.error('Error loading agenda:', error);
-
-        if (isMounted) {
-          setErrorMessage(error instanceof Error ? error.message : 'Unable to load agenda PDF');
-        }
+      } catch {
+        setErrorMessage('');
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -1682,7 +1921,7 @@ export default function EventAgendaPage() {
                       <article className="agenda-table-row">
                         <div className="agenda-details">
                           <h2>Loading Agenda...</h2>
-                          <p>Extracting agenda details from PDF.</p>
+                          {/* <p>Extracting agenda details from PDF.</p> */}
                         </div>
                       </article>
                     ) : activeAgendaItems.length > 0 ? (
@@ -1696,8 +1935,6 @@ export default function EventAgendaPage() {
                           </div>
 
                           <div className="agenda-details">
-                            <span className="agenda-item-type">{item.category}</span>
-
                             <h2>{item.title}</h2>
 
                             {item.description && <p>{item.description}</p>}
@@ -1743,8 +1980,6 @@ export default function EventAgendaPage() {
                       <div className="agenda-mobile-time">{item.time}</div>
 
                       <div className="agenda-mobile-content">
-                        <span>{item.category}</span>
-
                         <h2>{item.title}</h2>
 
                         {item.description && <p>{item.description}</p>}
