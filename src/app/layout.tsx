@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import ScrollProgress from '@/components/ScrollProgress';
 import ScrollAnimator from '@/components/ScrollAnimator';
 import Footer from '@/components/Footer';
+import ChatbotWidget from '@/components/ChatbotWidget';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -38,6 +39,7 @@ export default function RootLayout({
           <TrackingProvider>{children}</TrackingProvider>
         </QueryProvider>
         <Footer />
+        <ChatbotWidget />
       </body>
     </html>
   );

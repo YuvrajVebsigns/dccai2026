@@ -365,7 +365,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Country } from 'react-phone-number-input';
+import { getCountries, type Country } from 'react-phone-number-input';
+import en from 'react-phone-number-input/locale/en.json';
 import CountryCodeSelect, { getDialCodeFromCountry } from '@/components/CountryCodeSelect';
 import RegistrationClosedPage from '@/components/RegistrationClosedPage';
 import { submitAttendeeRegistration } from '@/services/attendees.service';
@@ -378,6 +379,55 @@ import {
 
 type EventItem = WebsiteEvent;
 
+const cioCrownInformationOptions = [
+  'Event details',
+  'Registration assistance',
+  'Sponsorship information',
+  'Other',
+];
+
+const cioCrownIndustryOptions = [
+  'Banking & Financial Services',
+  'Education',
+  'Government',
+  'Healthcare',
+  'Information Technology',
+  'Manufacturing',
+  'Retail',
+  'Telecommunications',
+  'Other',
+];
+
+const cioCrownCountries = getCountries().map((country) => ({
+  code: country,
+  name: (en as Record<string, string>)[country] ?? country,
+}));
+
+const indiaStates = [
+  'Andhra Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Delhi',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Tamil Nadu',
+  'Telangana',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+];
+
 export default function RegisterPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [name, setName] = useState('');
@@ -385,6 +435,17 @@ export default function RegisterPage() {
   const [country, setCountry] = useState<Country>('IN');
   const [phone, setPhone] = useState('');
   const [organization, setOrganization] = useState('');
+  const [needMoreInformation, setNeedMoreInformation] = useState('');
+  const [industryVertical, setIndustryVertical] = useState('');
+  const [jobTitle, setJobTitle] = useState('');
+  const [personalEmail, setPersonalEmail] = useState('');
+  const [officialEmail, setOfficialEmail] = useState('');
+  const [registrationCountry, setRegistrationCountry] = useState<Country | ''>('');
+  const [state, setState] = useState('');
+  const [city, setCity] = useState('');
+  const [landlineNumber, setLandlineNumber] = useState('');
+  const [message, setMessage] = useState('');
+  const [sponsorFollowUpConsent, setSponsorFollowUpConsent] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<string | ''>('');
   const [isEventsLoading, setIsEventsLoading] = useState(true);
   const [popupMessage, setPopupMessage] = useState<string | null>(null);
@@ -397,6 +458,16 @@ export default function RegisterPage() {
     phone?: string;
     organization?: string;
     selectedEvent?: string;
+    needMoreInformation?: string;
+    industryVertical?: string;
+    jobTitle?: string;
+    personalEmail?: string;
+    officialEmail?: string;
+    registrationCountry?: string;
+    state?: string;
+    city?: string;
+    message?: string;
+    sponsorFollowUpConsent?: string;
   }>({});
 
   // Get the selected event name for the registration heading.
@@ -407,6 +478,12 @@ export default function RegisterPage() {
 
     return eventId === selectedEvent;
   });
+
+  const selectedEventTitle = selectedEventName ? getWebsiteEventTitle(selectedEventName) : '';
+  const isCioCrownRegistration = `${selectedEventTitle} ${selectedEventName?.slug ?? ''}`
+    .toLowerCase()
+    .replace(/[-_]/g, ' ')
+    .includes('cio crown');
 
   // Load events and select the requested event or DCCAI by default.
   useEffect(() => {
@@ -466,16 +543,51 @@ export default function RegisterPage() {
 
     const nextErrors: typeof errors = {};
 
-    if (!name.trim()) {
-      nextErrors.name = 'Name is required.';
-    } else if (!/^[A-Za-z\s]+$/.test(name)) {
-      nextErrors.name = 'Only alphabets are allowed.';
-    }
+    if (isCioCrownRegistration) {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!email.trim()) {
-      nextErrors.email = 'Email is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = 'Enter a valid email.';
+      if (!name.trim()) nextErrors.name = 'Full name is required.';
+      if (!jobTitle.trim()) nextErrors.jobTitle = 'Job title is required.';
+      if (!organization.trim()) nextErrors.organization = 'Company name is required.';
+      if (!needMoreInformation) {
+        nextErrors.needMoreInformation = 'Please select an option.';
+      }
+      if (!industryVertical) nextErrors.industryVertical = 'Please select an industry.';
+      if (!personalEmail.trim()) {
+        nextErrors.personalEmail = 'Personal email is required.';
+      } else if (!emailPattern.test(personalEmail)) {
+        nextErrors.personalEmail = 'Enter a valid personal email.';
+      }
+      if (!officialEmail.trim()) {
+        nextErrors.officialEmail = 'Official email is required.';
+      } else if (!emailPattern.test(officialEmail)) {
+        nextErrors.officialEmail = 'Enter a valid official email.';
+      }
+      if (!registrationCountry) {
+        nextErrors.registrationCountry = 'Please select a country.';
+      }
+      if (!state.trim()) nextErrors.state = 'State is required.';
+      if (!city.trim()) nextErrors.city = 'City is required.';
+      if (!message.trim()) nextErrors.message = 'Message or suggestion is required.';
+      if (!sponsorFollowUpConsent) {
+        nextErrors.sponsorFollowUpConsent = 'Please confirm your consent.';
+      }
+    } else {
+      if (!name.trim()) {
+        nextErrors.name = 'Name is required.';
+      } else if (!/^[A-Za-z\s]+$/.test(name)) {
+        nextErrors.name = 'Only alphabets are allowed.';
+      }
+
+      if (!email.trim()) {
+        nextErrors.email = 'Email is required.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        nextErrors.email = 'Enter a valid email.';
+      }
+
+      if (!organization.trim()) {
+        nextErrors.organization = 'Organization is required.';
+      }
     }
 
     const dialCode = getDialCodeFromCountry(country);
@@ -489,10 +601,6 @@ export default function RegisterPage() {
       nextErrors.phone = 'Phone number is required.';
     } else if (!/^\d{10}$/.test(trimmedPhone)) {
       nextErrors.phone = 'Phone number must be exactly 10 digits.';
-    }
-
-    if (!organization.trim()) {
-      nextErrors.organization = 'Organization is required.';
     }
 
     if (!selectedEvent) {
@@ -513,10 +621,25 @@ export default function RegisterPage() {
       const response = await submitAttendeeRegistration({
         eventId: selectedEvent as string,
         name: name.trim(),
-        email: email.trim(),
+        email: (isCioCrownRegistration ? officialEmail : email).trim(),
         phoneNumber: phone.trim(),
         countryCode: getDialCodeFromCountry(country),
         organization: organization.trim(),
+        ...(isCioCrownRegistration
+          ? {
+              needMoreInformation,
+              industryVertical,
+              jobTitle: jobTitle.trim(),
+              personalEmail: personalEmail.trim(),
+              officialEmail: officialEmail.trim(),
+              registrationCountry,
+              state: state.trim(),
+              city: city.trim(),
+              landlineNumber: landlineNumber.trim(),
+              message: message.trim(),
+              sponsorFollowUpConsent,
+            }
+          : {}),
       });
 
       const apiMessage =
@@ -531,13 +654,28 @@ export default function RegisterPage() {
       setCountry('IN');
       setPhone('');
       setOrganization('');
-      setSelectedEvent('');
+      setNeedMoreInformation('');
+      setIndustryVertical('');
+      setJobTitle('');
+      setPersonalEmail('');
+      setOfficialEmail('');
+      setRegistrationCountry('');
+      setState('');
+      setCity('');
+      setLandlineNumber('');
+      setMessage('');
+      setSponsorFollowUpConsent(false);
+      if (!isCioCrownRegistration) setSelectedEvent('');
       setErrors({});
     } catch (err) {
       setPopupMessage(err instanceof Error ? err.message : 'Network error. Please try again.');
     } finally {
       setLoading(false);
     }
+  }
+
+  function clearRegistrationError(field: keyof typeof errors) {
+    setErrors((currentErrors) => ({ ...currentErrors, [field]: undefined }));
   }
 
   if (isEventsLoading) {
@@ -559,7 +697,11 @@ export default function RegisterPage() {
   return (
     <section className="registration-section">
       <div className="registration-container">
-        <div className="registration-wrapper">
+        <div
+          className={`registration-wrapper ${
+            isCioCrownRegistration ? 'registration-wrapper--cio-crown' : ''
+          }`}
+        >
           {popupMessage ? (
             <div className="registration-popup" role="status" aria-live="polite">
               <span className="registration-popup-dot" aria-hidden="true" />
@@ -582,160 +724,441 @@ export default function RegisterPage() {
             REGISTRATION
           </h2>
 
-          <form onSubmit={handleSubmit} className="registration-form">
-            <label className="registration-label">
-              Name*
-              <input
-                type="text"
-                placeholder="Full name"
-                value={name}
-                pattern="^[A-Za-z\s]+$"
-                title="Only alphabets are allowed"
-                onInput={(e) => {
-                  e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z\s]/g, '');
-                }}
-                onChange={(e) => {
-                  setName(e.target.value);
-
-                  if (errors.name) {
-                    setErrors({
-                      ...errors,
-                      name: undefined,
-                    });
-                  }
-                }}
-              />
-              {errors.name && <div className="registration-error">{errors.name}</div>}
-            </label>
-
-            <label className="registration-label">
-              Email*
-              <input
-                type="email"
-                placeholder="your@company.com"
-                value={email}
-                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-                title="Enter a valid email address"
-                onChange={(e) => {
-                  setEmail(e.target.value);
-
-                  if (errors.email) {
-                    setErrors({
-                      ...errors,
-                      email: undefined,
-                    });
-                  }
-                }}
-              />
-              {errors.email && <div className="registration-error">{errors.email}</div>}
-            </label>
-
-            <label className="registration-label" htmlFor="registration-country-code">
-              Country Code*
-              <CountryCodeSelect
-                id="registration-country-code"
-                value={country}
-                disabled={loading}
-                onChange={(nextCountry) => {
-                  setCountry(nextCountry ?? 'IN');
-
-                  if (errors.countryCode) {
-                    setErrors({
-                      ...errors,
-                      countryCode: undefined,
-                    });
-                  }
-                }}
-              />
-              {errors.countryCode && <div className="registration-error">{errors.countryCode}</div>}
-            </label>
-
-            <label className="registration-label">
-              Phone Number*
-              <input
-                type="tel"
-                name="phoneNumber"
-                placeholder="9XXXXXXXXX"
-                value={phone}
-                inputMode="numeric"
-                maxLength={10}
-                pattern="[0-9]{10}"
-                title="Enter exactly 10 digit phone number"
-                onInput={(e) => {
-                  e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '').slice(0, 10);
-                }}
-                onChange={(e) => {
-                  setPhone(e.target.value);
-
-                  if (errors.phone) {
-                    setErrors({
-                      ...errors,
-                      phone: undefined,
-                    });
-                  }
-                }}
-              />
-              {errors.phone && <div className="registration-error">{errors.phone}</div>}
-            </label>
-
-            <label className="registration-label">
-              Organization*
-              <input
-                type="text"
-                placeholder="Company name"
-                value={organization}
-                required
-                onChange={(e) => {
-                  setOrganization(e.target.value);
-
-                  if (errors.organization) {
-                    setErrors({
-                      ...errors,
-                      organization: undefined,
-                    });
-                  }
-                }}
-              />
-              {errors.organization && (
-                <div className="registration-error">{errors.organization}</div>
-              )}
-            </label>
-
-            {/* <label className="registration-label">
-              Select Event*
-              <select
-                value={selectedEvent}
-                onChange={(e) => {
-                  setSelectedEvent(e.target.value || '');
-
-                  if (errors.selectedEvent) {
-                    setErrors({
-                      ...errors,
-                      selectedEvent: undefined,
-                    });
-                  }
-                }}
-              >
-                <option value="">-- Select an event --</option>
-
-                {events.map((ev) => {
-                  const eventId = String(
-                    (ev as WebsiteEvent & { _id?: string }).id ??
-                      (ev as WebsiteEvent & { _id?: string })._id ??
-                      '',
-                  );
-
-                  return (
-                    <option key={eventId} value={eventId}>
-                      {getWebsiteEventTitle(ev)}
+          <form
+            onSubmit={handleSubmit}
+            className={`registration-form ${
+              isCioCrownRegistration ? 'registration-form--cio-crown' : ''
+            }`}
+          >
+            {isCioCrownRegistration ? (
+              <>
+                <label className="registration-label registration-cio-label">
+                  <span>Need More Information *</span>
+                  <select
+                    value={needMoreInformation}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setNeedMoreInformation(e.target.value);
+                      clearRegistrationError('needMoreInformation');
+                    }}
+                  >
+                    <option value="" disabled>
+                      Need More Information
                     </option>
-                  );
-                })}
-              </select>
-              {errors.selectedEvent && (
-                <div className="registration-error">{errors.selectedEvent}</div>
-              )}
-            </label> */}
+                    {cioCrownInformationOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.needMoreInformation && (
+                    <div className="registration-error">{errors.needMoreInformation}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Full Name *</span>
+                  <input
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={name}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      clearRegistrationError('name');
+                    }}
+                  />
+                  {errors.name && <div className="registration-error">{errors.name}</div>}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Company Name *</span>
+                  <input
+                    type="text"
+                    placeholder="Enter your company name"
+                    value={organization}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setOrganization(e.target.value);
+                      clearRegistrationError('organization');
+                    }}
+                  />
+                  {errors.organization && (
+                    <div className="registration-error">{errors.organization}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Industry Verticals *</span>
+                  <select
+                    value={industryVertical}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setIndustryVertical(e.target.value);
+                      clearRegistrationError('industryVertical');
+                    }}
+                  >
+                    <option value="" disabled>
+                      Industry Verticals
+                    </option>
+                    {cioCrownIndustryOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.industryVertical && (
+                    <div className="registration-error">{errors.industryVertical}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Job Title *</span>
+                  <input
+                    type="text"
+                    placeholder="Enter your job title"
+                    value={jobTitle}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setJobTitle(e.target.value);
+                      clearRegistrationError('jobTitle');
+                    }}
+                  />
+                  {errors.jobTitle && <div className="registration-error">{errors.jobTitle}</div>}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Personal Email Id *</span>
+                  <input
+                    type="email"
+                    placeholder="Enter your personal email"
+                    value={personalEmail}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setPersonalEmail(e.target.value);
+                      clearRegistrationError('personalEmail');
+                    }}
+                  />
+                  {errors.personalEmail && (
+                    <div className="registration-error">{errors.personalEmail}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Official Email Id *</span>
+                  <input
+                    type="email"
+                    placeholder="Enter your official email"
+                    value={officialEmail}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setOfficialEmail(e.target.value);
+                      clearRegistrationError('officialEmail');
+                    }}
+                  />
+                  {errors.officialEmail && (
+                    <div className="registration-error">{errors.officialEmail}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Country *</span>
+                  <select
+                    value={registrationCountry}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setRegistrationCountry(e.target.value as Country | '');
+                      setState('');
+                      setCity('');
+                      clearRegistrationError('registrationCountry');
+                    }}
+                  >
+                    <option value="" disabled>
+                      Country
+                    </option>
+                    {cioCrownCountries.map(({ code, name: countryName }) => (
+                      <option key={code} value={code}>
+                        {countryName}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.registrationCountry && (
+                    <div className="registration-error">{errors.registrationCountry}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>State *</span>
+                  {registrationCountry === 'IN' ? (
+                    <select
+                      value={state}
+                      required
+                      disabled={loading || !registrationCountry}
+                      onChange={(e) => {
+                        setState(e.target.value);
+                        setCity('');
+                        clearRegistrationError('state');
+                      }}
+                    >
+                      <option value="" disabled>
+                        First select country
+                      </option>
+                      {indiaStates.map((indiaState) => (
+                        <option key={indiaState} value={indiaState}>
+                          {indiaState}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      placeholder="First select country"
+                      value={state}
+                      required
+                      disabled={loading || !registrationCountry}
+                      onChange={(e) => {
+                        setState(e.target.value);
+                        setCity('');
+                        clearRegistrationError('state');
+                      }}
+                    />
+                  )}
+                  {errors.state && <div className="registration-error">{errors.state}</div>}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>City *</span>
+                  <input
+                    type="text"
+                    placeholder="First select state"
+                    value={city}
+                    required
+                    disabled={loading || !state}
+                    onChange={(e) => {
+                      setCity(e.target.value);
+                      clearRegistrationError('city');
+                    }}
+                  />
+                  {errors.city && <div className="registration-error">{errors.city}</div>}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Mobile Number *</span>
+                  <div className="registration-cio-phone-field">
+                    <CountryCodeSelect
+                      id="cio-crown-mobile-country-code"
+                      value={country}
+                      disabled={loading}
+                      onChange={(nextCountry) => {
+                        setCountry(nextCountry ?? 'IN');
+                        clearRegistrationError('countryCode');
+                      }}
+                    />
+                    <input
+                      type="tel"
+                      name="phoneNumber"
+                      placeholder="Enter mobile number"
+                      value={phone}
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      required
+                      disabled={loading}
+                      onInput={(e) => {
+                        e.currentTarget.value = e.currentTarget.value
+                          .replace(/[^0-9]/g, '')
+                          .slice(0, 10);
+                      }}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        clearRegistrationError('phone');
+                      }}
+                    />
+                  </div>
+                  {(errors.phone || errors.countryCode) && (
+                    <div className="registration-error">{errors.phone || errors.countryCode}</div>
+                  )}
+                </label>
+
+                <label className="registration-label registration-cio-label">
+                  <span>Your Landline Number</span>
+                  <input
+                    type="tel"
+                    placeholder="Enter landline number"
+                    value={landlineNumber}
+                    disabled={loading}
+                    onChange={(e) => setLandlineNumber(e.target.value)}
+                  />
+                </label>
+
+                <label className="registration-label registration-cio-label registration-cio-full-width">
+                  <span>Your Message / Suggestion *</span>
+                  <textarea
+                    placeholder="Enter your message or suggestion"
+                    value={message}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      clearRegistrationError('message');
+                    }}
+                  />
+                  {errors.message && <div className="registration-error">{errors.message}</div>}
+                </label>
+
+                <label className="registration-cio-consent registration-cio-full-width">
+                  <input
+                    type="checkbox"
+                    checked={sponsorFollowUpConsent}
+                    required
+                    disabled={loading}
+                    onChange={(e) => {
+                      setSponsorFollowUpConsent(e.target.checked);
+                      clearRegistrationError('sponsorFollowUpConsent');
+                    }}
+                  />
+                  <span>
+                    I agree to my contact data being passed to sponsors to contact me as follow-up
+                    from my attendance of {selectedEventTitle} *
+                  </span>
+                  {errors.sponsorFollowUpConsent && (
+                    <div className="registration-error">{errors.sponsorFollowUpConsent}</div>
+                  )}
+                </label>
+              </>
+            ) : (
+              <>
+                <label className="registration-label">
+                  Name*
+                  <input
+                    type="text"
+                    placeholder="Full name"
+                    value={name}
+                    pattern="^[A-Za-z\s]+$"
+                    title="Only alphabets are allowed"
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z\s]/g, '');
+                    }}
+                    onChange={(e) => {
+                      setName(e.target.value);
+
+                      if (errors.name) {
+                        setErrors({
+                          ...errors,
+                          name: undefined,
+                        });
+                      }
+                    }}
+                  />
+                  {errors.name && <div className="registration-error">{errors.name}</div>}
+                </label>
+
+                <label className="registration-label">
+                  Email*
+                  <input
+                    type="email"
+                    placeholder="your@company.com"
+                    value={email}
+                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                    title="Enter a valid email address"
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+
+                      if (errors.email) {
+                        setErrors({
+                          ...errors,
+                          email: undefined,
+                        });
+                      }
+                    }}
+                  />
+                  {errors.email && <div className="registration-error">{errors.email}</div>}
+                </label>
+
+                <label className="registration-label" htmlFor="registration-country-code">
+                  Country Code*
+                  <CountryCodeSelect
+                    id="registration-country-code"
+                    value={country}
+                    disabled={loading}
+                    onChange={(nextCountry) => {
+                      setCountry(nextCountry ?? 'IN');
+
+                      if (errors.countryCode) {
+                        setErrors({
+                          ...errors,
+                          countryCode: undefined,
+                        });
+                      }
+                    }}
+                  />
+                  {errors.countryCode && (
+                    <div className="registration-error">{errors.countryCode}</div>
+                  )}
+                </label>
+
+                <label className="registration-label">
+                  Phone Number*
+                  <input
+                    type="tel"
+                    name="phoneNumber"
+                    placeholder="9XXXXXXXXX"
+                    value={phone}
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    title="Enter exactly 10 digit phone number"
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value
+                        .replace(/[^0-9]/g, '')
+                        .slice(0, 10);
+                    }}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+
+                      if (errors.phone) {
+                        setErrors({
+                          ...errors,
+                          phone: undefined,
+                        });
+                      }
+                    }}
+                  />
+                  {errors.phone && <div className="registration-error">{errors.phone}</div>}
+                </label>
+
+                <label className="registration-label">
+                  Organization*
+                  <input
+                    type="text"
+                    placeholder="Company name"
+                    value={organization}
+                    required
+                    onChange={(e) => {
+                      setOrganization(e.target.value);
+
+                      if (errors.organization) {
+                        setErrors({
+                          ...errors,
+                          organization: undefined,
+                        });
+                      }
+                    }}
+                  />
+                  {errors.organization && (
+                    <div className="registration-error">{errors.organization}</div>
+                  )}
+                </label>
+              </>
+            )}
 
             <div className="registration-button-wrap">
               <button
@@ -743,19 +1166,25 @@ export default function RegisterPage() {
                 className="registration-btn"
                 disabled={
                   loading ||
-                  !!errors.name ||
-                  !!errors.email ||
-                  !!errors.countryCode ||
-                  !!errors.phone ||
-                  !!errors.organization ||
-                  !!errors.selectedEvent ||
-                  !name ||
-                  !email ||
+                  Object.values(errors).some(Boolean) ||
                   !country ||
                   !getDialCodeFromCountry(country) ||
                   phone.length !== 10 ||
-                  !organization.trim() ||
-                  !selectedEvent
+                  !selectedEvent ||
+                  (isCioCrownRegistration
+                    ? !name.trim() ||
+                      !needMoreInformation ||
+                      !organization.trim() ||
+                      !industryVertical ||
+                      !jobTitle.trim() ||
+                      !personalEmail.trim() ||
+                      !officialEmail.trim() ||
+                      !registrationCountry ||
+                      !state.trim() ||
+                      !city.trim() ||
+                      !message.trim() ||
+                      !sponsorFollowUpConsent
+                    : !name || !email || !organization.trim())
                 }
               >
                 {loading ? 'Submitting...' : 'Submit'}

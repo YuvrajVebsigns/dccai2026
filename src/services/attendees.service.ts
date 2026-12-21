@@ -7,7 +7,7 @@ import {
 } from '@/lib/website-auth';
 import { apiFetch } from '@/services/apiFetch';
 
-/** Matches backend RegisterAttendeeDto — all 6 fields sent on every request. */
+/** Standard registration fields plus optional CIO Crown registration details. */
 export type RegisterAttendeeApiBody = {
   eventId: string;
   name: string;
@@ -15,6 +15,17 @@ export type RegisterAttendeeApiBody = {
   countryCode: string;
   phoneNumber: string;
   organization: string;
+  needMoreInformation?: string;
+  industryVertical?: string;
+  jobTitle?: string;
+  personalEmail?: string;
+  officialEmail?: string;
+  registrationCountry?: string;
+  state?: string;
+  city?: string;
+  landlineNumber?: string;
+  message?: string;
+  sponsorFollowUpConsent?: boolean;
 };
 
 export type AttendeeRegistrationInput = {
@@ -24,6 +35,17 @@ export type AttendeeRegistrationInput = {
   phoneNumber: string;
   countryCode?: string;
   organization: string;
+  needMoreInformation?: string;
+  industryVertical?: string;
+  jobTitle?: string;
+  personalEmail?: string;
+  officialEmail?: string;
+  registrationCountry?: string;
+  state?: string;
+  city?: string;
+  landlineNumber?: string;
+  message?: string;
+  sponsorFollowUpConsent?: boolean;
 };
 
 type RegistrationResponse = {
@@ -40,6 +62,23 @@ function buildRegisterAttendeeBody(input: AttendeeRegistrationInput): RegisterAt
     countryCode: input.countryCode ?? '+91',
     phoneNumber: input.phoneNumber,
     organization: input.organization,
+    ...(input.needMoreInformation !== undefined
+      ? { needMoreInformation: input.needMoreInformation }
+      : {}),
+    ...(input.industryVertical !== undefined ? { industryVertical: input.industryVertical } : {}),
+    ...(input.jobTitle !== undefined ? { jobTitle: input.jobTitle } : {}),
+    ...(input.personalEmail !== undefined ? { personalEmail: input.personalEmail } : {}),
+    ...(input.officialEmail !== undefined ? { officialEmail: input.officialEmail } : {}),
+    ...(input.registrationCountry !== undefined
+      ? { registrationCountry: input.registrationCountry }
+      : {}),
+    ...(input.state !== undefined ? { state: input.state } : {}),
+    ...(input.city !== undefined ? { city: input.city } : {}),
+    ...(input.landlineNumber !== undefined ? { landlineNumber: input.landlineNumber } : {}),
+    ...(input.message !== undefined ? { message: input.message } : {}),
+    ...(input.sponsorFollowUpConsent !== undefined
+      ? { sponsorFollowUpConsent: input.sponsorFollowUpConsent }
+      : {}),
   };
 }
 

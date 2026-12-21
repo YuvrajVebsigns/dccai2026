@@ -1820,6 +1820,22 @@ export default function EventAgendaPage() {
           category: activeHighlight,
         }));
 
+  if (loading) {
+    return (
+      <main
+        className="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center bg-white"
+        role="status"
+        aria-live="polite"
+      >
+        <div
+          className="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-[#8e0101]"
+          aria-hidden="true"
+        />
+        <span className="sr-only">Loading agenda</span>
+      </main>
+    );
+  }
+
   return (
     <main className="agenda-page">
       <section className="agenda-section">
@@ -1917,14 +1933,7 @@ export default function EventAgendaPage() {
                   </div>
 
                   <div className="agenda-table-body">
-                    {loading ? (
-                      <article className="agenda-table-row">
-                        <div className="agenda-details">
-                          <h2>Loading Agenda...</h2>
-                          {/* <p>Extracting agenda details from PDF.</p> */}
-                        </div>
-                      </article>
-                    ) : activeAgendaItems.length > 0 ? (
+                    {activeAgendaItems.length > 0 ? (
                       activeAgendaItems.map((item, index) => (
                         <article
                           key={`${item.category}-${item.time}-${index}`}
@@ -1965,13 +1974,7 @@ export default function EventAgendaPage() {
 
               {/* Mobile Agenda */}
               <div className="agenda-mobile-list">
-                {loading ? (
-                  <article className="agenda-mobile-card">
-                    <div className="agenda-mobile-content">
-                      <h2>Loading Agenda...</h2>
-                    </div>
-                  </article>
-                ) : activeAgendaItems.length > 0 ? (
+                {activeAgendaItems.length > 0 ? (
                   activeAgendaItems.map((item, index) => (
                     <article
                       key={`mobile-${item.category}-${item.time}-${index}`}

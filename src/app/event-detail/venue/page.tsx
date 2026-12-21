@@ -8,7 +8,7 @@ const venueDetails = {
 
 export default function VenuePage() {
   const mapLocation = encodeURIComponent(`${venueDetails.name}, ${venueDetails.address}`);
-  const googleMapUrl = 'https://maps.google.com/maps?ll=19.1031,72.8697&z=16&output=embed';
+  // const googleMapUrl = 'https://maps.google.com/maps?ll=19.1031,72.8697&z=16&output=embed';
 
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapLocation}`;
 
@@ -24,7 +24,7 @@ export default function VenuePage() {
         </div>
 
         <div className="venue-container">
-          <div className="venue-map-column">
+          {/* <div className="venue-map-column">
             <div className="venue-map-wrapper">
               <iframe
                 src={googleMapUrl}
@@ -33,6 +33,17 @@ export default function VenuePage() {
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div> */}
+
+          <div className="venue-map-column">
+            <div className="venue-map-wrapper">
+              <img
+                src="/assets/exteior.png"
+                alt="ITC Maratha Hotel venue"
+                className="venue-map"
+                loading="lazy"
               />
             </div>
           </div>
