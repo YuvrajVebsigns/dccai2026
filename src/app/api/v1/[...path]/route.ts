@@ -15,6 +15,7 @@ async function proxyRequest(request: NextRequest) {
   headers.delete('host');
   headers.delete('connection');
   headers.delete('content-length');
+  headers.delete('accept-encoding');
 
   const init: RequestInit = {
     method: request.method,
@@ -27,10 +28,14 @@ async function proxyRequest(request: NextRequest) {
   }
 
   const response = await fetch(upstreamUrl, init);
+  const responseHeaders = new Headers(response.headers);
+  responseHeaders.delete('content-encoding');
+  responseHeaders.delete('content-length');
+  responseHeaders.delete('transfer-encoding');
 
   return new NextResponse(response.body, {
     status: response.status,
-    headers: response.headers,
+    headers: responseHeaders,
   });
 }
 
