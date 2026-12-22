@@ -1,14 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
-  const progressRef = useScrollAnimation({
-    animationClass: 'animate-fade-in-right',
-    initialTransform: 'translateX(50px)',
-  });
 
   useEffect(() => {
     const updateProgress = () => {
@@ -34,7 +29,7 @@ export default function ScrollProgress() {
   };
 
   return (
-    <div ref={progressRef} className="scroll-progress-indicator" aria-hidden="true">
+    <div className="scroll-progress-indicator" aria-hidden="true">
       <div className="scroll-progress-indicator__ring" style={ringStyle}>
         <div className="scroll-progress-indicator__inner">
           <span>{Math.round(progress)}%</span>

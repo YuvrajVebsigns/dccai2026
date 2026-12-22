@@ -160,7 +160,6 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowDown } from 'lucide-react';
 import { fetchWebsitePageBySlug, type WebsitePage } from '@/services/pages.service';
 
 const FALLBACK_HERO_IMAGE = '/assets/hero/banner1.png';
@@ -255,13 +254,6 @@ export default function HeroSection() {
     };
   }, []);
 
-  const handleScroll = () => {
-    window.scrollBy({
-      top: window.innerHeight,
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <section className="hero-section">
       <div className={`hero-container ${isLoading ? 'hero-container-loading' : ''}`}>
@@ -295,9 +287,9 @@ export default function HeroSection() {
         )}
       </div>
 
-      <button onClick={handleScroll} className="scroll-btn" aria-label="Scroll Down">
+      {/* <button onClick={handleScroll} className="scroll-btn" aria-label="Scroll Down">
         <ArrowDown size={18} />
-      </button>
+      </button> */}
 
       <div className="hero-overlay" />
     </section>

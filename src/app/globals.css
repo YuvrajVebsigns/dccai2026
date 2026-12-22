@@ -106,8 +106,8 @@ body {
 
 .scroll-progress-indicator {
   position: fixed;
-  right: 28px;
-  top: 70%;
+  right: 9px;
+  top: calc(70% - 3cm);
   transform: translateY(-50%);
   z-index: 9999;
   pointer-events: none;
@@ -149,7 +149,7 @@ body {
 
 @media (max-width: 1024px) {
   .scroll-progress-indicator {
-    right: 28px;
+    right: 9px;
     width: 82px;
     height: 70px;
   }
@@ -162,9 +162,9 @@ body {
 
 @media (max-width: 640px) {
   .scroll-progress-indicator {
-    right: 35px;
+    right: 16px;
     top: auto;
-    bottom: 68px;
+    bottom: calc(181px + 3cm);
     transform: none;
 
     /* Nominate page - center red theme */
@@ -20314,7 +20314,7 @@ s .dialogues-badge-mark {
 
 .chatbot-floating-btn {
   position: fixed;
-  right: 35px;
+  right: calc(35px - 0.5cm);
   bottom: 10px;
   z-index: 10001;
   display: flex;
@@ -20388,7 +20388,7 @@ s .dialogues-badge-mark {
   }
 
   .chatbot-floating-btn {
-    right: 10px;
+    right: calc(10px - 0.5cm);
     bottom: 15px;
   }
 }
