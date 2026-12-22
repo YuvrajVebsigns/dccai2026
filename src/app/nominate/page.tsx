@@ -5,14 +5,11 @@ import Link from 'next/link';
 import { getCountryCallingCode } from 'libphonenumber-js';
 import { isValidPhoneNumber, type Country } from 'react-phone-number-input';
 import CountryCodeSelect from '@/components/CountryCodeSelect';
-import NominationSelect from '@/components/NominationSelect';
 import {
   getNominationCategories,
   getNominationStatus,
   getNominationSubcategories,
   submitNomination,
-  type NominationCategory,
-  type NominationSubcategory,
 } from '@/services/nominations.service';
 
 type CIOEntry = {
@@ -70,17 +67,10 @@ export default function NominatePage() {
   const [isNominationOpen, setIsNominationOpen] = useState<boolean | null>(null);
   const [nominationStatusError, setNominationStatusError] = useState<string | null>(null);
   const [statusRetryCount, setStatusRetryCount] = useState(0);
-  const [categories, setCategories] = useState<NominationCategory[]>([]);
-  const [subcategories, setSubcategories] = useState<NominationSubcategory[]>([]);
-  const [areNominationOptionsLoading, setAreNominationOptionsLoading] = useState(false);
-  const [nominationOptionsError, setNominationOptionsError] = useState<string | null>(null);
-  const [nominationOptionsRetryCount, setNominationOptionsRetryCount] = useState(0);
+  const [defaultCategoryId, setDefaultCategoryId] = useState('');
+  const [defaultSubcategoryId, setDefaultSubcategoryId] = useState('');
 
   const maxCios = 10;
-  const categoryOptions = categories.map((category) => ({
-    value: category.id,
-    label: category.name,
-  }));
 
   useEffect(() => {
     let isCurrent = true;
@@ -112,33 +102,27 @@ export default function NominatePage() {
 
     let isCurrent = true;
 
-    setAreNominationOptionsLoading(true);
-    setNominationOptionsError(null);
-
     Promise.all([getNominationCategories(), getNominationSubcategories()])
-      .then(([nextCategories, nextSubcategories]) => {
-        if (isCurrent) {
-          setCategories(nextCategories);
-          setSubcategories(nextSubcategories);
-        }
+      .then(([categories, subcategories]) => {
+        if (!isCurrent) return;
+
+        const category = categories[0];
+        const subcategory =
+          subcategories.find((item) => item.categoryId === category?.id) ?? subcategories[0];
+
+        setDefaultCategoryId(category?.id ?? '');
+        setDefaultSubcategoryId(subcategory?.id ?? '');
       })
       .catch((error: unknown) => {
         if (isCurrent) {
-          setNominationOptionsError(
-            error instanceof Error ? error.message : 'Unable to load nomination categories.',
-          );
-        }
-      })
-      .finally(() => {
-        if (isCurrent) {
-          setAreNominationOptionsLoading(false);
+          setStatus(error instanceof Error ? error.message : 'Unable to load nomination defaults.');
         }
       });
 
     return () => {
       isCurrent = false;
     };
-  }, [isNominationOpen, nominationOptionsRetryCount]);
+  }, [isNominationOpen]);
 
   const addCio = () => {
     if (cios.length >= maxCios) return;
@@ -189,28 +173,6 @@ export default function NominatePage() {
     }
   };
 
-  const updateCioCategory = (idx: number, category: string) => {
-    setCios((entries) =>
-      entries.map((entry, index) =>
-        index === idx ? { ...entry, category, subcategory: '' } : entry,
-      ),
-    );
-
-    if (errors.cios?.[idx]?.category || errors.cios?.[idx]?.subcategory) {
-      setErrors({
-        ...errors,
-        cios: {
-          ...errors.cios,
-          [idx]: {
-            ...errors.cios[idx],
-            category: undefined,
-            subcategory: undefined,
-          },
-        },
-      });
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -222,7 +184,7 @@ export default function NominatePage() {
 
     /* NOMINATOR VALIDATIONS */
     if (!nominatorName.trim()) {
-      nextErrors.nominatorName = 'CIO name is required.';
+      nextErrors.nominatorName = 'Nominator name is required.';
       hasErrors = true;
     } else if (!nameRegex.test(nominatorName)) {
       nextErrors.nominatorName = 'Only alphabets are allowed.';
@@ -230,17 +192,17 @@ export default function NominatePage() {
     }
 
     if (!nominatorCompany.trim()) {
-      nextErrors.nominatorCompany = 'CIO Company name is required.';
+      nextErrors.nominatorCompany = 'Nominator Company name is required.';
       hasErrors = true;
     }
 
     if (!nominatorCity.trim()) {
-      nextErrors.nominatorCity = 'CIO City is required.';
+      nextErrors.nominatorCity = 'Nominator City is required.';
       hasErrors = true;
     }
 
     if (!nominatorEmail.trim()) {
-      nextErrors.nominatorEmail = 'CIO Email is required.';
+      nextErrors.nominatorEmail = 'Nominator Email is required.';
       hasErrors = true;
     } else if (!emailRegex.test(nominatorEmail)) {
       nextErrors.nominatorEmail = 'Enter a valid email.';
@@ -265,18 +227,8 @@ export default function NominatePage() {
         mobile?: string;
       } = {};
 
-      if (!c.category) {
-        currentCioErrors.category = 'Please select a category.';
-        hasErrors = true;
-      }
-
-      if (!c.subcategory) {
-        currentCioErrors.subcategory = 'Please select a subcategory.';
-        hasErrors = true;
-      }
-
       if (!c.name.trim()) {
-        currentCioErrors.name = 'ICT Vendor name is required.';
+        currentCioErrors.name = 'Team Member Name is required.';
         hasErrors = true;
       } else if (!nameRegex.test(c.name)) {
         currentCioErrors.name = 'Only alphabets are allowed.';
@@ -284,12 +236,12 @@ export default function NominatePage() {
       }
 
       if (!c.company.trim()) {
-        currentCioErrors.company = 'ICT company is required.';
+        currentCioErrors.company = 'Team Member Company Name is required.';
         hasErrors = true;
       }
 
       if (!c.email.trim()) {
-        currentCioErrors.email = 'Email is required.';
+        currentCioErrors.email = 'Team Member Email is required.';
         hasErrors = true;
       } else if (!emailRegex.test(c.email)) {
         currentCioErrors.email = 'Enter a valid email address.';
@@ -321,6 +273,26 @@ export default function NominatePage() {
     setIsSubmitting(true);
 
     try {
+      let categoryId = defaultCategoryId;
+      let subCategoryId = defaultSubcategoryId;
+
+      if (!categoryId || !subCategoryId) {
+        const [categories, subcategories] = await Promise.all([
+          getNominationCategories(),
+          getNominationSubcategories(),
+        ]);
+        const category = categories[0];
+        const subcategory =
+          subcategories.find((item) => item.categoryId === category?.id) ?? subcategories[0];
+
+        categoryId = category?.id ?? '';
+        subCategoryId = subcategory?.id ?? '';
+      }
+
+      if (!categoryId || !subCategoryId) {
+        throw new Error('No active nomination category or subcategory is available.');
+      }
+
       await submitNomination({
         nominatorName: nominatorName.trim(),
         nominatorCompany: nominatorCompany.trim(),
@@ -329,8 +301,8 @@ export default function NominatePage() {
         nominatorEmail: nominatorEmail.trim(),
         nominatorPhone: nominatorContact,
         nominees: cios.map((cio) => ({
-          categoryId: cio.category,
-          subCategoryId: cio.subcategory,
+          categoryId,
+          subCategoryId,
           contactName: cio.name.trim(),
           companyName: cio.company.trim(),
           contactEmail: cio.email.trim(),
@@ -372,9 +344,14 @@ export default function NominatePage() {
         <section className="nomination-status-card" role="alert">
           <h1>Unable to check nomination status</h1>
           <p>{nominationStatusError}</p>
-          <button type="button" onClick={() => setStatusRetryCount((count) => count + 1)}>
-            Try again
-          </button>
+          <div className="nomination-status-actions">
+            <button type="button" onClick={() => setStatusRetryCount((count) => count + 1)}>
+              Try again
+            </button>
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload
+            </button>
+          </div>
         </section>
       </main>
     );
@@ -382,17 +359,12 @@ export default function NominatePage() {
 
   if (isNominationOpen === null) {
     return (
-      <main className="nominate-page-container">
-        <section
-          className="nomination-status-card nomination-status-card--loading"
-          aria-live="polite"
-        >
-          <div
-            className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
-            role="status"
-            aria-label="Checking nomination availability"
-          />
-        </section>
+      <main className="nominate-page-container nominate-page-loader" aria-live="polite">
+        <div
+          className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+          role="status"
+          aria-label="Loading nomination page"
+        />
       </main>
     );
   }
@@ -412,46 +384,53 @@ export default function NominatePage() {
   return (
     <main className="nominate-page-container">
       <section className="nominate-page-content">
-        {/* <h1>CIO Power List 2026: Nominate the Nation’s Most Influential Technology Leaders</h1>
-
-        <p>
-          Your nomination plays a vital role in recognizing CIOs for the exemplary impact they have
-          created and in helping them qualify for the CIO Power List 2026, placing their work firmly
-          in the spotlight.
-        </p>
-
-        <h3>Categories</h3>
-        <p>
-          CIOs may be nominated under either of the following categories:{' '}
-          <strong>Business Icon</strong> or <strong>Technology Icon</strong>.
-        </p>
-
-        <h3>Nomination Process &amp; Confirmation</h3>
-        <p>
-          Once you submit your nomination, an automated process will trigger three confirmation
-          emails:
-        </p>
-        <ol>
-          <li>To the CIO Power List (CORE Media) team, sharing the nomination details.</li>
-          <li>To you, acknowledging and summarizing all your nominations.</li>
-          <li>
-            To each nominated CIO, informing them that they have been nominated by you for CIO Power
-            List 2026.
-          </li>
-        </ol>
-
-        <h3>Note</h3>
-        <ol>
-          <li>
-            All nominations are treated with strict confidentiality and will not be shared or
-            displayed on forums.
-          </li>
-          <li>CIOs are welcome to nominate themselves.</li>
-          <li>
-            For ICT vendors, there is no commercial or sponsorship obligation associated with
-            nominating.
-          </li>
-        </ol> */}
+        <div className="nominate-introduction">
+          <h1>LeaderNext 2026</h1>
+          <section className="nominate-introduction-panel">
+            <h2>
+              Nominations are &quot;NOW OPEN&quot; for the Most Preferred and Promising Senior IT
+              Executives of YOUR Team.
+            </h2>
+            <div className="nominate-introduction-content">
+              <p>
+                Your nomination can play a pivotal role in recognizing and empowering the future IT
+                leaders within your team, giving them the opportunity to qualify for the prestigious
+                LeaderNext Awards and gain well-deserved visibility for their outstanding
+                contributions.
+              </p>
+              <p>Nominators may recommend multiple team members for LeaderNext.</p>
+              <p>
+                As part of our process and governance framework, once you submit the nomination
+                details, three automated email notifications will be triggered:
+              </p>
+              <ol>
+                <li>
+                  To the LeaderNext (CORE Media) team, informing them of your nominations along with
+                  complete details.
+                </li>
+                <li>To you, summarizing all the nominations submitted.</li>
+                <li>
+                  To each nominated team member individually, informing them of their nomination for
+                  LeaderNext.
+                </li>
+              </ol>
+            </div>
+          </section>
+          <section className="nominate-introduction-panel nominate-notes-panel">
+            <h2>Please note</h2>
+            <ol>
+              <li>
+                All nominations are treated as strictly confidential and will not be shared or
+                displayed in any private or public forum.
+              </li>
+              <li>Senior IT and Digital Executives are welcome to self-nominate.</li>
+              <li>
+                For ICT vendors, there is no commercial commitment, sponsorship requirement, or
+                obligation associated with submitting nominations.
+              </li>
+            </ol>
+          </section>
+        </div>
 
         <div className="nominate-wrapper">
           <div className="nominate-card">
@@ -459,8 +438,8 @@ export default function NominatePage() {
 
             <div className="nominate-card-body">
               <p className="nominate-sub">
-                You can nominate up to 10 ICT vendors by clicking on the &quot;Add ICT Vendor&quot;
-                button.
+                You can nominate up to 10 <strong>&quot;INFLUENTIAL&quot; </strong> ICT Leaders by
+                clicking on the &quot;Add Team Member&quot; button.
               </p>
 
               <form id="nominate-form" onSubmit={handleSubmit} className="nominate-form" noValidate>
@@ -469,7 +448,7 @@ export default function NominatePage() {
 
                   {/* NOMINATOR NAME */}
                   <label className="nominate-label">
-                    CIO&apos;s Name *
+                    Name of the Nominator *
                     <input
                       value={nominatorName}
                       onChange={(e) => {
@@ -487,7 +466,7 @@ export default function NominatePage() {
 
                   {/* COMPANY */}
                   <label className="nominate-label">
-                    CIO&apos;s Company Name *
+                    Name of the Nominator&apos;s Company *
                     <input
                       value={nominatorCompany}
                       onChange={(e) => {
@@ -504,7 +483,7 @@ export default function NominatePage() {
 
                   {/* CITY */}
                   <label className="nominate-label">
-                    CIO&apos;s City *
+                    Nominator City *
                     <input
                       value={nominatorCity}
                       onChange={(e) => {
@@ -522,7 +501,7 @@ export default function NominatePage() {
 
                   {/* EMAIL */}
                   <label className="nominate-label">
-                    CIO&apos;s Email ID *
+                    Nominator Email ID *
                     <input
                       type="email"
                       value={nominatorEmail}
@@ -552,7 +531,7 @@ export default function NominatePage() {
 
                   {/* CONTACT */}
                   <label className="nominate-label">
-                    CIO&apos;s Contact Number
+                    Nominator Contact Number
                     <input
                       type="tel"
                       inputMode="numeric"
@@ -573,38 +552,15 @@ export default function NominatePage() {
                 </fieldset>
                 <br />
                 <fieldset className="nominate-fieldset" disabled={isSubmitting}>
-                  <legend className="nominate-legend">You can recommend (up to {maxCios})</legend>
-
-                  {nominationOptionsError ? (
-                    <div className="nomination-options-error" role="alert">
-                      <span>{nominationOptionsError}</span>
-                      <button
-                        type="button"
-                        onClick={() => setNominationOptionsRetryCount((count) => count + 1)}
-                      >
-                        Retry
-                      </button>
-                    </div>
-                  ) : null}
+                  <legend className="nominate-legend">
+                    You can nominate up to {maxCios} &quot;INFLUENTIAL&quot; ICT Leaders
+                  </legend>
 
                   {cios.map((c, idx) => {
-                    const availableSubcategories = subcategories.filter(
-                      (subcategory) => subcategory.categoryId === c.category,
-                    );
-                    const subcategoryOptions = availableSubcategories.map((subcategory) => ({
-                      value: subcategory.id,
-                      label: subcategory.name,
-                    }));
-                    const isSubcategoryDisabled =
-                      !c.category ||
-                      areNominationOptionsLoading ||
-                      Boolean(nominationOptionsError) ||
-                      availableSubcategories.length === 0;
-
                     return (
                       <div key={idx} className="nominate-cio-block">
                         <div className="nominate-cio-top">
-                          <strong className="nominate-cio-title">ICT Vendor {idx + 1}</strong>
+                          <strong className="nominate-cio-title">ICT Leader {idx + 1}</strong>
                           {cios.length > 1 && (
                             <button
                               type="button"
@@ -616,8 +572,8 @@ export default function NominatePage() {
                           )}
                         </div>
                         <div className="nominate-cio-grid">
-                          <div className="nominate-label">
-                            <span>Recommended ICT Vendor by Category *</span>
+                          {/* <div className="nominate-label">
+                            <span>Team Member Contact Name *</span>
                             <NominationSelect
                               id={`nomination-category-${idx}`}
                               ariaLabel="Recommended ICT Vendor by Category"
@@ -640,9 +596,9 @@ export default function NominatePage() {
                             {errors.cios?.[idx]?.category && (
                               <div className="registration-error">{errors.cios[idx].category}</div>
                             )}
-                          </div>
+                          </div> */}
 
-                          <div className="nominate-label">
+                          {/* <div className="nominate-label">
                             <span>Subcategory *</span>
                             <NominationSelect
                               id={`nomination-subcategory-${idx}`}
@@ -667,10 +623,10 @@ export default function NominatePage() {
                                 {errors.cios[idx].subcategory}
                               </div>
                             )}
-                          </div>
+                          </div> */}
 
                           <label className="nominate-label">
-                            ICT Vendor Contact Name *
+                            Team Member Contact Name *
                             <input
                               value={c.name}
                               onChange={(e) =>
@@ -684,7 +640,7 @@ export default function NominatePage() {
                           </label>
 
                           <label className="nominate-label">
-                            ICT Company Name *
+                            Team Member Company Name *
                             <input
                               value={c.company}
                               onChange={(e) => updateCio(idx, 'company', e.target.value)}
@@ -716,7 +672,7 @@ export default function NominatePage() {
                           </label>
 
                           <label className="nominate-label">
-                            Contact Number
+                            Mobile Number
                             <input
                               type="tel"
                               inputMode="numeric"
@@ -738,7 +694,7 @@ export default function NominatePage() {
                           </label>
 
                           <label className="nominate-label">
-                            Contact Email *
+                            Team Member Email *
                             <input
                               type="email"
                               value={c.email}
@@ -778,7 +734,6 @@ export default function NominatePage() {
               marginTop: '15px',
               marginBottom: '15px',
               color: 'red',
-              textAlign: 'center',
             }}
             role="alert"
           >

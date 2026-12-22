@@ -893,6 +893,8 @@ export default function RegisterPage() {
   const [sponsorFollowUpConsent, setSponsorFollowUpConsent] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<string | ''>('');
   const [isEventsLoading, setIsEventsLoading] = useState(true);
+  const [eventsLoadError, setEventsLoadError] = useState<string | null>(null);
+  const [eventsRetryCount, setEventsRetryCount] = useState(0);
   const [popupMessage, setPopupMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -948,6 +950,8 @@ export default function RegisterPage() {
 
   useEffect(() => {
     let isMounted = true;
+    setIsEventsLoading(true);
+    setEventsLoadError(null);
 
     fetchWebsiteEvents()
       .then((data: WebsiteEvent[]) => {
@@ -976,8 +980,13 @@ export default function RegisterPage() {
 
         setSelectedEvent(eventToSelect ? getEventId(eventToSelect) : '');
       })
-      .catch(() => {
-        if (isMounted) setEvents([]);
+      .catch((error: unknown) => {
+        if (isMounted) {
+          setEvents([]);
+          setEventsLoadError(
+            error instanceof Error ? error.message : 'Unable to load registration events.',
+          );
+        }
       })
       .finally(() => {
         if (isMounted) setIsEventsLoading(false);
@@ -986,7 +995,7 @@ export default function RegisterPage() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [eventsRetryCount]);
 
   useEffect(() => {
     if (!popupMessage) return;
@@ -1173,6 +1182,27 @@ export default function RegisterPage() {
           role="status"
           aria-label="Loading events"
         />
+      </section>
+    );
+  }
+
+  if (eventsLoadError) {
+    return (
+      <section className="registration-section" role="alert">
+        <div className="registration-container">
+          <div className="registration-load-error">
+            <h1>Unable to load registration</h1>
+            <p>{eventsLoadError}</p>
+            <div className="registration-load-error-actions">
+              <button type="button" onClick={() => setEventsRetryCount((count) => count + 1)}>
+                Retry
+              </button>
+              <button type="button" onClick={() => window.location.reload()}>
+                Reload
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
     );
   }

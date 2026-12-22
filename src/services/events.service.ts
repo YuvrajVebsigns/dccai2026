@@ -142,19 +142,18 @@ export async function fetchWebsiteEvents(): Promise<WebsiteEvent[]> {
   let auth = readStoredWebsiteAuth();
 
   if (!auth?.token || !auth.websiteId) {
-    try {
-      auth = await ensureWebsiteAuth(domain);
-    } catch {
-      return [];
-    }
+    auth = await ensureWebsiteAuth(domain);
   }
 
-  if (!auth?.token || !auth.websiteId) return [];
+  if (!auth?.token || !auth.websiteId) {
+    throw new Error('Could not authenticate website events request.');
+  }
 
   try {
     const res = await apiFetch<unknown>(`${API_ENDPOINTS.WEBSITE.EVENTS.BASE}?page=1&limit=100`, {
       method: 'GET',
       requireAuth: false,
+      useProxy: true,
       headers: buildWebsiteAuthHeaders(auth),
     });
 
@@ -164,26 +163,19 @@ export async function fetchWebsiteEvents(): Promise<WebsiteEvent[]> {
 
     if (statusCode === 401) {
       clearWebsiteAuth();
+      const freshAuth = await ensureWebsiteAuth(domain);
 
-      try {
-        const freshAuth = await ensureWebsiteAuth(domain);
+      const res = await apiFetch<unknown>(`${API_ENDPOINTS.WEBSITE.EVENTS.BASE}?page=1&limit=100`, {
+        method: 'GET',
+        requireAuth: false,
+        useProxy: true,
+        headers: buildWebsiteAuthHeaders(freshAuth),
+      });
 
-        const res = await apiFetch<unknown>(
-          `${API_ENDPOINTS.WEBSITE.EVENTS.BASE}?page=1&limit=100`,
-          {
-            method: 'GET',
-            requireAuth: false,
-            headers: buildWebsiteAuthHeaders(freshAuth),
-          },
-        );
-
-        return normalizeEventsResponse(res);
-      } catch {
-        return [];
-      }
+      return normalizeEventsResponse(res);
     }
 
-    return [];
+    throw error;
   }
 }
 
@@ -194,19 +186,18 @@ export async function fetchWebsiteEventByIdOrSlug(idOrSlug: string): Promise<Web
   let auth = readStoredWebsiteAuth();
 
   if (!auth?.token || !auth.websiteId) {
-    try {
-      auth = await ensureWebsiteAuth(domain);
-    } catch {
-      return null;
-    }
+    auth = await ensureWebsiteAuth(domain);
   }
 
-  if (!auth?.token || !auth.websiteId) return null;
+  if (!auth?.token || !auth.websiteId) {
+    throw new Error('Could not authenticate website event request.');
+  }
 
   try {
     const res = await apiFetch<unknown>(API_ENDPOINTS.WEBSITE.EVENTS.BY_ID(idOrSlug), {
       method: 'GET',
       requireAuth: false,
+      useProxy: true,
       headers: buildWebsiteAuthHeaders(auth),
     });
 
@@ -220,26 +211,22 @@ export async function fetchWebsiteEventByIdOrSlug(idOrSlug: string): Promise<Web
 
     if (statusCode === 401) {
       clearWebsiteAuth();
+      const freshAuth = await ensureWebsiteAuth(domain);
 
-      try {
-        const freshAuth = await ensureWebsiteAuth(domain);
+      const res = await apiFetch<unknown>(API_ENDPOINTS.WEBSITE.EVENTS.BY_ID(idOrSlug), {
+        method: 'GET',
+        requireAuth: false,
+        useProxy: true,
+        headers: buildWebsiteAuthHeaders(freshAuth),
+      });
 
-        const res = await apiFetch<unknown>(API_ENDPOINTS.WEBSITE.EVENTS.BY_ID(idOrSlug), {
-          method: 'GET',
-          requireAuth: false,
-          headers: buildWebsiteAuthHeaders(freshAuth),
-        });
+      if (!isRecord(res)) return null;
 
-        if (!isRecord(res)) return null;
+      const data = isRecord(res.data) ? res.data : res;
 
-        const data = isRecord(res.data) ? res.data : res;
-
-        return normalizeEvent(data as RawEvent, idOrSlug);
-      } catch {
-        return null;
-      }
+      return normalizeEvent(data as RawEvent, idOrSlug);
     }
 
-    return null;
+    throw error;
   }
 }

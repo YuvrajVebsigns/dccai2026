@@ -791,13 +791,13 @@ main {
 
 .navbar {
   width: calc(100% - 24px);
-  min-height: 76px;
+  min-height: 70px;
   position: fixed;
   top: 0;
   left: 12px;
   z-index: 9999;
 
-  padding: 12px 24px;
+  padding: 7px 24px;
   box-sizing: border-box;
 
   background: rgba(255, 255, 255, 0.98);
@@ -831,11 +831,11 @@ main {
 .navbar-container {
   width: 100%;
   max-width: 1420px;
-  min-height: 52px;
+  min-height: 45px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: minmax(115px, 160px) minmax(0, 1fr) auto;
+  grid-template-columns: 320px minmax(0, 1fr) auto;
   align-items: center;
   gap: 22px;
 }
@@ -845,7 +845,7 @@ main {
 ========================================================= */
 
 .navbar-logo {
-  width: 700px;
+  width: 320px;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -854,9 +854,9 @@ main {
 }
 
 .navbar-logo img {
-  width: clamp(110px, 9vw, 150px);
+  width: clamp(280px, 18vw, 320px);
   height: auto;
-  max-height: 52px;
+  max-height: 72px;
   display: block;
   object-fit: contain;
 }
@@ -1128,7 +1128,12 @@ main {
 }
 
 .navbar .talk-btn {
+  width: 150px;
+  min-width: 150px;
+  max-width: 150px;
   height: 48px;
+  box-sizing: border-box;
+  flex: 0 0 150px;
   padding: 0 9px 0 20px;
 
   display: inline-flex;
@@ -1173,6 +1178,39 @@ main {
 
 .navbar .talk-btn:hover .talk-btn-icon {
   transform: rotate(45deg);
+}
+
+@media (min-width: 993px) and (max-width: 1800px) {
+  .navbar .talk-btn {
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    flex-basis: 140px;
+    gap: 10px;
+    padding-left: 16px;
+  }
+
+  .navbar .talk-btn-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (min-width: 993px) and (max-width: 1600px) {
+  .navbar .talk-btn {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+    flex-basis: 130px;
+    gap: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+  }
+
+  .navbar .talk-btn-icon {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 /* =========================================================
@@ -1235,9 +1273,13 @@ main {
     gap: 12px;
   }
 
+  .navbar-logo {
+    width: auto;
+  }
+
   .navbar-logo img {
-    width: 105px;
-    max-height: 48px;
+    width: 240px;
+    max-height: 58px;
   }
 
   .navbar .talk-btn {
@@ -1499,8 +1541,8 @@ main {
   }
 
   .navbar-logo img {
-    width: 92px;
-    max-height: 44px;
+    width: 150px;
+    max-height: 54px;
   }
 
   .navbar .menu-btn {
@@ -1826,7 +1868,7 @@ main {
   }
 
   .navbar-logo img {
-    width: 130px;
+    width: 220px;
     height: auto;
   }
 }
@@ -1842,7 +1884,7 @@ main {
   }
 
   .navbar-logo img {
-    width: 120px;
+    width: 180px;
     height: auto;
   }
 
@@ -8628,6 +8670,33 @@ main.advisory-page .pagination-pages {
   z-index: 2;
 }
 
+.registration-load-error {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px;
+  border: 1px solid #9d1111;
+  border-radius: 24px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.registration-load-error h1 {
+  margin: 0 0 12px;
+  color: #363434;
+}
+
+.registration-load-error p {
+  margin: 0 0 20px;
+  color: #555555;
+}
+
+.registration-load-error-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
 .registration-wrapper {
   width: 100%;
   max-width: 800px;
@@ -9106,6 +9175,15 @@ main.advisory-page .pagination-pages {
   overflow: hidden;
 }
 
+.nominate-page-loader {
+  padding: 20px;
+}
+
+.nominate-page-loader [role='status'] {
+  position: relative;
+  z-index: 1;
+}
+
 /* Decorative blur circles */
 
 .nominate-page-container::before,
@@ -9158,6 +9236,80 @@ main.advisory-page .pagination-pages {
   margin-bottom: 24px;
 }
 
+.nominate-introduction {
+  width: 1050px;
+  max-width: 100%;
+  margin: 0 auto 32px;
+}
+
+.nominate-introduction h1 {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.nominate-introduction details {
+  border: 1px solid #dfd0d0;
+  border-radius: 12px;
+  background: #fffafa;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.nominate-introduction-panel {
+  border: 1px solid #dfd0d0;
+  border-radius: 12px;
+  background: #fffafa;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.nominate-introduction-panel h2 {
+  margin: 0;
+  padding: 14px 16px;
+  color: #8e0101;
+  background: #f8eeee;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.nominate-notes-panel > ol {
+  padding: 4px 16px 14px 34px;
+  margin: 0;
+}
+
+.nominate-introduction summary {
+  padding: 14px 16px;
+  color: #363434;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nominate-introduction summary::-webkit-details-marker {
+  display: none;
+}
+
+.nominate-introduction summary::marker {
+  display: none;
+  content: '';
+}
+
+.nominate-introduction summary:hover,
+.nominate-introduction details[open] summary {
+  color: #8e0101;
+  background: #f8eeee;
+}
+
+.nominate-introduction-content,
+.nominate-introduction details > ol {
+  padding: 4px 16px 14px;
+}
+
+.nominate-introduction details > ol {
+  margin: 0 0 0 18px;
+}
+
 .nominate-page-content h3 {
   font-size: 16px;
   line-height: 0.9;
@@ -9184,8 +9336,9 @@ main.advisory-page .pagination-pages {
 ========================================= */
 
 .nominate-wrapper {
-  /* margin-top: 50px; */
-  width: 1050;
+  width: 1050px;
+  max-width: 100%;
+  margin: 0 0 0 19px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9196,8 +9349,8 @@ main.advisory-page .pagination-pages {
 ========================================= */
 
 .nominate-card {
-  width: 160%;
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1050px;
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(16px);
@@ -9554,11 +9707,16 @@ main.advisory-page .pagination-pages {
 ========================================= */
 
 .nominate-submit-row {
-  margin-left: 12cm;
+  margin-left: calc(12cm + 19px);
   margin-top: 35px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.registration-status {
+  transform: translateX(19px);
+  text-align: center;
 }
 
 .nominate-submit {
@@ -9770,6 +9928,10 @@ main.advisory-page .pagination-pages {
     margin-left: 0;
     margin-right: 0;
     text-align: left;
+  }
+
+  .registration-status {
+    transform: none;
   }
 
   .nominate-success-section {
@@ -11403,6 +11565,12 @@ s .dialogues-badge-mark {
   color: #8e0101;
   font-weight: 700;
   text-decoration: none;
+}
+
+.nomination-status-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
 .footer-copy a:hover {

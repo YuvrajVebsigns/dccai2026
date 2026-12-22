@@ -297,6 +297,7 @@ export async function ensureWebsiteAuth(domain?: string): Promise<WebsiteAuth> {
     {
       method: 'POST',
       requireAuth: false,
+      useProxy: true,
       headers: {
         'Content-Type': 'application/json',
         'x-website-domain': resolvedDomain,

@@ -85,6 +85,7 @@ async function fetchNominationData<T>(
   return apiFetch<T>(endpoint, {
     ...request,
     requireAuth: false,
+    useProxy: true,
     cache: 'no-store',
     headers: buildWebsiteAuthHeaders(auth),
   });
