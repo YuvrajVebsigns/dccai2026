@@ -834,6 +834,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { getCountries, type Country } from 'react-phone-number-input';
 import { State as CountryState, City as CountryCity } from 'country-state-city';
 import en from 'react-phone-number-input/locale/en.json';
@@ -1691,6 +1692,12 @@ export default function RegisterPage() {
               </button>
             </div>
           </form>
+        </div>
+        <div className="form-back-action">
+          <Link href="/" className="form-back-link">
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
+          </Link>
         </div>
       </div>
     </section>

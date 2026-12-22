@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getCountryCallingCode } from 'libphonenumber-js';
-import { isValidPhoneNumber, type Country } from 'react-phone-number-input';
+import { type Country } from 'react-phone-number-input';
 import CountryCodeSelect from '@/components/CountryCodeSelect';
 import {
   getNominationCategories,
@@ -209,8 +209,8 @@ export default function NominatePage() {
       hasErrors = true;
     }
 
-    if (nominatorContact && !isValidPhoneNumber(nominatorContact, nominatorCountry)) {
-      nextErrors.nominatorContact = 'Enter a valid phone number.';
+    if (nominatorContact && !/^\d{10}$/.test(nominatorContact)) {
+      nextErrors.nominatorContact = 'Enter a valid 10-digit phone number.';
       hasErrors = true;
     }
 
@@ -248,8 +248,8 @@ export default function NominatePage() {
         hasErrors = true;
       }
 
-      if (c.mobile && !isValidPhoneNumber(c.mobile, c.country)) {
-        currentCioErrors.mobile = 'Enter a valid phone number.';
+      if (c.mobile && !/^\d{10}$/.test(c.mobile)) {
+        currentCioErrors.mobile = 'Enter a valid 10-digit mobile number.';
         hasErrors = true;
       }
 
@@ -537,11 +537,12 @@ export default function NominatePage() {
                       inputMode="numeric"
                       value={nominatorContact}
                       onChange={(e) => {
-                        setNominatorContact(e.target.value.replace(/[^0-9]/g, '').slice(0, 15));
+                        setNominatorContact(e.target.value.replace(/[^0-9]/g, '').slice(0, 10));
                         if (errors.nominatorContact)
                           setErrors({ ...errors, nominatorContact: undefined });
                       }}
-                      maxLength={15}
+                      maxLength={10}
+                      pattern="[0-9]{10}"
                       placeholder="Enter contact number"
                       className="nominate-input-field"
                     />
@@ -681,10 +682,11 @@ export default function NominatePage() {
                                 updateCio(
                                   idx,
                                   'mobile',
-                                  e.target.value.replace(/[^0-9]/g, '').slice(0, 15),
+                                  e.target.value.replace(/[^0-9]/g, '').slice(0, 10),
                                 )
                               }
-                              maxLength={15}
+                              maxLength={10}
+                              pattern="[0-9]{10}"
                               placeholder="9XXXXXXXX0"
                               className="nominate-input-field"
                             />
@@ -721,6 +723,17 @@ export default function NominatePage() {
                     + Add CIO
                   </button>
                 </div>
+                <div className="nominate-submit-row nominate-submit-row--inside-card">
+                  <button
+                    type="submit"
+                    className="nominate-btn nominate-btn-primary nominate-submit"
+                    aria-label="Submit nomination"
+                    aria-busy={isSubmitting}
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Submit'}
+                  </button>
+                </div>
               </form>
             </div>
           </div>
@@ -741,28 +754,11 @@ export default function NominatePage() {
           </p>
         )}
 
-        <div className="nominate-submit-row">
-          {/* INLINE STATUS WARNING BOX */}
-          {/* {status && (
-            <p
-              className="registration-status"
-              style={{ marginBottom: '15px', color: 'red' }}
-              role="alert"
-            >
-              {status}
-            </p>
-          )} */}
-
-          <button
-            type="submit"
-            form="nominate-form"
-            className="nominate-btn nominate-btn-primary nominate-submit"
-            aria-label="Submit nomination"
-            aria-busy={isSubmitting}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Submitting...' : 'Submit'}
-          </button>
+        <div className="nominate-submit-row nominate-back-row">
+          <Link href="/" className="form-back-link">
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
+          </Link>
 
           {/* <small className="nominate-submit-note">
             By submitting you agree that nominated CIOs will be contacted. All nominations are

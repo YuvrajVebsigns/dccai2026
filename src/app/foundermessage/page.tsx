@@ -73,7 +73,7 @@ export default function FoundersMessage() {
             transformation meets leadership recognition.
           </p>
         </div>
-
+        <br />
         <div className="founder-extra-content">
           <p className="founder-description">
             At CORE Media, we are deeply customer-centric. All our brands and platforms are designed

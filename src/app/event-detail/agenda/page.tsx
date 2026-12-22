@@ -1146,6 +1146,28 @@ const emptyAgenda = (): Record<AgendaCategory, AgendaItem[]> => ({
   Break: [],
 });
 
+function getAgendaStartTimeValue(time: string): number {
+  const match = time.match(/(\d{1,2})\s*[:.]?\s*(\d{2})\s*(AM|PM)/i);
+  if (!match) return Number.MAX_SAFE_INTEGER;
+
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const meridiem = match[3]?.toUpperCase() ?? '';
+
+  if (meridiem === 'PM' && hours !== 12) hours += 12;
+  if (meridiem === 'AM' && hours === 12) hours = 0;
+
+  return hours * 60 + minutes;
+}
+
+function sortAgendaItems<T extends AgendaItem>(items: T[]): T[] {
+  return [...items].sort((first, second) => {
+    const timeDifference =
+      getAgendaStartTimeValue(first.time) - getAgendaStartTimeValue(second.time);
+    return timeDifference !== 0 ? timeDifference : first.title.localeCompare(second.title);
+  });
+}
+
 function normalizePdfUrl(value: string): string {
   const trimmed = value.trim();
 
@@ -1526,9 +1548,22 @@ export default function EventAgendaPage() {
 
     const fetchAgendaPdf = async () => {
       try {
-        setLoading(true);
+        const cachedAgenda = window.sessionStorage.getItem('event-agenda-data');
+        if (cachedAgenda) {
+          try {
+            const parsedCache = JSON.parse(cachedAgenda) as Record<AgendaCategory, AgendaItem[]>;
+            if (isMounted) {
+              setAgendaData(parsedCache);
+              setLoading(false);
+            }
+          } catch {
+            window.sessionStorage.removeItem('event-agenda-data');
+          }
+        }
+
+        if (!cachedAgenda) setLoading(true);
         setErrorMessage('');
-        setAgendaData(emptyAgenda());
+        if (!cachedAgenda) setAgendaData(emptyAgenda());
 
         const loadCmsCategories = async (): Promise<Record<AgendaCategory, AgendaItem[]>> => {
           const cmsAgenda = emptyAgenda();
@@ -1611,6 +1646,13 @@ export default function EventAgendaPage() {
 
         if (isMounted) {
           setPdfUrl(originalPdfUrl);
+        }
+
+        const earlyCmsAgenda = await loadCmsCategories();
+        if (isMounted) {
+          setAgendaData(earlyCmsAgenda);
+          setLoading(false);
+          window.sessionStorage.setItem('event-agenda-data', JSON.stringify(earlyCmsAgenda));
         }
 
         const extractedText = await extractPdfText(originalPdfUrl);
@@ -1790,6 +1832,8 @@ export default function EventAgendaPage() {
 
         if (isMounted) {
           setAgendaData(parsedAgenda);
+          setLoading(false);
+          window.sessionStorage.setItem('event-agenda-data', JSON.stringify(parsedAgenda));
         }
       } catch {
         setErrorMessage('');
@@ -1809,29 +1853,29 @@ export default function EventAgendaPage() {
 
   const activeAgendaItems =
     activeHighlight === 'All'
-      ? agendaHighlights.flatMap((category) =>
-          agendaData[category].map((item) => ({
-            ...item,
-            category,
-          })),
+      ? sortAgendaItems(
+          agendaHighlights.flatMap((category) =>
+            agendaData[category].map((item) => ({
+              ...item,
+              category,
+            })),
+          ),
         )
-      : agendaData[activeHighlight].map((item) => ({
-          ...item,
-          category: activeHighlight,
-        }));
+      : sortAgendaItems(
+          agendaData[activeHighlight].map((item) => ({
+            ...item,
+            category: activeHighlight,
+          })),
+        );
 
   if (loading) {
     return (
-      <main
-        className="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center bg-white"
-        role="status"
-        aria-live="polite"
-      >
-        <div
-          className="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-[#8e0101]"
-          aria-hidden="true"
-        />
-        <span className="sr-only">Loading agenda</span>
+      <main className="agenda-page" role="status" aria-live="polite">
+        <section className="agenda-loading-section" aria-label="Loading agenda">
+          <div className="agenda-loading-card" />
+          <div className="agenda-loading-card" />
+          <div className="agenda-loading-card" />
+        </section>
       </main>
     );
   }

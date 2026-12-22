@@ -2787,10 +2787,14 @@ main.advisory-page .pagination-pages {
   position: relative;
   z-index: 2;
   max-width: 720px;
-  margin: 0 0 48px;
+  margin: 0 0 14px;
   font-size: 16px;
-  line-height: 1.85;
+  line-height: 1.75;
   color: #555555;
+}
+
+.founder-description:last-child {
+  margin-bottom: 0;
 }
 
 .founder-quote {
@@ -6236,12 +6240,14 @@ main.advisory-page .pagination-pages {
 
 .map-dot {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #8e0101;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.15);
+  background: #ffffff;
+  border: 3px solid #a90000;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.35),
+    0 3px 10px rgba(0, 0, 0, 0.18);
   animation: pulseDot 2s infinite;
 }
 
@@ -6268,13 +6274,14 @@ main.advisory-page .pagination-pages {
   align-items: center;
   justify-content: center;
   z-index: 3;
-  padding: 7px 12px;
+  min-width: 68px;
+  padding: 8px 13px;
   transform: translate(-50%, calc(-100% - 8px));
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  background: #a90000;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
-  color: #ffffff;
+  border: 1px solid rgba(142, 1, 1, 0.12);
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+  color: #1f1f1f;
   font-size: 12px;
   font-weight: 800;
   line-height: 1.2;
@@ -6283,16 +6290,7 @@ main.advisory-page .pagination-pages {
 }
 
 .map-label::after {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-top: 8px solid #a90000;
-  border-right: 7px solid transparent;
-  border-left: 7px solid transparent;
-  content: '';
-  transform: translateX(-50%);
+  content: none;
 }
 
 .label-1 {
@@ -8831,6 +8829,43 @@ main.advisory-page .pagination-pages {
   margin-top: 20px;
 }
 
+.form-back-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.form-back-link {
+  min-width: 110px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #8e0101;
+  border-radius: 999px;
+  background: #8e0101;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.form-back-link:hover {
+  background: #8e0101;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.form-back-link:focus-visible {
+  outline: 3px solid rgba(142, 1, 1, 0.22);
+  outline-offset: 3px;
+}
+
 .registration-btn {
   height: 58px;
   padding: 0 42px;
@@ -9124,8 +9159,10 @@ main.advisory-page .pagination-pages {
   }
 
   .registration-wrapper--cio-crown {
-    width: calc(100% + 24px);
-    max-width: min(680px, calc(100% + 24px));
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .registration-form--cio-crown .registration-cio-label {
@@ -9338,7 +9375,7 @@ main.advisory-page .pagination-pages {
 .nominate-wrapper {
   width: 1050px;
   max-width: 100%;
-  margin: 0 0 0 19px;
+  margin: 0 0 0 calc(19px - 0.2cm);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9711,7 +9748,33 @@ main.advisory-page .pagination-pages {
   margin-top: 35px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 14px;
+}
+
+.nominate-submit-row--inside-card {
+  width: 100%;
+  margin: 24px 0 0;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.nominate-back-row {
+  width: 100%;
+  margin: 24px auto 40px;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.nominate-submit-row .form-back-link {
+  width: 110px;
+  min-width: 110px;
+  min-height: 38px;
+  flex: 0 0 38px;
+  border-radius: 999px;
+  background: #8e0101;
+  color: #ffffff;
 }
 
 .registration-status {
@@ -9858,6 +9921,7 @@ main.advisory-page .pagination-pages {
 
   .nominate-wrapper {
     width: 100%;
+    margin-left: 0;
     margin-top: 20px;
   }
 
@@ -9921,7 +9985,17 @@ main.advisory-page .pagination-pages {
     width: 100%;
     margin-left: 0;
     margin-top: 28px;
-    align-items: stretch;
+    align-items: center;
+  }
+
+  .nominate-back-row {
+    width: 100%;
+    margin: 18px auto 30px;
+    justify-content: center;
+  }
+
+  .nominate-back-row .form-back-link {
+    margin: 0 auto;
   }
 
   .nominate-submit-note {
@@ -10341,6 +10415,18 @@ main.advisory-page .pagination-pages {
     display: flex;
     align-items: center;
     gap: 14px;
+  }
+
+  .nominate-back-row {
+    width: 100%;
+    margin: 18px 0 30px;
+    margin-left: 0;
+    align-items: center;
+  }
+
+  .nominate-submit-row .form-back-link {
+    width: 110px;
+    min-width: 110px;
   }
 
   .nominate-submit-note {
@@ -16596,10 +16682,30 @@ s .dialogues-badge-mark {
     grid-column: auto;
   }
 
+  .ln-jury-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ln-jury-title h2,
+  .ln-section-heading h2,
+  .ln-eligibility-summary h2 {
+    overflow-wrap: anywhere;
+  }
+
   .ln-jury-section,
   .ln-evaluation-section,
   .ln-eligibility-section {
     padding: 65px 18px;
+  }
+
+  .ln-jury-intro,
+  .ln-jury-copy > p,
+  .ln-evaluation-copy p,
+  .ln-eligibility-summary > p,
+  .ln-eligibility-card p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .ln-jury-copy {
@@ -16657,6 +16763,11 @@ s .dialogues-badge-mark {
 ========================================================= */
 
 @media (max-width: 480px) {
+  .ln-process-container {
+    min-width: 0;
+    margin: 0 auto;
+  }
+
   .ln-process-hero {
     padding: 90px 15px 65px;
   }
@@ -16697,6 +16808,23 @@ s .dialogues-badge-mark {
   .ln-evaluation-section,
   .ln-eligibility-section {
     padding: 45px 15px;
+  }
+
+  .ln-jury-layout {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ln-jury-title,
+  .ln-jury-copy,
+  .ln-evaluation-timeline,
+  .ln-evaluation-step,
+  .ln-evaluation-card,
+  .ln-eligibility-layout,
+  .ln-eligibility-grid,
+  .ln-eligibility-card {
+    width: 100%;
+    min-width: 0;
   }
 
   .ln-jury-title h2,
@@ -16796,6 +16924,29 @@ s .dialogues-badge-mark {
   .ln-eligibility-card:hover {
     transform: none;
   }
+}
+
+/* Contact map labels: keep the white-card location design across all breakpoints. */
+.contact-map-area .map-label {
+  min-width: 68px;
+  padding: 8px 13px;
+  border: 1px solid #8e0101 !important;
+  border-radius: 7px;
+  background: #8e0101 !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+  color: #ffffff !important;
+}
+
+.contact-map-area .map-label::after {
+  content: none !important;
+}
+
+.contact-map-area .map-dot {
+  background: #ffffff !important;
+  border: 3px solid #a90000;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.35),
+    0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
 /* =========================================================
@@ -18296,6 +18447,31 @@ s .dialogues-badge-mark {
   min-height: 100vh;
   overflow: hidden;
   background: #ffffff;
+}
+
+.agenda-loading-section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  display: grid;
+  gap: 18px;
+}
+
+.agenda-loading-card {
+  height: 96px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f3eded 25%, #faf7f7 50%, #f3eded 75%);
+  background-size: 200% 100%;
+  animation: agenda-loading-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes agenda-loading-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 .agenda-section {
@@ -20314,7 +20490,7 @@ s .dialogues-badge-mark {
 
 .chatbot-floating-btn {
   position: fixed;
-  right: calc(35px - 0.5cm);
+  right: 35px;
   bottom: 10px;
   z-index: 10001;
   display: flex;
@@ -20388,7 +20564,7 @@ s .dialogues-badge-mark {
   }
 
   .chatbot-floating-btn {
-    right: calc(10px - 0.5cm);
+    right: calc(10px + 0.5cm);
     bottom: 15px;
   }
 }

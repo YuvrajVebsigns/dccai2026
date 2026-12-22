@@ -3,7 +3,6 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import QueryProvider from '@/providers/QueryProvider';
 import TrackingProvider from '@/providers/TrackingProvider';
-import Preloader from '@/components/Preloader';
 import Navbar from '@/components/Navbar';
 import ScrollProgress from '@/components/ScrollProgress';
 import ScrollAnimator from '@/components/ScrollAnimator';
@@ -32,7 +31,6 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body>
         <Navbar />
-        <Preloader />
         <ScrollProgress />
         <ScrollAnimator />
         <QueryProvider>
