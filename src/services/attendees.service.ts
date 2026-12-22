@@ -20,12 +20,10 @@ export type RegisterAttendeeApiBody = {
   jobTitle?: string;
   personalEmail?: string;
   officialEmail?: string;
-  registrationCountry?: string;
   state?: string;
   city?: string;
   landlineNumber?: string;
   message?: string;
-  sponsorFollowUpConsent?: boolean;
 };
 
 export type AttendeeRegistrationInput = {
@@ -40,12 +38,10 @@ export type AttendeeRegistrationInput = {
   jobTitle?: string;
   personalEmail?: string;
   officialEmail?: string;
-  registrationCountry?: string;
   state?: string;
   city?: string;
   landlineNumber?: string;
   message?: string;
-  sponsorFollowUpConsent?: boolean;
 };
 
 type RegistrationResponse = {
@@ -69,16 +65,10 @@ function buildRegisterAttendeeBody(input: AttendeeRegistrationInput): RegisterAt
     ...(input.jobTitle !== undefined ? { jobTitle: input.jobTitle } : {}),
     ...(input.personalEmail !== undefined ? { personalEmail: input.personalEmail } : {}),
     ...(input.officialEmail !== undefined ? { officialEmail: input.officialEmail } : {}),
-    ...(input.registrationCountry !== undefined
-      ? { registrationCountry: input.registrationCountry }
-      : {}),
     ...(input.state !== undefined ? { state: input.state } : {}),
     ...(input.city !== undefined ? { city: input.city } : {}),
     ...(input.landlineNumber !== undefined ? { landlineNumber: input.landlineNumber } : {}),
     ...(input.message !== undefined ? { message: input.message } : {}),
-    ...(input.sponsorFollowUpConsent !== undefined
-      ? { sponsorFollowUpConsent: input.sponsorFollowUpConsent }
-      : {}),
   };
 }
 

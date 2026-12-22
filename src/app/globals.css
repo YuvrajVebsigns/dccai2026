@@ -107,7 +107,7 @@ body {
 .scroll-progress-indicator {
   position: fixed;
   right: 28px;
-  top: 80%;
+  top: 70%;
   transform: translateY(-50%);
   z-index: 9999;
   pointer-events: none;
@@ -845,8 +845,7 @@ main {
 ========================================================= */
 
 .navbar-logo {
-  width: fit-content;
-
+  width: 700px;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -2275,7 +2274,8 @@ main.advisory-page .pagination-pages {
 
 .scroll-btn {
   position: absolute;
-  right: clamp(24px, 3.5vw, 55px);
+  /* right: clamp(24px, 3.5vw, 55px); */
+  left: 15px;
   bottom: 50px;
   z-index: 10;
 
@@ -2290,8 +2290,8 @@ main.advisory-page .pagination-pages {
   border: 0;
   border-radius: 999px;
 
-  background: #8e0101;
-  color: #ffffff;
+  background: #ffff;
+  color: #8e0101;
 
   font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
@@ -2308,11 +2308,10 @@ main.advisory-page .pagination-pages {
 }
 
 .scroll-btn:hover {
-  background: #a00000;
+  background: #f2efef;
   box-shadow: 0 16px 34px rgba(142, 1, 1, 0.3);
   transform: translateY(-3px);
 }
-
 /* =========================================================
    LARGE SCREENS
 ========================================================= */
@@ -2643,7 +2642,13 @@ main.advisory-page .pagination-pages {
   justify-content: center;
   border-radius: 9px;
   background: #ffffff;
-  color: #111111;
+  color: #8e0101;
+  transition: transform 0.3s ease;
+}
+
+.founder-profile-card-btn:hover .founder-profile-card-btn-icon {
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
 }
 
 /* =========================================================
@@ -8787,12 +8792,12 @@ main.advisory-page .pagination-pages {
 }
 
 .registration-wrapper--cio-crown {
-  max-width: 1100px;
+  max-width: 1000px;
   border-radius: 20px;
 }
 
 .registration-wrapper--cio-crown .registration-title {
-  padding: 16px 24px;
+  padding: 16px 25px;
   font-size: 15px;
   letter-spacing: 0.2px;
 }
@@ -8855,9 +8860,8 @@ main.advisory-page .pagination-pages {
 
 .registration-form--cio-crown .registration-cio-consent {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  align-items: start;
+  display: flex;
+  align-items: center;
   gap: 8px;
   font-size: 12px;
   font-weight: 500;
@@ -8866,18 +8870,30 @@ main.advisory-page .pagination-pages {
 }
 
 .registration-form--cio-crown .registration-cio-consent input[type='checkbox'] {
+  flex: 0 0 14px;
   width: 14px;
   height: 14px;
-  margin: 1px 0 0;
+  min-width: 14px;
+  margin: 0;
+  padding: 0;
   accent-color: #8e0101;
 }
 
 .registration-form--cio-crown .registration-cio-consent .registration-error {
-  grid-column: 2;
+  flex-basis: 100%;
+  margin-left: 22px;
 }
 
 .registration-form--cio-crown .registration-button-wrap {
   margin-top: 8px;
+  justify-content: center;
+}
+
+.registration-form--cio-crown .registration-btn {
+  width: 146px;
+  height: 38px;
+  padding: 0;
+  font-size: 10px;
 }
 
 .registration-popup {
@@ -9032,13 +9048,24 @@ main.advisory-page .pagination-pages {
     gap: 20px;
   }
 
+  .registration-form--cio-crown {
+    padding: 20px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .registration-wrapper--cio-crown {
+    width: calc(100% + 24px);
+    max-width: min(680px, calc(100% + 24px));
+  }
+
   .registration-form--cio-crown .registration-cio-label {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(78px, 0.7fr) minmax(0, 1.3fr);
+    gap: 6px 8px;
   }
 
   .registration-form--cio-crown .registration-cio-label .registration-error {
-    grid-column: 1;
+    grid-column: 2;
   }
 
   .registration-form input,
@@ -9054,6 +9081,12 @@ main.advisory-page .pagination-pages {
   .registration-btn {
     width: 100%;
     height: 54px;
+  }
+}
+
+@media (max-width: 540px) {
+  .registration-form--cio-crown {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -15911,14 +15944,13 @@ s .dialogues-badge-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
+  width: 35px;
+  height: 35px;
   color: #8e0101;
   background: rgba(142, 1, 1, 0.07);
   border: 1px solid rgba(142, 1, 1, 0.11);
   border-radius: 17px;
 }
-
 .ln-evaluation-stage {
   display: block;
   margin-bottom: 5px;
@@ -15940,7 +15972,7 @@ s .dialogues-badge-mark {
 .ln-evaluation-copy p {
   margin: 0;
   color: #675c5c;
-  font-size: 25px;
+  font-size: 18px;
   line-height: 1.72;
 }
 
@@ -16017,12 +16049,12 @@ s .dialogues-badge-mark {
 }
 
 /* =========================================================
-   ELIGIBILITY
+   ELIGIBILITY SECTION
 ========================================================= */
 
 .ln-eligibility-section {
   position: relative;
-  padding: 115px 24px;
+  padding: 90px 24px;
   overflow: hidden;
   background:
     linear-gradient(115deg, rgba(50, 0, 0, 0.99), rgba(142, 1, 1, 0.97) 55%, #590000), #8e0101;
@@ -16037,29 +16069,42 @@ s .dialogues-badge-mark {
   height: 390px;
   border: 70px solid rgba(255, 255, 255, 0.055);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .ln-eligibility-section::after {
   content: '';
   position: absolute;
-  right: 50px;
-  bottom: 50px;
+  right: 30px;
+  bottom: 10px;
   width: 100px;
   height: 100px;
   background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
   background-size: 11px 11px;
+  pointer-events: none;
 }
 
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
 .ln-eligibility-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 0.78fr 1.28fr;
-  gap: 75px;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+  gap: 45px;
+  align-items: center;
 }
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
 
 .ln-eligibility-summary {
   position: sticky;
-  top: 200px;
+  top: 150px;
+  max-width: 380px;
 }
 
 .ln-process-label-light {
@@ -16069,27 +16114,31 @@ s .dialogues-badge-mark {
 }
 
 .ln-eligibility-summary h2 {
-  margin: 0 0 23px;
+  margin: 0 0 20px;
   color: #ffffff;
-  font-size: clamp(37px, 4.5vw, 57px);
-  font-weight: 540;
-  line-height: 1.08;
+  font-size: clamp(35px, 3.8vw, 49px);
+  font-weight: 500;
+  line-height: 1.1;
   letter-spacing: -0.045em;
 }
 
 .ln-eligibility-summary > p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.79);
-  font-size: 15px;
-  line-height: 1.82;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.8;
 }
+
+/* =========================================================
+   EXPERIENCE CARD
+========================================================= */
 
 .ln-experience-card {
   display: flex;
   align-items: center;
   gap: 22px;
-  margin-top: 37px;
-  padding: 26px;
+  margin-top: 30px;
+  padding: 24px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 7px 25px 7px 25px;
@@ -16098,8 +16147,8 @@ s .dialogues-badge-mark {
 
 .ln-experience-card strong {
   color: #ffffff;
-  font-size: 47px;
-  font-weight: 540;
+  font-size: 43px;
+  font-weight: 500;
   line-height: 1;
 }
 
@@ -16118,73 +16167,200 @@ s .dialogues-badge-mark {
   line-height: 1.55;
 }
 
+/* =========================================================
+   ELIGIBILITY GRID
+========================================================= */
+
 .ln-eligibility-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  width: 100%;
 }
+
+/* =========================================================
+   ELIGIBILITY CARDS
+========================================================= */
+
+/* =========================================================
+   ELIGIBILITY CARDS
+========================================================= */
 
 .ln-eligibility-card {
   position: relative;
-  min-height: 0px;
-  padding: 14px 14px 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+
+  min-width: 0;
+  min-height: 100px;
+  padding: 10px 22px;
   overflow: hidden;
+
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 7px 23px 7px 23px;
-  box-shadow: 0 15px 37px rgba(42, 0, 0, 0.18);
+
+  box-shadow: 0 12px 32px rgba(42, 0, 0, 0.17);
+
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.ln-eligibility-card:last-child {
-  grid-column: 1 / -1;
-  min-height: auto;
-}
-
 .ln-eligibility-card::after {
   content: '';
   position: absolute;
-  right: -42px;
-  bottom: -45px;
-  width: 115px;
-  height: 115px;
-  background: rgba(142, 1, 1, 0.04);
+  right: -35px;
+  bottom: -40px;
+  width: 110px;
+  height: 110px;
+  background: rgba(142, 1, 1, 0.045);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .ln-eligibility-card:hover {
-  box-shadow: 0 23px 47px rgba(42, 0, 0, 0.24);
-  transform: translateY(-6px);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(42, 0, 0, 0.23);
 }
+
+/* =========================================================
+   CARD NUMBER
+========================================================= */
 
 .ln-eligibility-number {
   position: absolute;
-  top: 20px;
-  right: 21px;
-  color: rgba(142, 1, 1, 0.08);
-  font-size: 45px;
-  font-weight: 540;
+  top: 15px;
+  right: 18px;
+  color: rgba(142, 1, 1, 0.09);
+  font-size: 42px;
+  font-weight: 500;
   line-height: 1;
+  pointer-events: none;
 }
+
+/* =========================================================
+   CHECK ICON
+========================================================= */
 
 .ln-eligibility-check {
   position: relative;
   z-index: 2;
+
   display: inline-flex;
-  margin-bottom: 20px;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  margin: 0;
+
   color: #8e0101;
 }
+
+.ln-eligibility-check svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
 
 .ln-eligibility-card p {
   position: relative;
   z-index: 2;
+
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+
   margin: 0;
-  color: #453b3b;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.72;
+  color: #302727;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   LAST FULL-WIDTH CARD
+========================================================= */
+
+.ln-eligibility-card:last-child {
+  grid-column: 1 / -1;
+  min-height: 85px;
+  justify-content: flex-start;
+}
+
+.ln-eligibility-card:last-child .ln-eligibility-check {
+  margin: 0;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .ln-eligibility-card {
+    min-height: 100px;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .ln-eligibility-card p {
+    font-size: 13px;
+  }
+
+  .ln-eligibility-card:last-child {
+    min-height: 85px;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .ln-eligibility-card {
+    min-height: 75px;
+    padding: 17px;
+    gap: 11px;
+  }
+
+  .ln-eligibility-check svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ln-eligibility-card p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .ln-eligibility-number {
+    top: 12px;
+    right: 14px;
+    font-size: 33px;
+  }
+
+  .ln-eligibility-card:last-child {
+    min-height: 75px;
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ln-eligibility-card {
+    transition: none;
+  }
+
+  .ln-eligibility-card:hover {
+    transform: none;
+  }
 }
 
 /* =========================================================
@@ -16192,36 +16368,28 @@ s .dialogues-badge-mark {
 ========================================================= */
 
 @media (max-width: 1024px) {
-  .ln-process-hero-layout,
-  .ln-jury-layout,
+  .ln-eligibility-section {
+    padding: 75px 24px;
+  }
+
   .ln-eligibility-layout {
     grid-template-columns: 1fr;
-  }
-
-  .ln-jury-layout {
-    gap: 32px;
-  }
-
-  .ln-process-hero-panel {
-    min-height: 330px;
-  }
-
-  .ln-process-panel-content {
-    min-height: 250px;
-  }
-
-  .ln-process-highlights {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .ln-process-highlight:last-child {
-    grid-column: 1 / -1;
+    gap: 35px;
+    align-items: start;
   }
 
   .ln-eligibility-summary {
     position: relative;
     top: auto;
-    max-width: 800px;
+    max-width: 650px;
+  }
+
+  .ln-eligibility-summary h2 {
+    font-size: 43px;
+  }
+
+  .ln-eligibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -16263,7 +16431,7 @@ s .dialogues-badge-mark {
   .ln-jury-section,
   .ln-evaluation-section,
   .ln-eligibility-section {
-    padding: 75px 18px;
+    padding: 65px 18px;
   }
 
   .ln-jury-copy {
@@ -16297,11 +16465,22 @@ s .dialogues-badge-mark {
   }
 
   .ln-eligibility-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .ln-eligibility-card {
+    min-height: 145px;
+    padding: 17px;
+  }
+
+  .ln-eligibility-card p {
+    font-size: 13px;
   }
 
   .ln-eligibility-card:last-child {
-    grid-column: auto;
+    grid-column: 1 / -1;
+    min-height: 110px;
   }
 }
 
@@ -16349,13 +16528,13 @@ s .dialogues-badge-mark {
   .ln-jury-section,
   .ln-evaluation-section,
   .ln-eligibility-section {
-    padding: 40px 15px;
+    padding: 45px 15px;
   }
 
   .ln-jury-title h2,
   .ln-section-heading h2,
   .ln-eligibility-summary h2 {
-    font-size: 31px;
+    font-size: 32px;
   }
 
   .ln-jury-copy {
@@ -16399,13 +16578,39 @@ s .dialogues-badge-mark {
     flex-direction: column;
   }
 
+  .ln-eligibility-layout {
+    gap: 27px;
+  }
+
+  .ln-eligibility-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
   .ln-eligibility-card {
     min-height: auto;
-    padding: 25px 21px;
+    padding: 18px 18px 19px;
   }
 
   .ln-eligibility-card p {
-    font-size: 13px;
+    max-width: 90%;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .ln-eligibility-number {
+    top: 13px;
+    right: 15px;
+    font-size: 34px;
+  }
+
+  .ln-eligibility-check {
+    margin-bottom: 11px;
+  }
+
+  .ln-eligibility-card:last-child {
+    grid-column: auto;
+    min-height: auto;
   }
 }
 
@@ -19941,10 +20146,9 @@ s .dialogues-badge-mark {
 
 .chatbot-floating-btn {
   position: fixed;
-  right: 3px;
-  bottom: 16px;
+  right: 35px;
+  bottom: 10px;
   z-index: 10001;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20019,4 +20223,75 @@ s .dialogues-badge-mark {
     right: 10px;
     bottom: 15px;
   }
+}
+/* THREE DOTS WAVE ANIMATION */
+
+.chatbot-typing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  min-height: 38px;
+  padding: 10px 14px;
+}
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #990000;
+  animation: chatbotWave 0.8s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chatbotWave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.registration-submit-error {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.registration-submit-error {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 12px;
 }

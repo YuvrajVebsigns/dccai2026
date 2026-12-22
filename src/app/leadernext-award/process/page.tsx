@@ -46,12 +46,12 @@ const evaluationSteps = [
 
 const eligibilityCriteria = [
   'A resident of India at the time of application.',
-  'Applicants reporting directly to the CIO/CDO/ICT Leader/Senior Most ICT Decision Maker of the organization can apply.',
-  'A minimum of 10 years of full-time work experience.',
   'Application only once per applicant permissible.',
-  'Currently employed within a company or organization (self-employment is not eligible).',
+  'A minimum of 10 years of full-time work experience.',
   'Valid documentation of current work experience and personal details.',
+  'Currently employed within a company or organization (self-employment is not eligible).',
   'Permissions required from current employer organization to be a part of LeaderNext Awards 2026.',
+  'Applicants reporting directly to the CIO/CDO/ICT Leader/Senior Most ICT Decision Maker of the organization can apply.',
 ];
 
 export default function LeaderNextProcessPage() {
@@ -158,7 +158,7 @@ export default function LeaderNextProcessPage() {
       <section className="ln-evaluation-section">
         <div className="ln-process-container">
           <div className="ln-section-heading">
-            <h2>The complete evaluation process includes-</h2>
+            <h2>The complete evaluation process includes</h2>
           </div>
 
           <div className="ln-evaluation-timeline">
