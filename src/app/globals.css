@@ -2480,7 +2480,7 @@ main.advisory-page .pagination-pages {
 
 .founder-message-section {
   position: relative;
-  padding: 60px 24px;
+  padding: 60px 24px 20px;
   background: linear-gradient(120deg, rgba(142, 1, 1, 0.035), transparent 38%), #f7f3f3;
   overflow: hidden;
 }
@@ -2520,7 +2520,7 @@ main.advisory-page .pagination-pages {
   width: 100%;
   margin-top: 22px;
   max-width: 1260px;
-  margin: 10px auto 50px;
+  margin: 10px auto 20px;
   display: grid;
   grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
@@ -2640,7 +2640,7 @@ main.advisory-page .pagination-pages {
   z-index: 4;
   width: 250px;
   min-height: 118px;
-  margin: 22px 0 28px;
+  margin: 32px 0 28px;
   padding: 0;
   border-radius: 0;
   border: none;
@@ -2655,7 +2655,7 @@ main.advisory-page .pagination-pages {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 
 .founder-profile-card-name h3 {
@@ -2717,7 +2717,7 @@ main.advisory-page .pagination-pages {
 
 .founder-content {
   position: relative;
-  padding: 22px 0 22px 30px;
+  padding: 42px 0 22px 30px;
 }
 
 .founder-extra-content {
@@ -6321,17 +6321,17 @@ main.advisory-page .pagination-pages {
 
 .label-1 {
   top: 45% !important;
-  left: 70% !important;
+  left: 71% !important;
 }
 
 .label-2 {
   top: 41% !important;
-  left: 58% !important;
+  left: 57% !important;
 }
 
 .label-3 {
   top: 50% !important;
-  left: 84% !important;
+  left: 87% !important;
 }
 
 @keyframes pulseDot {
@@ -9229,7 +9229,7 @@ main.advisory-page .pagination-pages {
 .nominate-page-container {
   width: 100%;
   min-height: 100vh;
-  padding: 100px 20px;
+  padding: 100px 20px 15px;
   background: linear-gradient(135deg, #d7cccc 0%, #f3ebeb 40%, #f9f3f3 100%);
   display: flex;
   align-items: center;
@@ -9568,15 +9568,14 @@ main.advisory-page .pagination-pages {
 }
 
 .nominate-cio-block .nominate-input-field {
-  height: 52px;
+  height: 46px;
   padding: 0 16px;
   border: 1px solid #f0d7d9;
-  border-radius: 12px;
+  border-radius: 50px;
   background-color: #ffffff;
   color: #2f2e2e;
   font-size: 14px;
 }
-
 .nominate-cio-block select.nominate-input-field {
   padding-right: 40px;
   appearance: none;
@@ -9721,7 +9720,7 @@ main.advisory-page .pagination-pages {
 }
 
 .nominate-btn-primary {
-  height: 58px;
+  height: 53px;
   padding: 0 36px;
   background: linear-gradient(90deg, #8e0101 0%, #9d1111 100%);
   color: #ffffff;
@@ -9787,7 +9786,7 @@ main.advisory-page .pagination-pages {
 
 .nominate-back-row {
   width: 100%;
-  margin: 24px auto 40px;
+  margin: 54px auto 40px;
   margin-left: auto;
   align-items: center;
   justify-content: center;
@@ -9796,7 +9795,7 @@ main.advisory-page .pagination-pages {
 .nominate-submit-row .form-back-link {
   width: 110px;
   min-width: 110px;
-  min-height: 38px;
+  min-height: 53px;
   flex: 0 0 38px;
   border-radius: 999px;
   background: #8e0101;

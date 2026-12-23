@@ -456,7 +456,7 @@ export default function NominatePage() {
                         if (errors.nominatorName)
                           setErrors({ ...errors, nominatorName: undefined });
                       }}
-                      placeholder="Full Name"
+                      placeholder="Enter Name of the Nominator"
                       className="nominate-input-field"
                     />
                     {errors.nominatorName && (
@@ -474,6 +474,7 @@ export default function NominatePage() {
                         if (errors.nominatorCompany)
                           setErrors({ ...errors, nominatorCompany: undefined });
                       }}
+                      placeholder="Enter Name of the Nominator's Company"
                       className="nominate-input-field"
                     />
                     {errors.nominatorCompany && (
@@ -487,7 +488,9 @@ export default function NominatePage() {
                     <input
                       value={nominatorCity}
                       onChange={(e) => {
-                        setNominatorCity(e.target.value);
+                        const value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+                        setNominatorCity(value);
+
                         if (errors.nominatorCity)
                           setErrors({ ...errors, nominatorCity: undefined });
                       }}
@@ -543,7 +546,7 @@ export default function NominatePage() {
                       }}
                       maxLength={10}
                       pattern="[0-9]{10}"
-                      placeholder="Enter contact number"
+                      placeholder="9XXXXXXXX0"
                       className="nominate-input-field"
                     />
                     {errors.nominatorContact && (
@@ -633,6 +636,7 @@ export default function NominatePage() {
                               onChange={(e) =>
                                 updateCio(idx, 'name', e.target.value.replace(/[^A-Za-z\s]/g, ''))
                               }
+                              placeholder="Enter Name of the Team Member"
                               className="nominate-input-field"
                             />
                             {errors.cios?.[idx]?.name && (
@@ -645,6 +649,7 @@ export default function NominatePage() {
                             <input
                               value={c.company}
                               onChange={(e) => updateCio(idx, 'company', e.target.value)}
+                              placeholder="Enter Name of the Team Member's Company"
                               className="nominate-input-field"
                             />
                             {errors.cios?.[idx]?.company && (
@@ -701,6 +706,7 @@ export default function NominatePage() {
                               type="email"
                               value={c.email}
                               onChange={(e) => updateCio(idx, 'email', e.target.value)}
+                              placeholder="abc@abc.com"
                               className="nominate-input-field"
                             />
                             {errors.cios?.[idx]?.email && (
