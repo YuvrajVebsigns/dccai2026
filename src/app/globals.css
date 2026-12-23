@@ -1868,24 +1868,42 @@ main {
   }
 
   .navbar-logo img {
-    width: 220px;
+    width: 160px;
     height: auto;
   }
 }
 
 @media (max-width: 480px) {
   .navbar {
-    padding: 12px 14px;
+    height: 56px;
+    min-height: 56px;
+    padding: 6px 8px;
   }
 
   .navbar.mobile-open .navbar-menu {
-    top: 60px;
-    padding: 18px 16px;
+    top: 56px;
+    height: auto;
+    max-height: calc(100dvh - 62px);
+    padding: 8px 10px 16px;
+    gap: 2px;
   }
 
   .navbar-logo img {
-    width: 180px;
+    width: 150px;
+    max-height: 48px;
     height: auto;
+  }
+
+  .navbar .menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-menu > .nav-link,
+  .nav-dropdown > .nav-link {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .advisory-panel {
@@ -3025,6 +3043,14 @@ main.advisory-page .pagination-pages {
 @media (max-width: 768px) {
   .founder-message-section {
     padding: 65px 18px;
+  }
+
+  .founder-profile-card-name {
+    transform: translateX(10mm);
+  }
+
+  .founder-profile-card-btn {
+    transform: translateX(5mm);
   }
 
   .founder-message-section::before {
@@ -16652,6 +16678,10 @@ s .dialogues-badge-mark {
 ========================================================= */
 
 @media (max-width: 768px) {
+  .ln-process-page {
+    transform: translateY(-15mm);
+  }
+
   .ln-process-hero {
     padding: 105px 18px 75px;
   }
@@ -16697,6 +16727,10 @@ s .dialogues-badge-mark {
   .ln-evaluation-section,
   .ln-eligibility-section {
     padding: 65px 18px;
+  }
+
+  .ln-jury-section {
+    padding-top: calc(65px + 20mm);
   }
 
   .ln-jury-intro,
@@ -16808,6 +16842,10 @@ s .dialogues-badge-mark {
   .ln-evaluation-section,
   .ln-eligibility-section {
     padding: 45px 15px;
+  }
+
+  .ln-jury-section {
+    padding-top: calc(45px + 20mm);
   }
 
   .ln-jury-layout {
