@@ -17,10 +17,67 @@ const aboutDccaiLinks = [
   { label: 'Key Takeaways', href: '/aboutus#key-takeaways' },
 ];
 
-const leaderNextAwardLinks = [
+type AwardSubmenuId = 'winners' | 'partners' | 'speakers' | 'jury';
+
+type AwardMenuLink = {
+  label: string;
+  href?: string;
+  id?: AwardSubmenuId;
+  children?: { label: string; href: string }[];
+};
+
+const leaderNextAwardLinks: AwardMenuLink[] = [
+  {
+    label: 'About LeaderNext',
+    href: '/leadernext-award/about-leadernext',
+  },
   {
     label: 'Process',
     href: '/leadernext-award/process',
+  },
+  {
+    id: 'winners',
+    label: 'Winners',
+    children: [
+      { label: 'Winner 2026', href: '/winners/winner-2026' },
+      { label: 'Winner 2025', href: '/winners/winner-2025' },
+      { label: 'Winner 2024', href: '/winners/winner-2024' },
+      { label: 'Winner 2023', href: '/winners/winner-2023' },
+    ],
+  },
+  {
+    id: 'partners',
+    label: 'Partners',
+    children: [
+      { label: 'Partners 2026', href: '/partners/partner-2026' },
+      { label: 'Partners 2025', href: '/partners/partner-2025' },
+      { label: 'Partners 2024', href: '/partners/partner-2024' },
+      { label: 'Partners 2023', href: '/partners/partner-2023' },
+    ],
+  },
+  {
+    id: 'speakers',
+    label: 'Speakers',
+    children: [
+      { label: 'Speaker 2026', href: '/speakers/speaker-2026' },
+      { label: 'Speaker 2025', href: '/speakers/speaker-2025' },
+      { label: 'Speaker 2024', href: '/speakers/speaker-2024' },
+      { label: 'Speaker 2023', href: '/speakers/speaker-2023' },
+    ],
+  },
+  {
+    id: 'jury',
+    label: 'Jury',
+    children: [
+      { label: 'Jury 2026', href: '/jury/jury-2026' },
+      { label: 'Jury 2025', href: '/jury/jury-2025' },
+      { label: 'Jury 2024', href: '/jury/jury-2024' },
+      { label: 'Jury 2023', href: '/jury/jury-2023' },
+    ],
+  },
+  {
+    label: 'Nomination',
+    href: '/nominate',
   },
 ];
 
@@ -33,6 +90,7 @@ export default function Navbar() {
 
   const [aboutDccaiOpen, setAboutDccaiOpen] = useState(false);
   const [leaderNextAwardOpen, setLeaderNextAwardOpen] = useState(false);
+  const [openAwardSubmenu, setOpenAwardSubmenu] = useState<AwardSubmenuId | null>(null);
   const [eventDetailOpen, setEventDetailOpen] = useState(false);
 
   const [activeHash, setActiveHash] = useState('');
@@ -45,7 +103,13 @@ export default function Navbar() {
 
   const isPartnerPage = pathname.startsWith('/partners');
   const isEventDetailPage = pathname.startsWith('/event-detail');
-  const isLeaderNextAwardPage = pathname.startsWith('/leadernext-award');
+  const isLeaderNextAwardPage =
+    pathname.startsWith('/leadernext-award') ||
+    pathname.startsWith('/winners') ||
+    pathname.startsWith('/partners') ||
+    pathname.startsWith('/speakers') ||
+    pathname.startsWith('/jury') ||
+    pathname.startsWith('/nominate');
 
   const clearAllTimers = useCallback(() => {
     if (aboutDccaiCloseTimer.current) {
@@ -120,6 +184,7 @@ export default function Navbar() {
 
     leaderNextAwardCloseTimer.current = setTimeout(() => {
       setLeaderNextAwardOpen(false);
+      setOpenAwardSubmenu(null);
       leaderNextAwardCloseTimer.current = null;
     }, 140);
   };
@@ -128,6 +193,7 @@ export default function Navbar() {
     setMobileOpen(false);
     setAboutDccaiOpen(false);
     setLeaderNextAwardOpen(false);
+    setOpenAwardSubmenu(null);
     setEventDetailOpen(false);
     setIsHidden(false);
 
@@ -263,14 +329,6 @@ export default function Navbar() {
             Registration
           </Link>
 
-          <Link
-            href="/nominate"
-            className={`nav-link ${pathname === '/nominate' ? 'active' : ''}`}
-            onClick={closeAllMenus}
-          >
-            Nomination
-          </Link>
-
           <div
             className={`nav-dropdown ${leaderNextAwardOpen ? 'open' : ''}`}
             onMouseEnter={openLeaderNextAward}
@@ -282,31 +340,83 @@ export default function Navbar() {
               aria-expanded={leaderNextAwardOpen}
               onClick={() => setLeaderNextAwardOpen((open) => !open)}
             >
-              LeaderNext Award
+              Award
               <ChevronDown size={16} />
             </button>
 
             {leaderNextAwardOpen && (
               <div
-                className="mega-panel"
+                className="mega-panel award-mega-panel"
                 onMouseEnter={openLeaderNextAward}
                 onMouseLeave={closeLeaderNextAward}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
                     <ul>
-                      {leaderNextAwardLinks.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            className={`mega-item ${pathname === item.href ? 'active' : ''}`}
-                            onClick={closeAllMenus}
-                          >
-                            <span className="mega-icon" aria-hidden />
-                            <span>{item.label}</span>
-                          </Link>
-                        </li>
-                      ))}
+                      {leaderNextAwardLinks.map((item) => {
+                        const isSubmenuOpen = item.id === openAwardSubmenu;
+                        const isSubmenuActive =
+                          item.id === 'winners'
+                            ? pathname.startsWith('/winners')
+                            : item.id === 'partners'
+                              ? pathname.startsWith('/partners')
+                              : item.id === 'speakers'
+                                ? pathname.startsWith('/speakers')
+                                : item.id === 'jury'
+                                  ? pathname.startsWith('/jury')
+                                  : false;
+
+                        return (
+                          <li key={item.label}>
+                            {item.children ? (
+                              <div className={`award-submenu ${isSubmenuOpen ? 'open' : ''}`}>
+                                <button
+                                  type="button"
+                                  className={`mega-item award-submenu-trigger ${isSubmenuActive ? 'active' : ''}`}
+                                  aria-expanded={isSubmenuOpen}
+                                  aria-haspopup="menu"
+                                  onClick={() =>
+                                    setOpenAwardSubmenu((open) =>
+                                      open === item.id ? null : (item.id ?? null),
+                                    )
+                                  }
+                                >
+                                  <span className="mega-icon" aria-hidden />
+                                  <span>{item.label}</span>
+                                  <ChevronDown size={14} aria-hidden="true" />
+                                </button>
+                                {isSubmenuOpen && (
+                                  <ul className="award-submenu-panel" role="menu">
+                                    {item.children.map((child) => (
+                                      <li key={child.href} role="none">
+                                        <Link
+                                          href={child.href}
+                                          role="menuitem"
+                                          className={`mega-item ${
+                                            pathname === child.href ? 'active' : ''
+                                          }`}
+                                          onClick={closeAllMenus}
+                                        >
+                                          {child.label}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            ) : item.href ? (
+                              <Link
+                                href={item.href}
+                                className={`mega-item ${pathname === item.href ? 'active' : ''}`}
+                                onClick={closeAllMenus}
+                              >
+                                <span className="mega-icon" aria-hidden />
+                                <span>{item.label}</span>
+                              </Link>
+                            ) : null}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 </div>

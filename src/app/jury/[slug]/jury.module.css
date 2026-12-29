@@ -1,0 +1,68 @@
+.cardContent {
+  text-align: center;
+}
+
+.position {
+  margin: 8px 0 0;
+  color: #3f3f3f;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.company {
+  margin: 8px 0 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.linkedin {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border-radius: 5px;
+  background: #0a66c2;
+  color: #fff;
+  text-decoration: none;
+}
+
+.linkedin:hover {
+  background: #004182;
+}
+
+.linkedin:focus-visible {
+  outline: 2px solid #004182;
+  outline-offset: 3px;
+}
+
+.status {
+  display: flex;
+  min-height: 128px;
+  align-items: center;
+  justify-content: center;
+}
+
+.status > span:first-child {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f1dada;
+  border-top-color: #8e0101;
+  border-radius: 50%;
+  animation: jury-spinner 0.8s linear infinite;
+}
+
+@keyframes jury-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status > span:first-child {
+    animation-duration: 2s;
+  }
+}

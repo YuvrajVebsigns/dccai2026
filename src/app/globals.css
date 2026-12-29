@@ -1032,6 +1032,58 @@ main {
   background: rgba(142, 1, 1, 0.07);
 }
 
+.award-mega-panel {
+  overflow: visible;
+}
+
+.award-submenu {
+  position: relative;
+}
+
+.award-submenu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.award-submenu-trigger svg:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+  transform: rotate(-90deg);
+  transition: transform 0.2s ease;
+}
+
+.award-mega-panel .mega-item {
+  white-space: nowrap;
+}
+
+.award-submenu.open .award-submenu-trigger svg:last-child {
+  transform: rotate(90deg);
+}
+
+.award-submenu-panel {
+  position: absolute;
+  top: -12px;
+  left: calc(100% + 10px);
+  z-index: 1201;
+  width: 180px;
+  max-height: 420px;
+  margin: 0;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid rgba(142, 1, 1, 0.08);
+  border-radius: 16px;
+  background: #f7efef;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  list-style: none;
+}
+
 .mega-panel::-webkit-scrollbar {
   width: 6px;
 }
@@ -1480,6 +1532,24 @@ main {
     padding-left: 14px;
     color: #8e0101;
     background: rgba(142, 1, 1, 0.08);
+  }
+
+  .navbar-menu .nav-dropdown.open > .award-mega-panel {
+    max-height: 440px !important;
+    overflow: visible !important;
+  }
+
+  .navbar-menu .award-submenu-panel {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin: 4px 0;
+    padding: 4px 0 4px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: none;
+    overflow: visible;
   }
 
   /* Nested media flyouts */
