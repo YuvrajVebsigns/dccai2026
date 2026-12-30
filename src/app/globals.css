@@ -1070,7 +1070,7 @@ main {
 .award-submenu-panel {
   position: absolute;
   top: -12px;
-  left: calc(100% + 10px);
+  left: 100%;
   z-index: 1201;
   width: 180px;
   max-height: 420px;

@@ -102,29 +102,34 @@ function getSectionTitle(section: unknown, fallback: string): string {
   if (!isRecord(section)) return fallback;
 
   const data = isRecord(section.data) ? section.data : undefined;
-  return (
-    getString(data?.sectionTitle) ||
-    getString(data?.title) ||
-    getString(section.title) ||
-    getString(section.type) ||
-    fallback
-  );
+  const title = getString(data?.sectionTitle) || getString(data?.title) || getString(section.title);
+
+  if (title) return /^testimonials?$/i.test(title) ? '' : title;
+
+  const type = getString(section.type);
+  return /^testimonials?$/i.test(type) ? '' : type || fallback;
 }
 
 function extractWinnerSections(page: WebsitePage): WinnerSection[] {
-  const source = [
-    ...(Array.isArray(page.sections) ? page.sections : []),
-    ...(Array.isArray(page.content?.blocks) ? page.content.blocks : []),
+  const sources = [
+    Array.isArray(page.sections) ? page.sections : [],
+    Array.isArray(page.content?.blocks) ? page.content.blocks : [],
   ];
 
-  return source
-    .map((section) => ({
-      title: getSectionTitle(section, page.title || 'Winner Profiles'),
-      profiles: getSectionItems(section)
-        .map(getWinnerProfile)
-        .filter((profile): profile is WinnerProfile => profile !== null),
-    }))
-    .filter((section) => section.profiles.length > 0);
+  for (const source of sources) {
+    const sections = source
+      .map((section) => ({
+        title: getSectionTitle(section, page.title || 'Winner Profiles'),
+        profiles: getSectionItems(section)
+          .map(getWinnerProfile)
+          .filter((profile): profile is WinnerProfile => profile !== null),
+      }))
+      .filter((section) => section.profiles.length > 0);
+
+    if (sections.length > 0) return sections;
+  }
+
+  return [];
 }
 
 function WinnerCard({ profile }: { profile: WinnerProfile }) {
@@ -224,9 +229,11 @@ export default function WinnerDetailClient({ slug }: { slug: string }) {
       ) : sections.length > 0 ? (
         sections.map((section, sectionIndex) => (
           <section className={styles.section} key={`${section.title}-${sectionIndex}`}>
-            <div className={styles.sectionHeader}>
-              <h2>{section.title}</h2>
-            </div>
+            {section.title ? (
+              <div className={styles.sectionHeader}>
+                <h2>{section.title}</h2>
+              </div>
+            ) : null}
             <div className={styles.grid}>
               {section.profiles.map((profile, index) => (
                 <WinnerCard key={`${profile.name}-${index}`} profile={profile} />

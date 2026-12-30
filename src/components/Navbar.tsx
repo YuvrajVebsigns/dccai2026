@@ -49,7 +49,7 @@ const leaderNextAwardLinks: AwardMenuLink[] = [
     id: 'partners',
     label: 'Partners',
     children: [
-      { label: 'Partners 2026', href: '/partners/partner-2026' },
+      // { label: 'Partners 2026', href: '/partners/partner-2026' },
       { label: 'Partners 2025', href: '/partners/partner-2025' },
       { label: 'Partners 2024', href: '/partners/partner-2024' },
       { label: 'Partners 2023', href: '/partners/partner-2023' },
@@ -102,6 +102,8 @@ export default function Navbar() {
   const leaderNextAwardCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isPartnerPage = pathname.startsWith('/partners');
+  const isPartnerArchivePage = /^\/partners\/partner-(2023|2024|2025)$/.test(pathname);
+  const isPartner2026Page = pathname === '/partners/partner-2026';
   const isEventDetailPage = pathname.startsWith('/event-detail');
   const isLeaderNextAwardPage =
     pathname.startsWith('/leadernext-award') ||
@@ -336,7 +338,7 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className={`nav-link ${isLeaderNextAwardPage ? 'active' : ''}`}
+              className={`nav-link ${isLeaderNextAwardPage && !isPartner2026Page ? 'active' : ''}`}
               aria-expanded={leaderNextAwardOpen}
               onClick={() => setLeaderNextAwardOpen((open) => !open)}
             >
@@ -369,7 +371,11 @@ export default function Navbar() {
                         return (
                           <li key={item.label}>
                             {item.children ? (
-                              <div className={`award-submenu ${isSubmenuOpen ? 'open' : ''}`}>
+                              <div
+                                className={`award-submenu ${isSubmenuOpen ? 'open' : ''}`}
+                                onMouseEnter={() => setOpenAwardSubmenu(item.id ?? null)}
+                                onMouseLeave={() => setOpenAwardSubmenu(null)}
+                              >
                                 <button
                                   type="button"
                                   className={`mega-item award-submenu-trigger ${isSubmenuActive ? 'active' : ''}`}
@@ -444,7 +450,7 @@ export default function Navbar() {
 
           <Link
             href="/partners/partner-2026"
-            className={`nav-link ${isPartnerPage ? 'active' : ''}`}
+            className={`nav-link ${isPartnerPage && !isPartnerArchivePage ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Partners
