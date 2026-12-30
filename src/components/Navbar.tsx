@@ -59,7 +59,7 @@ const leaderNextAwardLinks: AwardMenuLink[] = [
     id: 'speakers',
     label: 'Speakers',
     children: [
-      { label: 'Speaker 2026', href: '/speakers/speaker-2026' },
+      // { label: 'Speaker 2026', href: '/speakers/speaker-2026' },
       { label: 'Speaker 2025', href: '/speakers/speaker-2025' },
       { label: 'Speaker 2024', href: '/speakers/speaker-2024' },
       { label: 'Speaker 2023', href: '/speakers/speaker-2023' },
@@ -110,7 +110,7 @@ export default function Navbar() {
     pathname.startsWith('/winners') ||
     pathname.startsWith('/partners') ||
     pathname.startsWith('/speakers') ||
-    pathname.startsWith('/jury') ||
+    pathname.startsWith('/jury/') ||
     pathname.startsWith('/nominate');
 
   const clearAllTimers = useCallback(() => {

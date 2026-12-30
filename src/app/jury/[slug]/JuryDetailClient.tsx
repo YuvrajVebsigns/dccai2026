@@ -10,6 +10,7 @@ import styles from './jury.module.css';
 type JuryMember = {
   author: string;
   role: string;
+  company: string;
   quote: string;
   avatar: string;
   linkedin: string;
@@ -21,6 +22,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function getString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
+}
+
+function getImageUrl(value: unknown): string {
+  if (typeof value === 'string') return value.trim();
+  if (!isRecord(value)) return '';
+
+  return (
+    getString(value.url) ||
+    getString(value.src) ||
+    getString(value.image) ||
+    getString(value.avatar) ||
+    getString(value.thumbnail) ||
+    getString(value.media)
+  );
 }
 
 const LINKEDIN_URL_PATTERN = /(?:https?:\/\/)?(?:[\w-]+\.)*linkedin\.com(?:\/[^\s"'<>]*)?/gi;
@@ -58,12 +73,22 @@ function getMember(value: unknown): JuryMember | null {
     getString(value.author) ||
     getString(value.name) ||
     getString(value.fullName) ||
-    getString(value.title);
+    getString(value.title) ||
+    getString(value.heading) ||
+    getString(value.label);
   const rawRole =
-    getString(value.role) || getString(value.designation) || getString(value.position);
-  const rawQuote =
-    getString(value.quote) ||
+    getString(value.role) ||
+    getString(value.designation) ||
+    getString(value.position) ||
+    getString(value.subtitle);
+  const rawCompany =
     getString(value.company) ||
+    getString(value.organization) ||
+    getString(value.companyName) ||
+    getString(value.affiliation);
+  const rawQuote =
+    getString(value.feedback) ||
+    getString(value.quote) ||
     getString(value.description) ||
     getString(value.message);
   const socialLinks = isRecord(value.socialLinks) ? value.socialLinks : undefined;
@@ -77,17 +102,19 @@ function getMember(value: unknown): JuryMember | null {
       socialLinks?.linkedin,
       socialLinks?.linkedIn,
       rawRole,
+      rawCompany,
       rawQuote,
     ]
       .map(getLinkedInUrl)
       .find(Boolean) ?? '';
-  const avatar = getString(value.avatar) || getString(value.image) || getString(value.photo);
+  const avatar = getImageUrl(value.avatar) || getImageUrl(value.image) || getImageUrl(value.photo);
 
-  if (!author && !rawRole && !rawQuote && !avatar && !linkedin) return null;
+  if (!author && !rawRole && !rawCompany && !rawQuote && !avatar && !linkedin) return null;
 
   return {
     author: author || 'Jury Member',
     role: removeLinkedInUrls(rawRole),
+    company: removeLinkedInUrls(rawCompany),
     quote: removeLinkedInUrls(rawQuote),
     avatar,
     linkedin,
@@ -118,55 +145,65 @@ function getJuryMembers(page: WebsitePage): JuryMember[] {
 
   return entries.map(getMember).filter((member): member is JuryMember => {
     if (!member) return false;
-    const key = `${member.author}|${member.role}|${member.quote}`;
+    const key = `${member.author}|${member.role}|${member.company}|${member.quote}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
 
-function JuryCard({ member, index }: { member: JuryMember; index: number }) {
-  const [imageFailed, setImageFailed] = useState(!member.avatar);
+function JuryMemberImage({ src, alt }: { src?: string; alt: string }) {
+  const fallbackImage = '/assets/team/Anoop-Mathur.png';
+  const [imageSrc, setImageSrc] = useState(src || fallbackImage);
 
+  useEffect(() => {
+    setImageSrc(src || fallbackImage);
+  }, [src]);
+
+  return (
+    <Image
+      src={imageSrc}
+      alt={alt}
+      width={420}
+      height={480}
+      className="jury-image"
+      unoptimized={imageSrc.startsWith('http')}
+      priority
+      sizes="(max-width:600px)100vw,(max-width:1024px)50vw,33vw"
+      onError={() => {
+        if (imageSrc !== fallbackImage) {
+          setImageSrc(fallbackImage);
+        }
+      }}
+    />
+  );
+}
+
+function JuryCard({ member, index }: { member: JuryMember; index: number }) {
   return (
     <article className="jury-card">
       <div className="jury-card-number">{String(index + 1).padStart(2, '0')}</div>
       <div className="jury-image-wrapper">
-        {!imageFailed ? (
-          <Image
-            src={member.avatar}
-            alt={member.author}
-            width={420}
-            height={480}
-            className="jury-image"
-            unoptimized
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
-          <Image
-            src="/assets/team/Anoop-Mathur.png"
-            alt={member.author}
-            width={420}
-            height={480}
-            className="jury-image"
-          />
-        )}
+        <JuryMemberImage src={member.avatar} alt={member.author} />
       </div>
-      <div className={`jury-card-content ${styles.cardContent}`}>
-        <h2>{member.author}</h2>
-        {member.role ? <p className={styles.position}>{member.role}</p> : null}
-        {member.quote ? <p className={styles.company}>{member.quote}</p> : null}
-        {member.linkedin ? (
-          <a
-            href={member.linkedin}
-            className={styles.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${member.author}'s LinkedIn profile in a new tab`}
-          >
-            <FaLinkedinIn size={16} aria-hidden="true" />
-          </a>
-        ) : null}
+      <div className="jury-card-content">
+        <div className={styles.nameHeading}>
+          <h2>{member.author}</h2>
+          {member.linkedin ? (
+            <a
+              href={member.linkedin}
+              className={styles.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${member.author}'s LinkedIn profile in a new tab`}
+            >
+              <FaLinkedinIn size={16} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+        {member.role ? <p className="jury-designation">{member.role}</p> : null}
+        {member.quote ? <blockquote className="jury-feedback">{member.quote}</blockquote> : null}
+        {member.company ? <p className="jury-company">{member.company}</p> : null}
         <div className="jury-card-line" />
       </div>
     </article>

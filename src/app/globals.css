@@ -7290,9 +7290,9 @@ main.advisory-page .pagination-pages {
 .blogs-more-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 7px;
   height: 50px;
-  padding: 14px 24px;
+  padding: 2px 14px;
   background: linear-gradient(90deg, #9d1111, #8e0101);
   color: white;
   border-radius: 999px;
@@ -17890,7 +17890,7 @@ s .dialogues-badge-mark {
 .speaker-designation {
   margin: 0 0 5px;
   color: #8e0101;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.5;
 }

@@ -266,11 +266,16 @@ export default function SpeakerDetailClient({ slug, title }: { slug: string; tit
         setSpeakerGroups(
           availablePages.flatMap(({ page: speakerPageData, fallbackTitle }) => {
             const speakers = getSpeakerProfiles(speakerPageData);
+            const groupTitle = getString(speakerPageData.title) || fallbackTitle;
+            const isGenericSpeakerTitle = /^speakers?(?:\s+\d{4})?$/i.test(groupTitle);
+            const repeatsPageTitle =
+              groupTitle.toLowerCase() ===
+              getString(speakerPage?.title ?? partnerPage?.title).toLowerCase();
 
             return speakers.length
               ? [
                   {
-                    title: getString(speakerPageData.title) || fallbackTitle,
+                    title: isGenericSpeakerTitle || repeatsPageTitle ? '' : groupTitle,
                     description: getString(speakerPageData.shortDescription),
                     speakers,
                   },
@@ -306,21 +311,30 @@ export default function SpeakerDetailClient({ slug, title }: { slug: string; tit
       </header>
 
       {loading ? (
-        <p className={styles.status} role="status">
-          Loading speakers...
-        </p>
+        <div className="flex min-h-[128px] items-center justify-center">
+          <div
+            className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+            role="status"
+            aria-label="Loading speakers"
+          />
+        </div>
       ) : error ? (
         <p className={styles.status} role="alert">
           {error}
         </p>
       ) : speakerGroups.length ? (
         <div className={styles.speakerGroups}>
-          {speakerGroups.map((group) => (
-            <section className={styles.speakerGroup} key={group.title}>
-              <header className={styles.speakerGroupHeading}>
-                <h2>{group.title}</h2>
-                {group.description ? <p>{group.description}</p> : null}
-              </header>
+          {speakerGroups.map((group, groupIndex) => (
+            <section
+              className={styles.speakerGroup}
+              key={`${group.title || 'speakers'}-${groupIndex}`}
+            >
+              {group.title || group.description ? (
+                <header className={styles.speakerGroupHeading}>
+                  {group.title ? <h2>{group.title}</h2> : null}
+                  {group.description ? <p>{group.description}</p> : null}
+                </header>
+              ) : null}
               <div className={styles.speakerGrid}>
                 {group.speakers.map((speaker, index) => (
                   <SpeakerCard key={`${speaker.name}-${index}`} speaker={speaker} />

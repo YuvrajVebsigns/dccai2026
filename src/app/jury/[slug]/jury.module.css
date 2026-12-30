@@ -1,29 +1,21 @@
-.cardContent {
-  text-align: center;
+.nameHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.position {
-  margin: 8px 0 0;
-  color: #3f3f3f;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.company {
-  margin: 8px 0 0;
-  color: #555;
-  font-size: 14px;
-  line-height: 1.5;
+.nameHeading h2 {
+  min-width: 0;
 }
 
 .linkedin {
   display: inline-flex;
   width: 34px;
   height: 34px;
+  flex: 0 0 34px;
   align-items: center;
   justify-content: center;
-  margin-top: 14px;
+  margin-top: 0;
   border-radius: 5px;
   background: #0a66c2;
   color: #fff;
