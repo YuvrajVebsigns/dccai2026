@@ -35,16 +35,16 @@ const leaderNextAwardLinks: AwardMenuLink[] = [
     label: 'Process',
     href: '/leadernext-award/process',
   },
-  // {
-  //   id: 'winners',
-  //   label: 'Winners',
-  //   children: [
-  //     { label: 'Winner 2026', href: '/winners/winner-2026' },
-  //     { label: 'Winner 2025', href: '/winners/winner-2025' },
-  //     { label: 'Winner 2024', href: '/winners/winner-2024' },
-  //     { label: 'Winner 2023', href: '/winners/winner-2023' },
-  //   ],
-  // },
+  {
+    id: 'winners',
+    label: 'Winners',
+    children: [
+      { label: 'Winner 2026', href: '/winners/winner-2026' },
+      { label: 'Winner 2025', href: '/winners/winner-2025' },
+      { label: 'Winner 2024', href: '/winners/winner-2024' },
+      { label: 'Winner 2023', href: '/winners/winner-2023' },
+    ],
+  },
   // {
   //   id: 'partners',
   //   label: 'Partners',

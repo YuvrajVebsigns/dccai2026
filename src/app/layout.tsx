@@ -16,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'DCCAI 2026',
-  description: 'DCCAI 2026 Dashboard — Manage users, media, and system settings.',
+  title: 'DCCAI',
+  description: 'DCCAI Dashboard — Manage users, media, and system settings.',
   keywords: ['admin', 'dashboard', 'core media', 'management'],
   robots: 'noindex, nofollow',
 };
