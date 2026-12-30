@@ -35,36 +35,36 @@ const leaderNextAwardLinks: AwardMenuLink[] = [
     label: 'Process',
     href: '/leadernext-award/process',
   },
-  {
-    id: 'winners',
-    label: 'Winners',
-    children: [
-      { label: 'Winner 2026', href: '/winners/winner-2026' },
-      { label: 'Winner 2025', href: '/winners/winner-2025' },
-      { label: 'Winner 2024', href: '/winners/winner-2024' },
-      { label: 'Winner 2023', href: '/winners/winner-2023' },
-    ],
-  },
-  {
-    id: 'partners',
-    label: 'Partners',
-    children: [
-      // { label: 'Partners 2026', href: '/partners/partner-2026' },
-      { label: 'Partners 2025', href: '/partners/partner-2025' },
-      { label: 'Partners 2024', href: '/partners/partner-2024' },
-      { label: 'Partners 2023', href: '/partners/partner-2023' },
-    ],
-  },
-  {
-    id: 'speakers',
-    label: 'Speakers',
-    children: [
-      // { label: 'Speaker 2026', href: '/speakers/speaker-2026' },
-      { label: 'Speaker 2025', href: '/speakers/speaker-2025' },
-      { label: 'Speaker 2024', href: '/speakers/speaker-2024' },
-      { label: 'Speaker 2023', href: '/speakers/speaker-2023' },
-    ],
-  },
+  // {
+  //   id: 'winners',
+  //   label: 'Winners',
+  //   children: [
+  //     { label: 'Winner 2026', href: '/winners/winner-2026' },
+  //     { label: 'Winner 2025', href: '/winners/winner-2025' },
+  //     { label: 'Winner 2024', href: '/winners/winner-2024' },
+  //     { label: 'Winner 2023', href: '/winners/winner-2023' },
+  //   ],
+  // },
+  // {
+  //   id: 'partners',
+  //   label: 'Partners',
+  //   children: [
+  //     // { label: 'Partners 2026', href: '/partners/partner-2026' },
+  //     { label: 'Partners 2025', href: '/partners/partner-2025' },
+  //     { label: 'Partners 2024', href: '/partners/partner-2024' },
+  //     { label: 'Partners 2023', href: '/partners/partner-2023' },
+  //   ],
+  // },
+  // {
+  //   id: 'speakers',
+  //   label: 'Speakers',
+  //   children: [
+  //     // { label: 'Speaker 2026', href: '/speakers/speaker-2026' },
+  //     { label: 'Speaker 2025', href: '/speakers/speaker-2025' },
+  //     { label: 'Speaker 2024', href: '/speakers/speaker-2024' },
+  //     { label: 'Speaker 2023', href: '/speakers/speaker-2023' },
+  //   ],
+  // },
   {
     id: 'jury',
     label: 'Jury',
@@ -342,7 +342,7 @@ export default function Navbar() {
               aria-expanded={leaderNextAwardOpen}
               onClick={() => setLeaderNextAwardOpen((open) => !open)}
             >
-              Award
+              LeadernNext Award
               <ChevronDown size={16} />
             </button>
 
