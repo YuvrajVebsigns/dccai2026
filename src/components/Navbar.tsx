@@ -69,7 +69,7 @@ const leaderNextAwardLinks: AwardMenuLink[] = [
     id: 'jury',
     label: 'Jury',
     children: [
-      { label: 'Jury 2026', href: '/jury/jury-2026' },
+      // { label: 'Jury 2026', href: '/jury/jury-2026' },
       { label: 'Jury 2025', href: '/jury/jury-2025' },
       { label: 'Jury 2024', href: '/jury/jury-2024' },
       { label: 'Jury 2023', href: '/jury/jury-2023' },
